@@ -3344,6 +3344,6 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .bottom-nav .bn-ic{padding:3px}
   .bottom-nav .bn .nt-dot{top:0;right:0;z-index:1}
   .bottom-nav .bn>span:last-child{flex:none}
-  .shell .bottom-nav.student-dock .bn:nth-child(3) .bn-ic{transform:translateY(-38px)}
+  .shell .bottom-nav.student-dock .bn:nth-child(3) .bn-ic{transform:translateY(-8px)}
   .shell .bottom-nav.student-dock .bn:nth-child(3) .bn-ic>svg{margin-top:-20px;padding:11px;box-shadow:0 10px 20px -6px rgba(25,48,84,.45)}
 }
