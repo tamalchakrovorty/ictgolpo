@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-12T08:09:19Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-12T08:38:41Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -2643,11 +2643,6 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 .wk-page .wk-card h3{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
 .wk-page .wk-next-meta{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:6px}
 .wk-page .section-head h2{font-size:18px;font-weight:800;letter-spacing:-.72px}
-.wk-page .wk-lb{margin-top:14px}
-.wk-rows{display:grid;gap:10px}
-.wk-row{width:100%}
-.wk-row.is-dim{cursor:default;opacity:.75}
-.wk-row-end{display:flex;align-items:center;gap:8px;flex:none}
 .wk-page .list .li{background:linear-gradient(180deg,#D7EBFF,#A9CAFA);border:1px solid #B9D3F2;box-shadow:0 7px 20px rgba(37,69,126,.09)}
 [data-theme=dark] .wk-page .list .li{background:linear-gradient(180deg,#233A5F,#1A2E4F);border-color:var(--line);box-shadow:0 7px 20px rgba(0,0,0,.45)}
 .wk-page .li .li-t{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
@@ -9024,7 +9019,6 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
       (courses.length ? '<button class="btn btn-primary" onclick="App.go(\'demo-exams\')">' + t("s.demo") + '</button>'
         : '<button class="btn btn-primary" onclick="App.go(\'courses\')">' + t("d.browseCourses") + '</button>') + '</div></div></div>';
     const next = list.filter(e => D(e.windowTo) >= Date.now()).sort((a, b) => D(a.windowFrom) - D(b.windowFrom))[0];
-    const past = list.filter(e => D(e.windowTo) < Date.now()).sort((a, b) => D(b.windowFrom) - D(a.windowFrom));
     const r = run();
 
     let nextCard = "";
@@ -9052,34 +9046,10 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
     const rules = '<div class="card p pad-l wk-card"><h3>' + t("xm.rules") + '</h3><div class="stack mt-s small">' +
       ["xm.r1", "xm.r2", "xm.r3", "xm.r4", "xm.r5"].map(k => '<div class="row" style="align-items:flex-start"><span style="color:var(--green)">' + ic("check") + '</span><span>' + t(k) + '</span></div>').join("") + '</div></div>';
 
-    const rows = past.map(e => {
-      const res = myResult(e.id, false), pub = res && res.state === "PUBLISHED";
-      const move = pub ? moveBadge(res) : "";
-      const meta = fmtDate(e.windowFrom) +
-        (pub ? ' · ' + num(res.total) + ' / ' + num(res.maxTotal) + (res.rank ? ' · ' + t("xm.rank") + ' ' + num(res.rank) + ' / ' + num(res.takers) : '') : '');
-      const end = '<span class="wk-row-end">' + (pub ? move : res ? stateBadge(res) : '<span class="badge gray">' + t("xm.missed") + '</span>') +
-        (res ? '<span class="pl-chev" aria-hidden="true">' + ic("chevronRight") + '</span>' : '') + '</span>';
-      const inner = '<span class="pl-row-t"><b>' + esc(e.title) + '</b><small>' + meta + '</small></span>' + end;
-      return res
-        ? '<button type="button" class="pl-row wk-row" onclick="App.go(\'result/' + res.id + '\')">' + inner + '</button>'
-        : '<div class="pl-row wk-row is-dim">' + inner + '</div>';
-    }).join("");
-    const practice = myResults().filter(x => x.practice && !x.demo);
     return '<div class="wk-page">' + head +
       '<div class="wk-top">' + (nextCard || '<div class="card p pad-l wk-card">' + App.empty(t("xm.noNext")) + '</div>') + rules + '</div>' +
-      '<button type="button" class="pl-row wk-lb" onclick="App.go(\'leaderboard\')"><span class="pl-ic">' + ic("trophy") + '</span>' +
-        '<span class="pl-row-t"><b>' + t("s.leaderboard") + '</b><small>' + t("xm.lbSub") + '</small></span>' +
-        '<span class="pl-chev" aria-hidden="true">' + ic("chevronRight") + '</span></button>' +
-      '<div class="section-head"><h2>' + t("xm.past") + '</h2></div>' +
-      (past.length ? '<div class="wk-rows">' + rows + '</div>' : App.empty(t("xm.noPast"))) +
-      (practice.length ? '<div class="section-head"><h2>' + t("xm.practiceRuns") + '</h2></div><div class="list wk-practice">' + practice.map(resultRow).join("") + '</div>' : '') +
       '</div>';
   };
-  function moveBadge(r) {
-    if (!r.prevRank || !r.rank) return "";
-    const d = r.prevRank - r.rank;
-    return d > 0 ? '<span class="badge green">▲ ' + num(d) + '</span>' : d < 0 ? '<span class="badge red">▼ ' + num(-d) + '</span>' : '<span class="badge gray">—</span>';
-  }
 
   /* ======================= exam: intro, take, part 2 ======================= */
   V.exam = function (p) {

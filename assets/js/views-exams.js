@@ -74,7 +74,6 @@
       (courses.length ? '<button class="btn btn-primary" onclick="App.go(\'demo-exams\')">' + t("s.demo") + '</button>'
         : '<button class="btn btn-primary" onclick="App.go(\'courses\')">' + t("d.browseCourses") + '</button>') + '</div></div></div>';
     const next = list.filter(e => D(e.windowTo) >= Date.now()).sort((a, b) => D(a.windowFrom) - D(b.windowFrom))[0];
-    const past = list.filter(e => D(e.windowTo) < Date.now()).sort((a, b) => D(b.windowFrom) - D(a.windowFrom));
     const r = run();
 
     let nextCard = "";
@@ -102,34 +101,10 @@
     const rules = '<div class="card p pad-l wk-card"><h3>' + t("xm.rules") + '</h3><div class="stack mt-s small">' +
       ["xm.r1", "xm.r2", "xm.r3", "xm.r4", "xm.r5"].map(k => '<div class="row" style="align-items:flex-start"><span style="color:var(--green)">' + ic("check") + '</span><span>' + t(k) + '</span></div>').join("") + '</div></div>';
 
-    const rows = past.map(e => {
-      const res = myResult(e.id, false), pub = res && res.state === "PUBLISHED";
-      const move = pub ? moveBadge(res) : "";
-      const meta = fmtDate(e.windowFrom) +
-        (pub ? ' · ' + num(res.total) + ' / ' + num(res.maxTotal) + (res.rank ? ' · ' + t("xm.rank") + ' ' + num(res.rank) + ' / ' + num(res.takers) : '') : '');
-      const end = '<span class="wk-row-end">' + (pub ? move : res ? stateBadge(res) : '<span class="badge gray">' + t("xm.missed") + '</span>') +
-        (res ? '<span class="pl-chev" aria-hidden="true">' + ic("chevronRight") + '</span>' : '') + '</span>';
-      const inner = '<span class="pl-row-t"><b>' + esc(e.title) + '</b><small>' + meta + '</small></span>' + end;
-      return res
-        ? '<button type="button" class="pl-row wk-row" onclick="App.go(\'result/' + res.id + '\')">' + inner + '</button>'
-        : '<div class="pl-row wk-row is-dim">' + inner + '</div>';
-    }).join("");
-    const practice = myResults().filter(x => x.practice && !x.demo);
     return '<div class="wk-page">' + head +
       '<div class="wk-top">' + (nextCard || '<div class="card p pad-l wk-card">' + App.empty(t("xm.noNext")) + '</div>') + rules + '</div>' +
-      '<button type="button" class="pl-row wk-lb" onclick="App.go(\'leaderboard\')"><span class="pl-ic">' + ic("trophy") + '</span>' +
-        '<span class="pl-row-t"><b>' + t("s.leaderboard") + '</b><small>' + t("xm.lbSub") + '</small></span>' +
-        '<span class="pl-chev" aria-hidden="true">' + ic("chevronRight") + '</span></button>' +
-      '<div class="section-head"><h2>' + t("xm.past") + '</h2></div>' +
-      (past.length ? '<div class="wk-rows">' + rows + '</div>' : App.empty(t("xm.noPast"))) +
-      (practice.length ? '<div class="section-head"><h2>' + t("xm.practiceRuns") + '</h2></div><div class="list wk-practice">' + practice.map(resultRow).join("") + '</div>' : '') +
       '</div>';
   };
-  function moveBadge(r) {
-    if (!r.prevRank || !r.rank) return "";
-    const d = r.prevRank - r.rank;
-    return d > 0 ? '<span class="badge green">▲ ' + num(d) + '</span>' : d < 0 ? '<span class="badge red">▼ ' + num(-d) + '</span>' : '<span class="badge gray">—</span>';
-  }
 
   /* ======================= exam: intro, take, part 2 ======================= */
   V.exam = function (p) {

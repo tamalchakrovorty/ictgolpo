@@ -2630,11 +2630,6 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 .wk-page .wk-card h3{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
 .wk-page .wk-next-meta{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:6px}
 .wk-page .section-head h2{font-size:18px;font-weight:800;letter-spacing:-.72px}
-.wk-page .wk-lb{margin-top:14px}
-.wk-rows{display:grid;gap:10px}
-.wk-row{width:100%}
-.wk-row.is-dim{cursor:default;opacity:.75}
-.wk-row-end{display:flex;align-items:center;gap:8px;flex:none}
 .wk-page .list .li{background:linear-gradient(180deg,#D7EBFF,#A9CAFA);border:1px solid #B9D3F2;box-shadow:0 7px 20px rgba(37,69,126,.09)}
 [data-theme=dark] .wk-page .list .li{background:linear-gradient(180deg,#233A5F,#1A2E4F);border-color:var(--line);box-shadow:0 7px 20px rgba(0,0,0,.45)}
 .wk-page .li .li-t{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
