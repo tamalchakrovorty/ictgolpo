@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSC ICT — Learning App · UI Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Theme: pastel gradient combined with #A8D8FE + #608FFB ===== */
+:root{
+  --b1:#A8D8FE;          /* light blue  */
+  --b2:#608FFB;          /* blue        */
+  --grad:linear-gradient(135deg,#A8D8FE 0%,#608FFB 100%);
+  --grad-soft:linear-gradient(135deg,#7FAEFF 0%,#4C7BF3 100%);
+  --ink:#12233D;
+  --muted:#7C8AA0;
+  --line:#E9EFF8;
+  --card:#fff;
+  --shadow:0 10px 26px rgba(64,110,180,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  padding:38px 20px 60px;
+  background:
+    radial-gradient(46% 46% at 8% 6%, rgba(168,216,254,.95), transparent 62%),
+    radial-gradient(42% 42% at 96% 8%, rgba(255,206,176,.85), transparent 62%),
+    radial-gradient(46% 52% at 72% 104%, rgba(96,143,251,.5), transparent 66%),
+    linear-gradient(120deg,#EAF4FF 0%,#F3F6FF 45%,#FFF1E6 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+/* soft ambient shapes like the reference */
+.shape{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(2px)}
+.shape.a{width:230px;height:230px;left:-70px;top:-40px;background:radial-gradient(circle at 35% 35%,rgba(168,216,254,.9),rgba(168,216,254,0) 70%)}
+.shape.b{width:280px;height:280px;right:-90px;top:40px;background:radial-gradient(circle at 60% 40%,rgba(255,210,185,.85),rgba(255,210,185,0) 70%)}
+.shape.c{width:260px;height:260px;right:8%;bottom:-90px;background:radial-gradient(circle at 50% 50%,rgba(96,143,251,.35),rgba(96,143,251,0) 70%)}
+
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto}
+
+/* ===== Showcase header ===== */
+.sc-head{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:6px}
+.sc-logo{
+  width:76px;height:76px;border-radius:22px;flex:none;
+  background:var(--grad);
+  box-shadow:0 14px 30px rgba(96,143,251,.42);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;
+}
+.sc-logo svg{width:24px;height:24px}
+.sc-logo span{font-size:9px;font-weight:800;letter-spacing:.6px;line-height:1.05;text-align:center}
+.sc-title h1{margin:0;font-size:52px;font-weight:800;letter-spacing:-2px;color:#0E2246;line-height:.95}
+.sc-title span{display:block;font-size:30px;font-weight:600;color:#3F5B86;letter-spacing:-.6px;margin-top:2px}
+.sc-tag{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px 0 34px;color:#7C8AA0;font-weight:600;font-size:17px;letter-spacing:.3px}
+.sc-tag::before,.sc-tag::after{content:"";height:1px;width:120px}
+.sc-tag::before{background:linear-gradient(90deg,transparent,#c2cfe2)}
+.sc-tag::after{background:linear-gradient(90deg,#c2cfe2,transparent)}
+
+/* ===== Phones row ===== */
+.phones{display:flex;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.phone{
+  width:238px;flex:0 0 auto;background:#fff;border-radius:40px;padding:8px;
+  box-shadow:0 34px 64px rgba(40,80,140,.16),0 6px 14px rgba(40,80,140,.07),inset 0 0 0 1px #f0f4fa;
+  position:relative;
+}
+.screen{
+  position:relative;width:100%;height:560px;border-radius:32px;overflow:hidden;
+  background:#F7F9FE;display:flex;flex-direction:column;
+  font-size:10px;color:var(--ink);box-shadow:inset 0 0 0 1px #eef2f8;
+}
+
+/* status bar */
+.status{display:flex;align-items:center;justify-content:space-between;padding:11px 16px 2px;font-size:9.5px;font-weight:700;color:#16243f;position:relative;z-index:6}
+.status svg{display:block}
+
+/* generic phone parts */
+.pad{padding:0 15px}
+.row{display:flex;align-items:center}
+.between{display:flex;align-items:center;justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)}
+.btn-grad{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:40px;border:0;border-radius:13px;background:var(--grad);color:#fff;font:700 11.5px/1 inherit;letter-spacing:.2px;box-shadow:0 10px 20px rgba(96,143,251,.38);cursor:pointer}
+.btn-grad svg{width:14px;height:14px}
+.btn-outline{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:40px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font:700 11.5px/1 inherit;cursor:pointer}
+.chev{color:#C3CEE0;font-size:16px;font-weight:700;line-height:1}
+.back{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:#41506a;font-size:13px;line-height:1;cursor:pointer}
+
+/* tabbar */
+.tabbar{margin-top:auto;display:flex;justify-content:space-around;align-items:center;padding:9px 6px 11px;border-top:1px solid #eef2f8;background:#fff}
+.tb{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:7.5px;font-weight:700;color:#AEBACD}
+.tb svg{width:16px;height:16px;stroke-width:1.9}
+.tb.on{color:var(--b2)}
+
+/* ================= SCREEN 1 · SPLASH ================= */
+.s1{background:linear-gradient(180deg,#E9F6F7 0%,#DFEDF4 42%,#D6E6F0 100%)}
+.s1 .skip{position:absolute;right:16px;top:34px;z-index:6;font-size:10px;font-weight:700;color:#3B5776}
+.s1 .hero{position:absolute;left:0;right:0;bottom:96px;width:100%;height:206px;object-fit:cover;object-position:center top}
+.s1 .head{position:relative;z-index:5;padding:0 20px;text-align:left}
+.s1 .logo-lg{width:56px;height:56px;border-radius:17px;background:var(--grad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 12px 26px rgba(96,143,251,.45);margin:22px auto 16px}
+.s1 .logo-lg svg{width:20px;height:20px}
+.s1 .logo-lg span{font-size:8px;font-weight:800;letter-spacing:.6px;line-height:1}
+.s1 h2{font-size:25px;line-height:1.08;font-weight:800;letter-spacing:-.7px;margin:0 0 9px;color:#0E2246}
+.s1 p{font-size:10.5px;line-height:1.5;color:#5C6E86;margin:0;font-weight:500}
+.s1 .sheet{position:absolute;left:10px;right:10px;bottom:10px;height:82px;border-radius:24px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 26px rgba(40,80,140,.16);display:flex;align-items:center;padding:0 12px;z-index:5}
+
+/* ================= SCREEN 2 · HOME ================= */
+.s2{background:#F7F9FE}
+.s2 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 15px 0}
+.s2 .top>div:first-child{flex:1;min-width:0}
+.s2 .hact{flex:none}
+.s2 h3{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:#0E2246;white-space:nowrap}
+.s2 .sub{font-size:9px;color:var(--muted);margin-top:2px;font-weight:500;display:block}
+.s2 .hact{display:flex;align-items:center;gap:8px}
+.s2 .bell{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;color:#41506a;background:#fff}
+.s2 .bell svg{width:14px;height:14px}
+.s2 .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FFC7A6,#F4956F);color:#fff;font-weight:800;font-size:10px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(242,142,120,.4)}
+.pcard{position:relative;margin:12px 15px 0;padding:14px 15px;border-radius:18px;background:var(--grad);color:#fff;box-shadow:0 14px 28px rgba(96,143,251,.4);overflow:hidden}
+.pcard::after{content:"";position:absolute;width:120px;height:120px;right:-30px;top:-50px;border-radius:50%;background:rgba(255,255,255,.16)}
+.pcard .lab{font-size:9.5px;font-weight:600;opacity:.95}
+.pcard .val{font-size:30px;font-weight:800;letter-spacing:-1px;margin:1px 0 10px}
+.pcard .bar{height:6px;border-radius:999px;background:rgba(255,255,255,.35);overflow:hidden;position:relative;z-index:2}
+.pcard .bar i{display:block;height:100%;width:68%;border-radius:999px;background:#fff}
+.pcard .cup{position:absolute;right:14px;top:16px;width:34px;height:34px;z-index:2}
+.examcard{margin:11px 15px 0;padding:11px 13px;border-radius:15px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;gap:11px;border:1px solid #F1F5FB}
+.examcard .ic{width:32px;height:32px;border-radius:11px;background:rgba(168,216,254,.35);color:var(--b2);display:grid;place-items:center;flex:none}
+.examcard .ic svg{width:16px;height:16px}
+.examcard .t{flex:1;min-width:0}
+.examcard .t small{display:block;font-size:8.5px;color:var(--muted);font-weight:600}
+.examcard .t b{font-size:12px;font-weight:800;color:#12233D}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 15px 0}
+.q{background:#fff;border:1px solid #F1F5FB;border-radius:15px;padding:12px 11px;box-shadow:var(--shadow)}
+.q .qi{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;margin-bottom:8px}
+.q .qi svg{width:16px;height:16px}
+.q b{font-size:9.5px;font-weight:800;color:#16243F;display:block;line-height:1.2}
+.q .qi.blue{background:rgba(96,143,251,.16);color:var(--b2)}
+.q .qi.green{background:rgba(54,191,175,.18);color:#159D91}
+.q .qi.purple{background:rgba(160,150,245,.22);color:#6B62D6}
+.q .qi.yellow{background:rgba(245,201,107,.3);color:#C08A22}
+.mycourse{display:flex;align-items:center;justify-content:space-between;padding:16px 17px 8px}
+.mycourse b{font-size:12px;font-weight:800;color:#16243F}
+.mycourse span{font-size:9px;font-weight:700;color:var(--b2)}
+.coursecard{margin:0 15px;padding:11px 13px;border-radius:15px;background:#fff;box-shadow:var(--shadow);border:1px solid #F1F5FB;display:flex;align-items:center;gap:11px}
+.coursecard .ic{width:34px;height:34px;border-radius:11px;background:rgba(96,143,251,.14);color:var(--b2);display:grid;place-items:center;flex:none}
+.coursecard .ic svg{width:17px;height:17px}
+.coursecard .t{flex:1}
+.coursecard .t b{display:block;font-size:11px;font-weight:800;color:#16243F}
+.coursecard .t small{display:block;font-size:8.5px;color:var(--muted);font-weight:600}
+
+/* ================= SCREEN 3 · CHAPTER ================= */
+.s3{background:#F7F9FE}
+.s3 .head{display:flex;align-items:center;gap:10px;padding:8px 15px 0}
+.s3 .head b{font-size:13px;font-weight:800;flex:1;color:#0E2246}
+.s3 .bm{color:#9AA7BC}
+.s3 .bm svg{width:15px;height:15px}
+.thumb{position:relative;margin:11px 15px 0;height:112px;border-radius:15px;background:linear-gradient(135deg,#22315c,#3f6ad8 60%,#608FFB);box-shadow:0 12px 24px rgba(64,110,180,.22);overflow:hidden;display:grid;place-items:center}
+.thumb .lines{position:absolute;inset:0;background:radial-gradient(circle at 22% 30%,rgba(255,255,255,.16),transparent 45%),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 12px,transparent 12px 26px)}
+.thumb .play{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.thumb .play svg{width:16px;height:16px;color:var(--b2);margin-left:2px}
+.thumb .dur{position:absolute;right:9px;bottom:9px;z-index:2;background:rgba(10,20,40,.7);color:#fff;font-size:8px;font-weight:700;padding:3px 7px;border-radius:7px}
+.tabs{display:flex;gap:16px;padding:14px 16px 8px;font-size:10px;font-weight:700;color:#A6B2C4}
+.tabs b{color:var(--b2);position:relative;padding-bottom:7px}
+.tabs b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:2px;background:var(--b2)}
+.s3 h4{margin:10px 16px 5px;font-size:11.5px;font-weight:800;color:#12233D}
+.s3 .body{margin:0 16px;font-size:9.5px;line-height:1.55;color:#6B7C93;font-weight:500}
+.s3 .dl{margin:13px 15px 0}
+.topics{margin:8px 15px 0;display:grid;gap:8px}
+.topic{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #F1F5FB;border-radius:13px;padding:10px 12px;font-size:10px;font-weight:700;color:#1d2e49;box-shadow:var(--shadow)}
+.topic .dot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;flex:none}
+.topic .dot svg{width:11px;height:11px}
+.topic .dot.ok{background:rgba(54,191,175,.18);color:#159D91}
+.topic .dot.lock{background:#F0F3F9;color:#A6B2C4}
+.topic .badge{margin-left:auto;font-size:7.5px;font-weight:800;color:var(--b2);background:rgba(96,143,251,.14);padding:3px 8px;border-radius:999px}
+
+/* ================= SCREEN 4 · MCQ ================= */
+.s4{background:#F7F9FE}
+.s4 .head{display:flex;align-items:center;gap:8px;padding:8px 12px 0}
+.s4 .head b{font-size:12.5px;font-weight:800;flex:1;color:#0E2246;white-space:nowrap}
+.timer{display:flex;align-items:center;gap:4px;font-size:8px;font-weight:800;color:var(--b2);background:rgba(96,143,251,.12);padding:4px 7px;border-radius:999px;flex:none}
+.timer svg{width:11px;height:11px}
+.s4 .qmeta{display:flex;justify-content:space-between;padding:14px 16px 7px;font-size:9.5px}
+.s4 .qmeta b{font-weight:800;color:#12233D}
+.s4 .track{height:5px;margin:0 16px;border-radius:999px;background:#E7EDF7;overflow:hidden}
+.s4 .track i{display:block;height:100%;width:30%;border-radius:999px;background:var(--grad)}
+.s4 .qtext{margin:15px 16px 0;font-size:13px;line-height:1.4;font-weight:800;color:#0E2246;letter-spacing:-.2px}
+.opts{margin:13px 15px 0;display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:13px;background:#fff;border:1.5px solid #EDF1F8;font-size:10.5px;font-weight:700;color:#22344f}
+.opt .key{width:20px;height:20px;border-radius:50%;border:1.5px solid #D7DFEC;display:grid;place-items:center;font-size:9px;font-weight:800;color:#8A98AD;flex:none}
+.opt.sel{border-color:var(--b2);background:rgba(168,216,254,.16);box-shadow:0 8px 18px rgba(96,143,251,.16)}
+.opt.sel .key{border-color:var(--b2);background:var(--b2);color:#fff}
+.opt.sel::after{content:"";width:13px;height:13px;border-radius:50%;border:3.5px solid var(--b2);margin-left:auto}
+.opt .tail{margin-left:auto}
+.fb{margin:13px 15px 0;padding:11px 13px;border-radius:14px;background:rgba(96,143,251,.1);border:1px solid rgba(96,143,251,.22);display:flex;gap:10px;align-items:flex-start}
+.fb .ic{width:26px;height:26px;border-radius:9px;background:rgba(245,201,107,.35);color:#C08A22;display:grid;place-items:center;flex:none}
+.fb .ic svg{width:14px;height:14px}
+.fb b{font-size:10px;font-weight:800;color:#1d4ed8;display:block}
+.fb small{font-size:9px;color:#5C6E86;line-height:1.45;display:block;margin-top:2px;font-weight:500}
+.mcq-actions{display:flex;gap:10px;padding:14px 15px 0}
+.mcq-actions .btn-outline{width:auto;flex:0 0 90px}
+.mcq-actions .btn-grad{flex:1}
+
+/* ================= SCREEN 5 · RESULTS ================= */
+.s5{background:linear-gradient(180deg,#FBFDFF,#F5F8FF)}
+.s5 .head{padding:8px 15px 0}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;width:6px;height:6px;border-radius:2px;opacity:.85}
+.trophy{position:relative;width:96px;height:96px;margin:6px auto 0;display:grid;place-items:center;font-size:62px;line-height:1;filter:drop-shadow(0 12px 18px rgba(200,150,40,.35))}
+.s5 .score{text-align:center;font-size:40px;font-weight:800;letter-spacing:-1.5px;color:#0E2246;margin-top:2px}
+.s5 .excellent{text-align:center;font-size:17px;font-weight:800;color:var(--b2);letter-spacing:-.4px}
+.s5 .txt{text-align:center;font-size:9.5px;color:#6B7C93;line-height:1.5;margin:7px 34px 0;font-weight:500}
+.rank{margin:14px 15px 0;padding:12px 14px;border-radius:15px;background:#fff;box-shadow:var(--shadow);border:1px solid #F1F5FB;display:flex;align-items:center;gap:11px}
+.rank .ic{width:32px;height:32px;border-radius:11px;background:rgba(96,143,251,.14);color:var(--b2);display:grid;place-items:center;flex:none}
+.rank .ic svg{width:17px;height:17px}
+.rank small{display:block;font-size:8.5px;color:var(--muted);font-weight:600}
+.rank b{font-size:16px;font-weight:800;color:#12233D;line-height:1.1}
+.s5 .actions{padding:14px 15px 0;display:grid;gap:9px}
+
+@media(max-width:560px){
+  body{padding:26px 12px 40px}
+  .sc-title h1{font-size:38px}
+  .sc-title span{font-size:22px}
+  .sc-logo{width:60px;height:60px;border-radius:18px}
+  .sc-tag::before,.sc-tag::after{width:60px}
+}
+</style>
+</head>
+<body>
+<div class="shape a" aria-hidden="true"></div>
+<div class="shape b" aria-hidden="true"></div>
+<div class="shape c" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="sc-head">
+    <div class="sc-logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8.3 12 3.8l10 4.5-10 4.5z"/><path d="M6 10.6V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5.4"/></svg>
+      <span>HSC<br>ICT</span>
+    </div>
+    <div class="sc-title">
+      <h1>HSC ICT</h1>
+      <span>Learning App</span>
+    </div>
+  </header>
+  <p class="sc-tag">Learn &middot; Practice &middot; Excel</p>
+
+  <div class="phones">
+
+    <!-- ============ 1 · SPLASH ============ -->
+    <div class="phone">
+      <div class="screen s1">
+        <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+        <span class="skip">Skip</span>
+        <img class="hero" src="assets/hero-students.png" alt="HSC ICT students">
+        <div class="head">
+          <div class="logo-lg"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M2 8.3 12 3.8l10 4.5-10 4.5z"/><path d="M6 10.6V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5.4"/></svg><span>HSC<br>ICT</span></div>
+          <h2>Master<br>HSC ICT</h2>
+          <p>Your smart learning partner<br>for HSC success</p>
+        </div>
+        <div class="sheet">
+          <button class="btn-grad">Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 2 · HOME ============ -->
+    <div class="phone">
+      <div class="screen s2">
+        <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+        <div class="top">
+          <div>
+            <h3>Hello, Rahim! &#128075;</h3>
+            <span class="sub">Keep going towards your goal!</span>
+          </div>
+          <div class="hact">
+            <span class="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+            <span class="avatar">R</span>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="lab">Your Progress</div>
+          <div class="val">68%</div>
+          <div class="bar"><i></i></div>
+          <svg class="cup" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        </div>
+
+        <div class="examcard">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg></span>
+          <div class="t"><small>Next Exam</small><b>in 3 days</b></div>
+          <span class="chev">&rsaquo;</span>
+        </div>
+
+        <div class="quick">
+          <div class="q"><div class="qi blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 4 14 8-14 8z"/></svg></div><b>Video<br>Lessons</b></div>
+          <div class="q"><div class="qi green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M21 12v7H3V5h11"/></svg></div><b>MCQ<br>Practice</b></div>
+          <div class="q"><div class="qi purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z" /><path d="M15 2v5h5"/></svg></div><b>Notes</b></div>
+          <div class="q"><div class="qi yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><b>Leaderboard</b></div>
+        </div>
+
+        <div class="mycourse"><b>My Course</b><span>See all &rarr;</span></div>
+        <div class="coursecard">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>
+          <div class="t"><b>HSC ICT</b><small>Complete Course</small><small>12 / 24 Chapters</small></div>
+          <span class="chev">&rsaquo;</span>
+        </div>
+
+        <nav class="tabbar">
+          <span class="tb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7H3V5h11"/></svg>Practice</span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Results</span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profile</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ============ 3 · CHAPTER ============ -->
+    <div class="phone">
+      <div class="screen s3">
+        <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+        <div class="head">
+          <span class="back">&larr;</span>
+          <b>Chapter 2</b>
+          <span class="bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+        </div>
+        <div class="thumb">
+          <span class="lines"></span>
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m6 4 14 8-14 8z"/></svg></span>
+          <span class="dur">12:45</span>
+        </div>
+        <div class="tabs"><b>Overview</b><span>Notes</span><span>Resources</span></div>
+        <h4>About This Chapter</h4>
+        <p class="body">Learn the fundamental concepts of Boolean logic, logic gates and their applications.</p>
+        <div class="dl"><button class="btn-grad">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+          Download Notes</button></div>
+        <h4>Topics</h4>
+        <div class="topics">
+          <div class="topic"><span class="dot ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Boolean Logic</div>
+          <div class="topic"><span class="dot ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Logic Gates</div>
+          <div class="topic"><span class="dot lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Applications<span class="badge">Locked</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 4 · MCQ PRACTICE ============ -->
+    <div class="phone">
+      <div class="screen s4">
+        <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+        <div class="head">
+          <span class="back">&larr;</span>
+          <b>MCQ Practice</b>
+          <span class="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>00:14:32</span>
+        </div>
+        <div class="qmeta"><b>3 / 10</b><span class="muted">Score 2</span></div>
+        <div class="track"><i></i></div>
+        <div class="qtext">Which of the following is a high-level language?</div>
+        <div class="opts">
+          <div class="opt sel"><span class="key">A</span>Python</div>
+          <div class="opt"><span class="key">B</span>Assembly</div>
+          <div class="opt"><span class="key">C</span>Machine Code</div>
+          <div class="opt"><span class="key">D</span>HTML</div>
+        </div>
+        <div class="fb">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.5 1 2.5h6c0-1 .4-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+          <div><b>Good Choice!</b><small>Python is a high-level programming language.</small></div>
+        </div>
+        <div class="mcq-actions">
+          <button class="btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M4 21V4h12l-1 4h5l-2 6 2 6H4"/></svg>Flag</button>
+          <button class="btn-grad">Next
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <nav class="tabbar">
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</span>
+          <span class="tb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7H3V5h11"/></svg>Practice</span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Results</span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profile</span>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ============ 5 · RESULTS ============ -->
+    <div class="phone">
+      <div class="screen s5">
+        <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+        <div class="head"><span class="back">&larr;</span></div>
+        <div class="confetti">
+          <i style="left:32px;top:66px;background:#608FFB;transform:rotate(20deg)"></i>
+          <i style="left:56px;top:96px;background:#F5C96B;border-radius:50%;transform:rotate(0)"></i>
+          <i style="right:44px;top:72px;background:#F28E78;transform:rotate(35deg)"></i>
+          <i style="right:70px;top:104px;background:#36BFAF;border-radius:50%;transform:rotate(0)"></i>
+          <i style="left:70px;top:140px;background:#A8D8FE;transform:rotate(10deg)"></i>
+          <i style="right:34px;top:148px;background:#B9B5F4;transform:rotate(45deg)"></i>
+        </div>
+        <div class="trophy">&#127942;</div>
+        <div class="score">85%</div>
+        <div class="excellent">Excellent!</div>
+        <p class="txt">You answered 17 out of 20 questions correctly.</p>
+        <div class="rank">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span>
+          <div><small>Your Rank</small><b>#12</b><small>(out of 1,250)</small></div>
+        </div>
+        <div class="actions">
+          <button class="btn-grad">View Details
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn-outline">Try Again</button>
+        </div>
+        <nav class="tabbar">
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7H3V5h11"/></svg>Practice</span>
+          <span class="tb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Results</span>
+          <span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profile</span>
+        </nav>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* status-bar icons (repeated in every phone) */
+const ICONS = '<svg width="38" height="11" viewBox="0 0 38 11" fill="none" xmlns="http://www.w3.org/2000/svg">'
+  + '<g fill="#16243f"><rect x="0" y="6" width="2.3" height="4.5" rx="1.15"/><rect x="3.9" y="4.2" width="2.3" height="6.3" rx="1.15"/><rect x="7.8" y="2.4" width="2.3" height="8.1" rx="1.15"/><rect x="11.7" y=".6" width="2.3" height="9.9" rx="1.15"/></g>'
+  + '<path d="M19.2 3.7a6.4 6.4 0 0 1 7.6 0" stroke="#16243f" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+  + '<path d="M20.9 6.1a3.8 3.8 0 0 1 4.2 0" stroke="#16243f" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+  + '<circle cx="23" cy="8.7" r="1.1" fill="#16243f"/>'
+  + '<rect x="29.3" y="1.7" width="8" height="7.6" rx="2.3" fill="none" stroke="#16243f" stroke-width="1.2"/>'
+  + '<rect x="30.8" y="3.2" width="5" height="4.6" rx="1.2" fill="#16243f"/></svg>';
+document.querySelectorAll('[data-icons]').forEach(el => { el.innerHTML = ICONS; });
+</script>
+</body>
+</html>

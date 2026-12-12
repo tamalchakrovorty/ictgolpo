@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EAF4FF">
+<title>HSC ICT — Learning App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ Theme: pastel gradient + #A8D8FE / #608FFB ============ */
+:root{
+  --b1:#A8D8FE; --b2:#608FFB;
+  --grad:linear-gradient(135deg,#A8D8FE 0%,#608FFB 100%);
+  --ink:#12233D; --muted:#7C8AA0; --line:#E9EFF8;
+  --shadow:0 10px 26px rgba(64,110,180,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+  min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:
+    radial-gradient(46% 46% at 8% 6%, rgba(168,216,254,.95), transparent 62%),
+    radial-gradient(42% 42% at 96% 8%, rgba(255,206,176,.85), transparent 62%),
+    radial-gradient(46% 52% at 72% 104%, rgba(96,143,251,.5), transparent 66%),
+    linear-gradient(120deg,#EAF4FF 0%,#F3F6FF 45%,#FFF1E6 100%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+
+/* ================= Phone frame ================= */
+.phone{
+  position:relative;width:300px;height:648px;background:#fff;border-radius:46px;padding:9px;
+  box-shadow:0 40px 80px rgba(40,80,140,.22),0 8px 20px rgba(40,80,140,.10),inset 0 0 0 1px #f0f4fa;
+}
+.screen{
+  position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#F7F9FE;
+  font-size:11px;box-shadow:inset 0 0 0 1px #eef2f8;
+}
+.notch{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:84px;height:20px;background:#fff;border-radius:0 0 14px 14px;z-index:20}
+
+/* ================= Views ================= */
+.view{position:absolute;inset:0;display:none;flex-direction:column;background:#F7F9FE}
+.view.active{display:flex}
+.view::-webkit-scrollbar{display:none}
+.view{scrollbar-width:none;overflow-y:auto}
+@keyframes push{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes back{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.view.fwd.active{animation:push .28s cubic-bezier(.2,.8,.2,1)}
+.view.bwd.active{animation:back .28s cubic-bezier(.2,.8,.2,1)}
+
+/* ================= Shared parts ================= */
+.status{display:flex;align-items:center;justify-content:space-between;padding:13px 20px 2px;font-size:10px;font-weight:700;color:#16243f;position:relative;z-index:6;flex:none}
+.pad{padding:0 18px}
+.row{display:flex;align-items:center}
+.between{display:flex;align-items:center;justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)}
+.btn-grad{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:0;border-radius:14px;background:var(--grad);color:#fff;font:700 12.5px/1 inherit;letter-spacing:.2px;box-shadow:0 12px 24px rgba(96,143,251,.4);cursor:pointer;transition:transform .15s}
+.btn-grad:active{transform:scale(.975)}
+.btn-grad svg{width:15px;height:15px}
+.btn-outline{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:700 12.5px/1 inherit;cursor:pointer;transition:transform .15s}
+.btn-outline:active{transform:scale(.975)}
+.chev{color:#C3CEE0;font-size:18px;font-weight:700;line-height:1}
+.back{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:#41506a;font-size:14px;line-height:1;cursor:pointer;flex:none}
+.back:active{transform:scale(.94)}
+
+/* ================= Splash ================= */
+.s-splash{background:linear-gradient(180deg,#E9F6F7 0%,#DFEDF4 42%,#D6E6F0 100%);overflow:hidden;padding-bottom:102px}
+.s-splash .skip{position:absolute;right:18px;top:44px;z-index:6;font-size:11px;font-weight:700;color:#3B5776;cursor:pointer}
+.s-splash .hero{flex:1;width:100%;min-height:140px;object-fit:cover;object-position:center top;display:block}
+.s-splash .shead{position:relative;z-index:5;padding:0 24px;flex:none}
+.s-splash .logo-lg{width:62px;height:62px;border-radius:19px;background:var(--grad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:0 14px 30px rgba(96,143,251,.45);margin:40px auto 18px}
+.s-splash .logo-lg svg{width:22px;height:22px}
+.s-splash .logo-lg span{font-size:9px;font-weight:800;letter-spacing:.6px;line-height:1;text-align:center}
+.s-splash h2{font-size:29px;line-height:1.06;font-weight:800;letter-spacing:-.9px;margin:0 0 10px;color:#0E2246}
+.s-splash p{font-size:11.5px;line-height:1.55;color:#5C6E86;margin:0;font-weight:500}
+.s-splash .sheet{position:absolute;left:12px;right:12px;bottom:12px;height:86px;border-radius:26px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.85);box-shadow:0 14px 30px rgba(40,80,140,.16);display:flex;align-items:center;padding:0 13px;z-index:5}
+
+/* ================= Home ================= */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:12px 18px 0}
+.top h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.3px;color:#0E2246;white-space:nowrap}
+.top .sub{font-size:10px;color:var(--muted);margin-top:3px;font-weight:500;display:block}
+.hact{display:flex;align-items:center;gap:9px;flex:none}
+.bell{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:#41506a;background:#fff;cursor:pointer}
+.bell svg{width:15px;height:15px}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#FFC7A6,#F4956F);color:#fff;font-weight:800;font-size:11px;display:grid;place-items:center;box-shadow:0 5px 12px rgba(242,142,120,.4);cursor:pointer}
+.pcard{position:relative;margin:15px 18px 0;padding:16px 17px;border-radius:20px;background:var(--grad);color:#fff;box-shadow:0 16px 32px rgba(96,143,251,.4);overflow:hidden;cursor:pointer}
+.pcard::after{content:"";position:absolute;width:140px;height:140px;right:-34px;top:-60px;border-radius:50%;background:rgba(255,255,255,.16)}
+.pcard .lab{font-size:10.5px;font-weight:600;opacity:.95}
+.pcard .val{font-size:34px;font-weight:800;letter-spacing:-1px;margin:2px 0 12px}
+.pcard .bar{height:7px;border-radius:999px;background:rgba(255,255,255,.35);overflow:hidden;position:relative;z-index:2}
+.pcard .bar i{display:block;height:100%;width:68%;border-radius:999px;background:#fff}
+.pcard .cup{position:absolute;right:16px;top:18px;width:38px;height:38px;z-index:2}
+.examcard{margin:13px 18px 0;padding:13px 15px;border-radius:17px;background:#fff;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;border:1px solid #F1F5FB;cursor:pointer}
+.examcard .ic{width:36px;height:36px;border-radius:12px;background:rgba(168,216,254,.35);color:var(--b2);display:grid;place-items:center;flex:none}
+.examcard .ic svg{width:18px;height:18px}
+.examcard .t{flex:1;min-width:0}
+.examcard .t small{display:block;font-size:9.5px;color:var(--muted);font-weight:600}
+.examcard .t b{font-size:13.5px;font-weight:800;color:#12233D}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:16px 18px 0}
+.q{background:#fff;border:1px solid #F1F5FB;border-radius:17px;padding:14px 13px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s}
+.q:active{transform:scale(.97)}
+.q .qi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:9px}
+.q .qi svg{width:18px;height:18px}
+.q b{font-size:10.5px;font-weight:800;color:#16243F;display:block;line-height:1.25}
+.q .qi.blue{background:rgba(96,143,251,.16);color:var(--b2)}
+.q .qi.green{background:rgba(54,191,175,.18);color:#159D91}
+.q .qi.purple{background:rgba(160,150,245,.22);color:#6B62D6}
+.q .qi.yellow{background:rgba(245,201,107,.3);color:#C08A22}
+.mycourse{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+.mycourse b{font-size:13.5px;font-weight:800;color:#16243F}
+.mycourse span{font-size:10px;font-weight:700;color:var(--b2);cursor:pointer}
+.coursecard{margin:0 18px;padding:13px 15px;border-radius:17px;background:#fff;box-shadow:var(--shadow);border:1px solid #F1F5FB;display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .15s}
+.coursecard:active{transform:scale(.985)}
+.coursecard .ic{width:38px;height:38px;border-radius:12px;background:rgba(96,143,251,.14);color:var(--b2);display:grid;place-items:center;flex:none}
+.coursecard .ic svg{width:19px;height:19px}
+.coursecard .t{flex:1}
+.coursecard .t b{display:block;font-size:12.5px;font-weight:800;color:#16243F}
+.coursecard .t small{display:block;font-size:9.5px;color:var(--muted);font-weight:600}
+
+/* ================= Chapter ================= */
+.head{display:flex;align-items:center;gap:11px;padding:12px 18px 0}
+.head b{font-size:15px;font-weight:800;flex:1;color:#0E2246}
+.bm{color:#9AA7BC;cursor:pointer}
+.bm svg{width:17px;height:17px}
+.thumb{position:relative;margin:14px 18px 0;height:132px;border-radius:17px;background:linear-gradient(135deg,#22315c,#3f6ad8 60%,#608FFB);box-shadow:0 14px 28px rgba(64,110,180,.22);overflow:hidden;display:grid;place-items:center;cursor:pointer}
+.thumb .lines{position:absolute;inset:0;background:radial-gradient(circle at 22% 30%,rgba(255,255,255,.16),transparent 45%),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 12px,transparent 12px 26px)}
+.thumb .play{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.thumb .play svg{width:18px;height:18px;color:var(--b2);margin-left:3px}
+.thumb .dur{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(10,20,40,.7);color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:8px}
+.tabs{display:flex;gap:18px;padding:16px 18px 10px;font-size:11px;font-weight:700;color:#A6B2C4}
+.tabs button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0 0 8px;position:relative}
+.tabs button.on{color:var(--b2)}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:2px;background:var(--b2)}
+h4{margin:12px 18px 6px;font-size:12.5px;font-weight:800;color:#12233D}
+.body{margin:0 18px;font-size:10.5px;line-height:1.6;color:#6B7C93;font-weight:500}
+.dl{margin:14px 18px 0}
+.topics{margin:10px 18px 0;display:grid;gap:9px}
+.topic{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #F1F5FB;border-radius:15px;padding:12px 14px;font-size:11px;font-weight:700;color:#1d2e49;box-shadow:var(--shadow);cursor:pointer}
+.topic:active{transform:scale(.99)}
+.topic .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}
+.topic .dot svg{width:12px;height:12px}
+.topic .dot.ok{background:rgba(54,191,175,.18);color:#159D91}
+.topic .dot.lock{background:#F0F3F9;color:#A6B2C4}
+.topic .badge{margin-left:auto;font-size:8px;font-weight:800;color:var(--b2);background:rgba(96,143,251,.14);padding:3px 9px;border-radius:999px}
+.topic .go{margin-left:auto;color:#C3CEE0;font-size:16px;font-weight:700}
+
+/* ================= MCQ ================= */
+.timer{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:800;color:var(--b2);background:rgba(96,143,251,.12);padding:5px 9px;border-radius:999px;flex:none}
+.timer svg{width:12px;height:12px}
+.qmeta{display:flex;justify-content:space-between;padding:16px 18px 8px;font-size:10.5px}
+.qmeta b{font-weight:800;color:#12233D}
+.track{height:6px;margin:0 18px;border-radius:999px;background:#E7EDF7;overflow:hidden}
+.track i{display:block;height:100%;width:30%;border-radius:999px;background:var(--grad);transition:width .3s}
+.qtext{margin:18px 18px 0;font-size:14.5px;line-height:1.4;font-weight:800;color:#0E2246;letter-spacing:-.2px;min-height:40px}
+.opts{margin:15px 18px 0;display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:15px;background:#fff;border:1.5px solid #EDF1F8;font-size:11.5px;font-weight:700;color:#22344f;cursor:pointer;transition:.15s}
+.opt:active{transform:scale(.99)}
+.opt .key{width:22px;height:22px;border-radius:50%;border:1.5px solid #D7DFEC;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#8A98AD;flex:none}
+.opt.sel{border-color:var(--b2);background:rgba(168,216,254,.16);box-shadow:0 8px 18px rgba(96,143,251,.16)}
+.opt.sel .key{border-color:var(--b2);background:var(--b2);color:#fff}
+.opt.right{border-color:#36BFAF;background:rgba(54,191,175,.14)}
+.opt.right .key{background:#159D91;border-color:#159D91;color:#fff}
+.opt.wrong{border-color:#F28E78;background:rgba(242,142,120,.14)}
+.opt.wrong .key{background:#E2557A;border-color:#E2557A;color:#fff}
+.fb{margin:15px 18px 0;padding:13px 15px;border-radius:16px;background:rgba(96,143,251,.1);border:1px solid rgba(96,143,251,.22);display:flex;gap:11px;align-items:flex-start;display:none}
+.fb.show{display:flex}
+.fb .ic{width:28px;height:28px;border-radius:10px;background:rgba(245,201,107,.35);color:#C08A22;display:grid;place-items:center;flex:none}
+.fb .ic svg{width:15px;height:15px}
+.fb b{font-size:11px;font-weight:800;color:#1d4ed8;display:block}
+.fb small{font-size:9.8px;color:#5C6E86;line-height:1.5;display:block;margin-top:2px;font-weight:500}
+.mcq-actions{display:flex;gap:11px;padding:16px 18px 0}
+.mcq-actions .btn-outline{width:auto;flex:0 0 96px}
+.mcq-actions .btn-grad{flex:1}
+
+/* ================= Results ================= */
+.s-results{background:linear-gradient(180deg,#FBFDFF,#F5F8FF)}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;width:7px;height:7px;border-radius:2px;opacity:.85}
+.trophy{position:relative;width:104px;height:104px;margin:8px auto 0;display:grid;place-items:center;font-size:68px;line-height:1;filter:drop-shadow(0 14px 20px rgba(200,150,40,.35))}
+.score{text-align:center;font-size:46px;font-weight:800;letter-spacing:-2px;color:#0E2246;margin-top:2px}
+.excellent{text-align:center;font-size:19px;font-weight:800;color:var(--b2);letter-spacing:-.4px}
+.txt{text-align:center;font-size:10.5px;color:#6B7C93;line-height:1.55;margin:8px 40px 0;font-weight:500}
+.rank{margin:16px 18px 0;padding:14px 16px;border-radius:17px;background:#fff;box-shadow:var(--shadow);border:1px solid #F1F5FB;display:flex;align-items:center;gap:12px}
+.rank .ic{width:36px;height:36px;border-radius:12px;background:rgba(96,143,251,.14);color:var(--b2);display:grid;place-items:center;flex:none}
+.rank .ic svg{width:19px;height:19px}
+.rank small{display:block;font-size:9.5px;color:var(--muted);font-weight:600}
+.rank b{font-size:18px;font-weight:800;color:#12233D;line-height:1.1}
+.actions{padding:16px 18px 0;display:grid;gap:10px}
+
+/* ================= Profile ================= */
+.pcard2{margin:14px 18px 0;padding:18px;border-radius:20px;background:var(--grad);color:#fff;box-shadow:0 16px 32px rgba(96,143,251,.35);display:flex;align-items:center;gap:14px}
+.pcard2 .av{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:19px;font-weight:800;flex:none}
+.pcard2 b{font-size:15px;font-weight:800;display:block}
+.pcard2 small{display:block;font-size:10px;opacity:.9;font-weight:500;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 18px 0}
+.stat{background:#fff;border:1px solid #F1F5FB;border-radius:15px;padding:13px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:17px;font-weight:800;color:#12233D}
+.stat small{font-size:8.5px;color:var(--muted);font-weight:600}
+.menu{margin:14px 18px 0;background:#fff;border:1px solid #F1F5FB;border-radius:17px;box-shadow:var(--shadow);overflow:hidden}
+.mrow{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer}
+.mrow+.mrow{border-top:1px solid #F4F7FC}
+.mrow .mi{width:32px;height:32px;border-radius:10px;background:rgba(96,143,251,.12);color:var(--b2);display:grid;place-items:center;flex:none}
+.mrow .mi svg{width:16px;height:16px}
+.mrow span{font-size:11.5px;font-weight:700;color:#1d2e49;flex:1}
+.mrow .chev{font-size:16px}
+
+/* ================= Bottom nav ================= */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:62px;display:none;justify-content:space-around;align-items:center;padding:0 8px;border-top:1px solid #eef2f8;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);z-index:15}
+.tabbar.show{display:flex}
+.tb{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8.5px;font-weight:700;color:#AEBACD;cursor:pointer;background:none;border:0;font-family:inherit;padding:6px 12px;border-radius:12px;transition:.15s}
+.tb svg{width:18px;height:18px;stroke-width:1.9}
+.tb.on{color:var(--b2)}
+.has-tab{padding-bottom:62px}
+
+/* ================= Toast ================= */
+.toast{position:absolute;left:50%;bottom:80px;transform:translate(-50%,14px);z-index:30;max-width:86%;padding:11px 18px;border-radius:14px;background:rgba(23,43,77,.92);color:#fff;font-size:11px;font-weight:600;backdrop-filter:blur(8px);box-shadow:0 12px 28px rgba(23,43,77,.35);opacity:0;pointer-events:none;transition:.26s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ================= Responsive ================= */
+@media(max-width:520px){
+  body{padding:0;align-items:stretch}
+  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+  .screen{border-radius:0;height:100%;box-shadow:none}
+  .notch{display:none}
+  .status{padding-top:16px}
+  .toast{bottom:88px}
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen" id="screen">
+    <div class="notch"></div>
+
+    <!-- ============ SPLASH ============ -->
+    <section class="view active s-splash" id="v-splash">
+      <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+      <span class="skip" onclick="go('home')">Skip</span>
+      <div class="shead">
+        <div class="logo-lg"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M2 8.3 12 3.8l10 4.5-10 4.5z"/><path d="M6 10.6V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-5.4"/></svg><span>HSC<br>ICT</span></div>
+        <h2>Master<br>HSC ICT</h2>
+        <p>Your smart learning partner<br>for HSC success</p>
+      </div>
+      <img class="hero" src="assets/hero-students.png" alt="HSC ICT students">
+      <div class="sheet">
+        <button class="btn-grad" onclick="go('home')">Get Started
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ HOME ============ -->
+    <section class="view has-tab" id="v-home">
+      <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+      <div class="top">
+        <div>
+          <h3>Hello, Rahim! &#128075;</h3>
+          <span class="sub">Keep going towards your goal!</span>
+        </div>
+        <div class="hact">
+          <span class="bell" onclick="toast('No new notifications')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+          <span class="avatar" onclick="go('profile')">R</span>
+        </div>
+      </div>
+
+      <div class="pcard" onclick="go('results')">
+        <div class="lab">Your Progress</div>
+        <div class="val">68%</div>
+        <div class="bar"><i></i></div>
+        <svg class="cup" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      </div>
+
+      <div class="examcard" onclick="go('mcq')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg></span>
+        <div class="t"><small>Next Exam</small><b>in 3 days</b></div>
+        <span class="chev">&rsaquo;</span>
+      </div>
+
+      <div class="quick">
+        <div class="q" onclick="go('chapter')"><div class="qi blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 4 14 8-14 8z"/></svg></div><b>Video<br>Lessons</b></div>
+        <div class="q" onclick="go('mcq')"><div class="qi green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M21 12v7H3V5h11"/></svg></div><b>MCQ<br>Practice</b></div>
+        <div class="q" onclick="toast('Notes library opening…')"><div class="qi purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/></svg></div><b>Notes</b></div>
+        <div class="q" onclick="go('results')"><div class="qi yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><b>Leaderboard</b></div>
+      </div>
+
+      <div class="mycourse"><b>My Course</b><span onclick="go('chapter')">See all &rarr;</span></div>
+      <div class="coursecard" onclick="go('chapter')">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span>
+        <div class="t"><b>HSC ICT</b><small>Complete Course</small><small>12 / 24 Chapters</small></div>
+        <span class="chev">&rsaquo;</span>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER ============ -->
+    <section class="view" id="v-chapter">
+      <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+      <div class="head">
+        <span class="back" onclick="go('home')">&larr;</span>
+        <b>Chapter 2</b>
+        <span class="bm" onclick="toast('Chapter bookmarked')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+      </div>
+      <div class="thumb" onclick="toast('Playing lesson video…')">
+        <span class="lines"></span>
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m6 4 14 8-14 8z"/></svg></span>
+        <span class="dur">12:45</span>
+      </div>
+      <div class="tabs">
+        <button class="on" onclick="chapTab(this,'c-about')">Overview</button>
+        <button onclick="chapTab(this,'c-notes')">Notes</button>
+        <button onclick="chapTab(this,'c-res')">Resources</button>
+      </div>
+
+      <div id="c-about">
+        <h4>About This Chapter</h4>
+        <p class="body">Learn the fundamental concepts of Boolean logic, logic gates and their applications.</p>
+        <div class="dl"><button class="btn-grad" onclick="toast('Downloading notes…')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+          Download Notes</button></div>
+        <h4>Topics</h4>
+        <div class="topics">
+          <div class="topic" onclick="go('mcq')"><span class="dot ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Boolean Logic<span class="go">&rsaquo;</span></div>
+          <div class="topic" onclick="go('mcq')"><span class="dot ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Logic Gates<span class="go">&rsaquo;</span></div>
+          <div class="topic" onclick="toast('Unlocks after Logic Gates')"><span class="dot lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Applications<span class="badge">Locked</span></div>
+        </div>
+      </div>
+      <div id="c-notes" style="display:none">
+        <h4>Chapter Notes</h4>
+        <p class="body">Boolean logic deals with values that are either true (1) or false (0). Logic gates are the physical building blocks that implement these operations.</p>
+        <div class="dl"><button class="btn-grad" onclick="toast('Downloading PDF notes…')">Download PDF (2.4 MB)</button></div>
+      </div>
+      <div id="c-res" style="display:none">
+        <h4>Resources</h4>
+        <div class="topics">
+          <div class="topic" onclick="toast('Opening slides…')">Boolean Logic — Slides<span class="go">&rsaquo;</span></div>
+          <div class="topic" onclick="toast('Opening worksheet…')">Practice Worksheet<span class="go">&rsaquo;</span></div>
+        </div>
+      </div>
+      <div style="height:20px"></div>
+    </section>
+
+    <!-- ============ MCQ ============ -->
+    <section class="view has-tab" id="v-mcq">
+      <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+      <div class="head">
+        <span class="back" onclick="go('chapter')">&larr;</span>
+        <b>MCQ Practice</b>
+        <span class="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="clock">00:14:32</span></span>
+      </div>
+      <div class="qmeta"><b><span id="qnum">3</span> / 10</b><span class="muted">Score <span id="qscore">2</span></span></div>
+      <div class="track"><i id="qbar"></i></div>
+      <div class="qtext" id="qtext">Which of the following is a high-level language?</div>
+      <div class="opts" id="qopts"></div>
+      <div class="fb" id="qfb"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.5 1 2.5h6c0-1 .4-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg></span><div><b id="qfbTitle">Good Choice!</b><small id="qfbText">Python is a high-level programming language.</small></div></div>
+      <div class="mcq-actions">
+        <button class="btn-outline" onclick="toast('Question flagged for review')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M4 21V4h12l-1 4h5l-2 6 2 6H4"/></svg>Flag</button>
+        <button class="btn-grad" id="nextBtn" onclick="nextQ()">Next
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="view has-tab s-results" id="v-results">
+      <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+      <div class="head"><span class="back" onclick="go('home')">&larr;</span></div>
+      <div class="confetti">
+        <i style="left:40px;top:80px;background:#608FFB;transform:rotate(20deg)"></i>
+        <i style="left:70px;top:120px;background:#F5C96B;border-radius:50%"></i>
+        <i style="right:52px;top:90px;background:#F28E78;transform:rotate(35deg)"></i>
+        <i style="right:84px;top:130px;background:#36BFAF;border-radius:50%"></i>
+        <i style="left:88px;top:170px;background:#A8D8FE;transform:rotate(10deg)"></i>
+        <i style="right:40px;top:180px;background:#B9B5F4;transform:rotate(45deg)"></i>
+      </div>
+      <div class="trophy">&#127942;</div>
+      <div class="score">85%</div>
+      <div class="excellent">Excellent!</div>
+      <p class="txt">You answered 17 out of 20 questions correctly.</p>
+      <div class="rank">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span>
+        <div><small>Your Rank</small><b>#12</b><small>(out of 1,250)</small></div>
+      </div>
+      <div class="actions">
+        <button class="btn-grad" onclick="toast('Opening detailed report…')">View Details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn-outline" onclick="resetQuiz()">Try Again</button>
+      </div>
+      <div style="height:16px"></div>
+    </section>
+
+    <!-- ============ PROFILE ============ -->
+    <section class="view has-tab" id="v-profile">
+      <div class="status"><span>9:41</span><span class="si" data-icons></span></div>
+      <div class="head"><b>My Profile</b></div>
+      <div class="pcard2">
+        <span class="av">R</span>
+        <div><b>Rahim Uddin</b><small>HSC 2026 · Science</small><small>Student · Batch 2026–27</small></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>12</b><small>Chapters</small></div>
+        <div class="stat"><b>8</b><small>Exams</small></div>
+        <div class="stat"><b>82%</b><small>Avg Score</small></div>
+      </div>
+      <div class="menu">
+        <div class="mrow" onclick="go('chapter')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></span><span>My Courses</span><span class="chev">&rsaquo;</span></div>
+        <div class="mrow" onclick="go('results')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></span><span>My Results</span><span class="chev">&rsaquo;</span></div>
+        <div class="mrow" onclick="toast('Achievements coming soon')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span>Achievements</span><span class="chev">&rsaquo;</span></div>
+        <div class="mrow" onclick="toast('Settings opened')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.3 1a7 7 0 0 0-1.7-1l-.3-2.5h-4l-.3 2.5a7 7 0 0 0-1.7 1l-2.3-1-2 3.5L5 11a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.3-1a7 7 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7 7 0 0 0 1.7-1l2.3 1 2-3.5-2-1.5c.1-.3.1-.7.1-1z"/></svg></span><span>Settings</span><span class="chev">&rsaquo;</span></div>
+        <div class="mrow" onclick="go('splash')"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg></span><span>Log out</span><span class="chev">&rsaquo;</span></div>
+      </div>
+      <div style="height:16px"></div>
+    </section>
+
+    <!-- ============ BOTTOM NAV ============ -->
+    <nav class="tabbar" id="tabbar">
+      <button class="tb" data-tab="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+      <button class="tb" data-tab="practice" onclick="go('mcq')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7H3V5h11"/></svg>Practice</button>
+      <button class="tb" data-tab="results" onclick="go('results')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Results</button>
+      <button class="tb" data-tab="profile" onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profile</button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- status-bar icons ---------- */
+const ICONS = '<svg width="40" height="11" viewBox="0 0 38 11" fill="none" xmlns="http://www.w3.org/2000/svg">'
+  + '<g fill="#16243f"><rect x="0" y="6" width="2.3" height="4.5" rx="1.15"/><rect x="3.9" y="4.2" width="2.3" height="6.3" rx="1.15"/><rect x="7.8" y="2.4" width="2.3" height="8.1" rx="1.15"/><rect x="11.7" y=".6" width="2.3" height="9.9" rx="1.15"/></g>'
+  + '<path d="M19.2 3.7a6.4 6.4 0 0 1 7.6 0" stroke="#16243f" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+  + '<path d="M20.9 6.1a3.8 3.8 0 0 1 4.2 0" stroke="#16243f" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+  + '<circle cx="23" cy="8.7" r="1.1" fill="#16243f"/>'
+  + '<rect x="29.3" y="1.7" width="8" height="7.6" rx="2.3" fill="none" stroke="#16243f" stroke-width="1.2"/>'
+  + '<rect x="30.8" y="3.2" width="5" height="4.6" rx="1.2" fill="#16243f"/></svg>';
+document.querySelectorAll('[data-icons]').forEach(el=>el.innerHTML=ICONS);
+
+/* ---------- Router ---------- */
+const TABMAP = {home:'home', mcq:'practice', results:'results', profile:'profile'};
+let current = 'splash';
+function go(name){
+  const nextEl = document.getElementById('v-'+name);
+  const curEl  = document.getElementById('v-'+current);
+  if(!nextEl || name===current) return;
+  const order = ['splash','home','chapter','mcq','results','profile'];
+  const fwd = order.indexOf(name) >= order.indexOf(current);
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active','fwd','bwd'));
+  nextEl.classList.add('active', fwd?'fwd':'bwd');
+  nextEl.scrollTop = 0;
+  current = name;
+  const tabbar = document.getElementById('tabbar');
+  const tab = TABMAP[name];
+  tabbar.classList.toggle('show', !!tab);
+  document.querySelectorAll('.tabbar .tb').forEach(t=>t.classList.toggle('on', t.dataset.tab===tab));
+  history.replaceState(null,'','#'+name);
+}
+window.addEventListener('hashchange', ()=>{ const h=location.hash.slice(1); if(h && h!==current) go(h); });
+
+/* ---------- Toast ---------- */
+const toastEl = document.getElementById('toast');
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(window.__t);
+  window.__t = setTimeout(()=>toastEl.classList.remove('show'), 2000);
+}
+
+/* ---------- Chapter tabs ---------- */
+function chapTab(btn,id){
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  ['c-about','c-notes','c-res'].forEach(x=>{
+    const el=document.getElementById(x); if(el) el.style.display = (x===id?'block':'none');
+  });
+}
+
+/* ---------- MCQ engine ---------- */
+const QUIZ = [
+  {q:'Which of the following is a high-level language?', opts:['Python','Assembly','Machine Code','HTML'], correct:0, tip:'Python is a high-level programming language.'},
+  {q:'What is the base of the binary number system?', opts:['8','2','10','16'], correct:1, tip:'Binary uses base 2 — only the digits 0 and 1.'},
+  {q:'What is the decimal value of (1010)\u2082?', opts:['8','10','12','14'], correct:1, tip:'1\u00d72\u00b3 + 0\u00d72\u00b2 + 1\u00d72\u00b9 + 0\u00d72\u2070 = 10.'},
+  {q:'Which gate outputs 1 only when both inputs are 1?', opts:['OR','AND','NOT','NOR'], correct:1, tip:'An AND gate is true only when all inputs are true.'},
+  {q:'HTML is mainly used to build what?', opts:['Databases','Web pages','Operating systems','Networks'], correct:1, tip:'HTML structures content on web pages.'}
+];
+let qi = 0, score = 0, answered = false;
+const LETTERS = ['A','B','C','D'];
+
+function renderQ(){
+  const item = QUIZ[qi];
+  answered = false;
+  document.getElementById('qnum').textContent = qi+1;
+  document.getElementById('qbar').style.width = ((qi+1)/10*100)+'%';
+  document.getElementById('qtext').textContent = item.q;
+  const box = document.getElementById('qopts'); box.innerHTML = '';
+  item.opts.forEach((o,i)=>{
+    const d = document.createElement('div');
+    d.className = 'opt';
+    d.innerHTML = '<span class="key">'+LETTERS[i]+'</span>'+o;
+    d.onclick = ()=>choose(i,d);
+    box.appendChild(d);
+  });
+  const fb = document.getElementById('qfb'); fb.classList.remove('show');
+  document.getElementById('nextBtn').firstChild.textContent = (qi===QUIZ.length-1) ? 'Finish ' : 'Next ';
+}
+function choose(i,el){
+  if(answered) return;
+  answered = true;
+  const item = QUIZ[qi];
+  const opts = document.querySelectorAll('#qopts .opt');
+  opts.forEach((o,idx)=>{ if(idx===item.correct) o.classList.add('right'); });
+  if(i===item.correct){ score++; el.classList.add('right'); } else { el.classList.add('wrong'); }
+  const fb = document.getElementById('qfb');
+  const ok = i===item.correct;
+  document.getElementById('qfbTitle').textContent = ok ? 'Good Choice!' : 'Not quite';
+  document.getElementById('qfbText').textContent = item.tip;
+  fb.classList.add('show');
+  document.getElementById('qscore').textContent = score;
+}
+function nextQ(){
+  if(!answered){ toast('Choose an answer first'); return; }
+  if(qi < QUIZ.length-1){ qi++; renderQ(); }
+  else { go('results'); }
+}
+function resetQuiz(){ qi=0; score=0; document.getElementById('qscore').textContent='0'; renderQ(); go('mcq'); }
+
+/* ---------- Boot ---------- */
+renderQ();
+(function(){
+  const h0 = location.hash.slice(1);
+  if(h0 && h0!=='splash' && document.getElementById('v-'+h0)){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    current = 'splash';
+    go(h0);
+  }
+})();
+/* keyboard arrows for quick demo navigation */
+document.addEventListener('keydown', e=>{
+  const order = ['splash','home','chapter','mcq','results','profile'];
+  let i = order.indexOf(current);
+  if(e.key==='ArrowRight' && i<order.length-1) go(order[i+1]);
+  if(e.key==='ArrowLeft' && i>0) go(order[i-1]);
+});
+</script>
+</body>
+</html>

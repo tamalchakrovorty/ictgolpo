@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#D4F0E9">
+<title>HSC ICT — Pastel Glass Learning App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --mint:#B8E8DC; --aqua:#D4F0E9; --ivory:#FFF0DF; --peach:#FFD2B9; --cream:#FFF8EF;
+  --turquoise:#36BFAF; --teal:#159D91; --blue:#6699F5; --royal:#3563E9;
+  --lavender:#B9B5F4; --coral:#F28E78; --yellow:#F5C96B;
+  --ink:#172B4D; --muted:#64748B; --faint:#8996A8;
+
+  --glass:rgba(255,255,255,.38);
+  --glass-2:rgba(255,255,255,.55);
+  --glass-3:rgba(255,255,255,.70);
+  --stroke:rgba(255,255,255,.60);
+  --shadow:0 8px 30px rgba(50,90,110,.08);
+  --shadow-lg:0 18px 50px rgba(50,90,110,.16);
+  --inset:inset 0 1px 0 rgba(255,255,255,.65);
+  --r-lg:26px; --r-md:20px; --r-sm:14px;
+
+  --grad-primary:linear-gradient(135deg,#3563E9,#36BFAF);
+  --grad-warm:linear-gradient(135deg,#F28E78,#F5C96B);
+  --grad-cool:linear-gradient(135deg,#6699F5,#B9B5F4);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:-.1px;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(circle at 10% 12%, rgba(83,210,190,.30), transparent 35%),
+    radial-gradient(circle at 90% 18%, rgba(255,165,135,.32), transparent 38%),
+    radial-gradient(circle at 70% 95%, rgba(185,181,244,.28), transparent 40%),
+    linear-gradient(120deg,#B8E8DC,#F6EDE3,#FFD2B9);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+
+/* ---------- Ambient background blobs ---------- */
+.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 16s ease-in-out infinite}
+.blob.b1{width:360px;height:360px;top:-90px;left:-70px;background:radial-gradient(circle,#7FE0D0,transparent 70%)}
+.blob.b2{width:300px;height:300px;top:8%;right:-80px;background:radial-gradient(circle,#FFC09A,transparent 70%);animation-delay:-4s}
+.blob.b3{width:320px;height:320px;bottom:-100px;left:20%;background:radial-gradient(circle,#C3BEF7,transparent 70%);animation-delay:-8s}
+.blob.b4{width:240px;height:240px;bottom:12%;right:6%;background:radial-gradient(circle,#9FD9FF,transparent 70%);animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14px,-22px,0) scale(1.06)}}
+
+/* ============================================================
+   GLASS PRIMITIVES
+   ============================================================ */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+  border:1px solid var(--stroke);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow),var(--inset);
+}
+.glass-2{background:var(--glass-2)}
+.card{padding:16px}
+
+/* ---------- App shell ---------- */
+.app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 16px 112px}
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:258px minmax(0,1fr);gap:24px;align-items:start;padding:22px 24px 40px}
+}
+
+/* ---------- Sidebar (desktop) ---------- */
+.sidebar{display:none}
+@media(min-width:900px){
+  .sidebar{
+    display:flex;flex-direction:column;gap:6px;
+    position:sticky;top:22px;padding:20px 16px;
+  }
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:15px;padding:4px 8px 16px}
+.logo-badge{
+  width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none;
+  background:var(--grad-primary);color:#fff;font-weight:800;font-size:11px;letter-spacing:.5px;
+  box-shadow:0 8px 18px rgba(53,99,233,.32);
+}
+.brand small{display:block;font-weight:600;font-size:10px;color:var(--muted);letter-spacing:.4px}
+.nav-link{
+  display:flex;align-items:center;gap:12px;padding:11px 13px;border:0;border-radius:15px;
+  background:transparent;color:var(--muted);font:600 13px/1 inherit;cursor:pointer;text-align:left;
+  transition:.2s;
+}
+.nav-link svg{width:19px;height:19px;flex:none;stroke-width:1.9}
+.nav-link:hover{background:rgba(255,255,255,.45);color:var(--ink)}
+.nav-link.active{background:rgba(255,255,255,.72);color:var(--royal);box-shadow:var(--shadow),var(--inset)}
+.side-mini{
+  margin-top:auto;padding:16px;border-radius:var(--r-md);
+  background:linear-gradient(140deg,#3563E9,#36BFAF);color:#fff;
+  box-shadow:0 14px 30px rgba(53,99,233,.32);
+}
+.side-mini b{display:block;font-size:14px;margin-bottom:3px}
+.side-mini p{margin:0 0 12px;font-size:11px;color:rgba(255,255,255,.85);line-height:1.5}
+
+/* ---------- Mobile top bar ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 15px;position:sticky;top:0;z-index:30;
+  margin:0 -16px 16px;border-radius:0 0 24px 24px;border-top:0;
+}
+@media(min-width:900px){.topbar{display:none}}
+
+/* ---------- Bottom nav (mobile) ---------- */
+.bottomnav{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;
+  width:min(430px,calc(100% - 24px));
+  display:flex;justify-content:space-around;gap:4px;padding:8px;border-radius:26px;
+}
+@media(min-width:900px){.bottomnav{display:none}}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  border:0;background:transparent;color:var(--faint);font:600 10px/1 inherit;
+  padding:9px 4px;border-radius:16px;cursor:pointer;transition:.2s;
+}
+.nav-item svg{width:21px;height:21px;stroke-width:1.9}
+.nav-item.active{color:var(--royal);background:rgba(255,255,255,.7)}
+
+/* ============================================================
+   TYPOGRAPHY & SHARED ELEMENTS
+   ============================================================ */
+h1{font-size:26px;line-height:1.18;letter-spacing:-1px;font-weight:800;margin:2px 0 8px}
+h2{font-size:17px;letter-spacing:-.4px;font-weight:700;margin:0 0 6px}
+h3{font-size:14px;font-weight:700;margin:0 0 4px}
+p{margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.tiny{font-size:10.5px}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+.center{text-align:center}
+.grad-text{background:linear-gradient(120deg,#3563E9,#36BFAF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 11px;font-size:15px;font-weight:700;letter-spacing:-.3px}
+.section-title .link{font-size:12px;font-weight:600;color:var(--royal);background:none;border:0;cursor:pointer}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 20px;border:1px solid transparent;border-radius:999px;
+  font:700 13px/1 inherit;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn svg{width:17px;height:17px;stroke-width:2}
+.btn:active{transform:scale(.975)}
+.btn-primary{background:var(--grad-primary);color:#fff;box-shadow:0 10px 24px rgba(53,99,233,.32)}
+.btn-primary:hover{box-shadow:0 14px 30px rgba(53,99,233,.42)}
+.btn-light{background:rgba(255,255,255,.9);color:var(--royal);box-shadow:0 8px 20px rgba(50,90,110,.16)}
+.btn-light:hover{background:#fff}
+.btn-ghost{background:rgba(255,255,255,.45);color:var(--ink);border-color:var(--stroke);box-shadow:var(--inset)}
+.btn-ghost:hover{background:rgba(255,255,255,.7)}
+.btn-danger{background:linear-gradient(135deg,#F28E78,#E2557A);color:#fff;box-shadow:0 10px 24px rgba(226,85,122,.3)}
+.btn-full{width:100%}
+.btn-sm{min-height:38px;padding:0 15px;font-size:12px}
+.icon-btn{
+  width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;
+  background:var(--glass);border:1px solid var(--stroke);color:var(--ink);cursor:pointer;
+  box-shadow:var(--shadow),var(--inset);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.icon-btn svg{width:19px;height:19px;stroke-width:1.9}
+
+/* ---------- Badges & pills ---------- */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.2px}
+.badge.green{background:rgba(54,191,175,.18);color:var(--teal)}
+.badge.blue{background:rgba(102,153,245,.2);color:var(--royal)}
+.badge.amber{background:rgba(245,201,107,.28);color:#B7833A}
+.badge.red{background:rgba(242,142,120,.24);color:#D2553C}
+.pill{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid var(--stroke);font-size:11.5px;font-weight:700;color:var(--teal)}
+
+/* ---------- Icon tiles ---------- */
+.tile{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex:none;font-weight:800;font-size:13px;background:rgba(102,153,245,.18);color:var(--royal)}
+.tile svg{width:21px;height:21px;stroke-width:1.9}
+.tile.green{background:rgba(54,191,175,.2);color:var(--teal)}
+.tile.amber{background:rgba(245,201,107,.3);color:#B7833A}
+.tile.coral{background:rgba(242,142,120,.24);color:#D2553C}
+.tile.lav{background:rgba(185,181,244,.32);color:#6B62D6}
+
+/* ---------- Progress ---------- */
+.progress{height:8px;border-radius:999px;background:rgba(255,255,255,.55);overflow:hidden;box-shadow:inset 0 1px 2px rgba(50,90,110,.08)}
+.progress i{display:block;height:100%;border-radius:999px;background:var(--grad-primary);box-shadow:0 0 10px rgba(54,191,175,.5);animation:fill 1s cubic-bezier(.2,.8,.2,1) both}
+.progress i.warm{background:var(--grad-warm)}
+.progress i.green{background:linear-gradient(90deg,#36BFAF,#159D91)}
+@keyframes fill{from{width:0}}
+
+/* ---------- Progress ring ---------- */
+.ring{width:112px;height:112px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;
+  background:conic-gradient(#fff calc(var(--p)*1%), rgba(255,255,255,.32) 0);}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:rgba(255,255,255,.42);backdrop-filter:blur(6px)}
+.ring>*{position:relative;text-align:center;line-height:1.1}
+.ring b{display:block;font-size:24px;font-weight:800}
+.ring span{font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:.3px}
+.ring.blue{background:conic-gradient(#3563E9 calc(var(--p)*1%), rgba(255,255,255,.5) 0)}
+.ring.blue b{color:var(--royal)}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:5px;padding:5px;border-radius:16px;background:rgba(255,255,255,.4);border:1px solid var(--stroke);margin:0 0 14px}
+.tabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:12px;font:700 12px/1 inherit;color:var(--muted);cursor:pointer;transition:.2s}
+.tabs button.active{background:rgba(255,255,255,.85);color:var(--royal);box-shadow:0 4px 12px rgba(50,90,110,.1)}
+
+/* ---------- Inputs ---------- */
+.input,.textarea{
+  width:100%;padding:13px 15px;border-radius:14px;font:500 13px/1.4 inherit;color:var(--ink);
+  background:rgba(255,255,255,.5);border:1px solid var(--stroke);outline:none;transition:.2s;
+}
+.input::placeholder,.textarea::placeholder{color:var(--faint)}
+.input:focus,.textarea:focus{border-color:var(--turquoise);box-shadow:0 0 0 4px rgba(54,191,175,.16);background:rgba(255,255,255,.75)}
+
+/* ---------- MCQ options ---------- */
+.option{
+  display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;margin-bottom:10px;
+  background:rgba(255,255,255,.45);border:1px solid var(--stroke);cursor:pointer;
+  font-weight:600;font-size:13px;transition:.18s;box-shadow:var(--inset);
+}
+.option:hover{background:rgba(255,255,255,.68);transform:translateX(2px)}
+.option .key{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(102,153,245,.16);color:var(--royal);font-weight:800;font-size:12px;flex:none}
+.option.correct{background:rgba(54,191,175,.22);border-color:rgba(21,157,145,.5)}
+.option.correct .key{background:var(--teal);color:#fff}
+.option.wrong{background:rgba(242,142,120,.22);border-color:rgba(210,85,60,.45)}
+.option.wrong .key{background:#D2553C;color:#fff}
+
+/* ---------- Lesson rows ---------- */
+.item{display:flex;align-items:center;gap:13px;padding:12px 0}
+.item+.item{border-top:1px solid rgba(255,255,255,.5)}
+
+/* ---------- Notice ---------- */
+.notice{padding:12px 14px;border-radius:14px;background:rgba(54,191,175,.12);border:1px solid rgba(54,191,175,.28);font-size:12px;line-height:1.55;color:#176b62}
+
+/* ---------- Screens ---------- */
+.screen{display:none}
+.screen.active{display:block;animation:rise .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- Layout helpers ---------- */
+.grid{display:grid;gap:11px}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.row{display:flex;align-items:center;gap:11px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grow{flex:1;min-width:0}
+.stack{display:grid;gap:11px}
+@media(min-width:620px){.grid.md-3{grid-template-columns:repeat(3,1fr)}.grid.md-2{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid.lg-4{grid-template-columns:repeat(4,1fr)}.grid.lg-3{grid-template-columns:repeat(3,1fr)}.grid.lg-2{grid-template-columns:1fr 1fr}}
+
+/* ---------- Hero card ---------- */
+.hero-card{
+  display:flex;align-items:center;gap:16px;justify-content:space-between;padding:22px;
+  background:radial-gradient(circle at 88% 8%, rgba(255,255,255,.35), transparent 40%),linear-gradient(135deg,#3563E9,#5B7DF5 55%,#36BFAF);
+  border-color:rgba(255,255,255,.4);color:#fff;box-shadow:0 20px 46px rgba(53,99,233,.34);
+}
+.hero-card h2{color:#fff;font-size:19px}
+.hero-card p{color:rgba(255,255,255,.86);font-size:12px}
+.hero-card .eyebrow{color:rgba(255,255,255,.8)}
+.hero-card .ring{background:conic-gradient(#fff calc(var(--p)*1%), rgba(255,255,255,.28) 0)}
+.hero-card .ring::before{background:rgba(255,255,255,.16)}
+.hero-card .ring b{color:#fff}.hero-card .ring span{color:rgba(255,255,255,.85)}
+
+/* ---------- Splash ---------- */
+.splash{min-height:calc(100vh - 150px);display:flex;flex-direction:column;justify-content:center;gap:22px;padding-top:10px}
+.splash-card{padding:30px 24px;text-align:center;display:grid;gap:6px;place-items:center}
+.splash-card .logo-badge{width:74px;height:74px;border-radius:24px;font-size:18px;margin-bottom:12px}
+.splash-card h1{font-size:34px;margin:6px 0 4px}
+.splash-card p{max-width:300px}
+.feature-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 20px}
+.art{position:relative;height:120px}
+.art .chip{
+  position:absolute;display:grid;place-items:center;border-radius:20px;color:#fff;
+  box-shadow:0 14px 30px rgba(50,90,110,.22);animation:float 7s ease-in-out infinite;
+}
+.art .chip svg{width:24px;height:24px;stroke-width:1.9}
+.art .c1{width:64px;height:64px;background:var(--grad-primary);left:24%;top:6px}
+.art .c2{width:52px;height:52px;background:var(--grad-warm);right:26%;top:30px;animation-delay:-2s}
+.art .c3{width:48px;height:48px;background:var(--grad-cool);left:44%;top:56px;animation-delay:-4s}
+
+/* ---------- Floating toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:60;
+  max-width:calc(100% - 40px);padding:12px 20px;border-radius:16px;
+  background:rgba(23,43,77,.9);color:#fff;font-size:12.5px;font-weight:600;
+  backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(23,43,77,.35);
+  opacity:0;pointer-events:none;transition:.28s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){.toast{bottom:28px}}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ambient background -->
+<div class="blobs" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <span class="blob b3"></span><span class="blob b4"></span>
+</div>
+
+<div class="app">
+
+  <!-- ===================== DESKTOP SIDEBAR ===================== -->
+  <aside class="sidebar glass">
+    <div class="brand">
+      <div class="logo-badge">ICT</div>
+      <div>HSC ICT<small>Learning App</small></div>
+    </div>
+    <button class="nav-link active" data-key="home" onclick="go(2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+    <button class="nav-link" data-key="chapters" onclick="go(3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>My Course</button>
+    <button class="nav-link" data-key="mcq" onclick="go(5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Practice</button>
+    <button class="nav-link" data-key="results" onclick="go(6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>Results</button>
+
+    <div class="side-mini">
+      <b>🔥 6-day streak</b>
+      <p>Keep going! Finish 3 more topics this week to reach your goal.</p>
+      <button class="btn btn-light btn-sm" onclick="go(3)">Continue learning</button>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main">
+
+    <!-- mobile top bar -->
+    <header class="topbar glass">
+      <div class="brand" style="padding:0">
+        <div class="logo-badge">ICT</div>
+        <div>HSC ICT<small>HSC · Batch 2026–27</small></div>
+      </div>
+      <button class="icon-btn" aria-label="Notifications" onclick="toast('No new notifications')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ 1 · SPLASH / ONBOARDING ============ -->
+      <section class="screen active" id="s1">
+        <div class="splash">
+          <div class="art">
+            <span class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 4 14 8-14 8z"/></svg></span>
+            <span class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3 8-8"/><path d="M21 12v7H3V5h11"/></svg></span>
+            <span class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+          </div>
+          <div class="glass splash-card">
+            <div class="logo-badge">ICT</div>
+            <div class="eyebrow">HSC ICT · Batch 2026–27</div>
+            <h1>Master <span class="grad-text">HSC ICT</span></h1>
+            <p>Your smart learning partner for HSC success — lessons, practice and exams in one calm, beautiful place.</p>
+            <div class="feature-pills"><span class="pill">Learn</span><span class="pill">Practice</span><span class="pill">Excel</span></div>
+            <button class="btn btn-primary btn-full" onclick="go(2)">Get Started
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="tiny muted" style="margin-top:14px">Trusted by 3,800+ HSC learners across Bangladesh</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2 · STUDENT HOME ============ -->
+      <section class="screen" id="s2">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Tuesday, 17 November</div>
+            <h1 style="margin-bottom:2px">Hello, Turjo 👋</h1>
+            <p style="margin:0">Ready for today's ICT lesson?</p>
+          </div>
+          <button class="icon-btn" aria-label="Notifications" onclick="toast('No new notifications')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          </button>
+        </div>
+
+        <!-- progress hero -->
+        <div class="glass hero-card">
+          <div class="grow">
+            <div class="eyebrow">Batch 2026–27</div>
+            <h2>HSC ICT Complete</h2>
+            <p>Keep your learning streak going!</p>
+            <button class="btn btn-light btn-sm" onclick="go(3)">Continue learning
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="ring" style="--p:42"><div><b>42%</b><span>progress</span></div></div>
+        </div>
+
+        <!-- quick actions -->
+        <div class="section-title">Quick actions</div>
+        <div class="grid cols-2 md-3">
+          <button class="glass card row" style="text-align:left;cursor:pointer;border:1px solid var(--stroke)" onclick="go(4)">
+            <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 4 14 8-14 8z"/></svg></div>
+            <div><h3 style="margin:0">Video</h3><span class="tiny muted">Lessons</span></div>
+          </button>
+          <button class="glass card row" style="text-align:left;cursor:pointer;border:1px solid var(--stroke)" onclick="go(5)">
+            <div class="tile green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3 8-8"/><path d="M21 12v7H3V5h11"/></svg></div>
+            <div><h3 style="margin:0">MCQ</h3><span class="tiny muted">Practice</span></div>
+          </button>
+          <button class="glass card row" style="text-align:left;cursor:pointer;border:1px solid var(--stroke)" onclick="toast('Notes library opening…')">
+            <div class="tile lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div>
+            <div><h3 style="margin:0">Notes</h3><span class="tiny muted">Library</span></div>
+          </button>
+          <button class="glass card row" style="text-align:left;cursor:pointer;border:1px solid var(--stroke)" onclick="go(6)">
+            <div class="tile amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+            <div><h3 style="margin:0">Rank</h3><span class="tiny muted">Leaderboard</span></div>
+          </button>
+        </div>
+
+        <!-- next exam -->
+        <div class="section-title">Next weekly exam <button class="link" onclick="toast('All tests opening…')">All tests →</button></div>
+        <div class="glass card">
+          <div class="between">
+            <div class="row">
+              <div class="tile coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+              <div><h3 style="margin:0">Week 04 · Number System</h3><span class="tiny muted">Fri, 20 Nov · 8:00 PM</span></div>
+            </div>
+            <span class="badge amber">In 3 days</span>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn btn-ghost btn-sm grow" onclick="toast('Reminder set for this exam')">Set reminder</button>
+            <button class="btn btn-primary btn-sm grow" onclick="go(5)">Practice now</button>
+          </div>
+        </div>
+
+        <!-- continue learning -->
+        <div class="section-title">Continue learning <button class="link" onclick="go(3)">All chapters →</button></div>
+        <button class="glass card row" style="text-align:left;cursor:pointer;width:100%;border:1px solid var(--stroke)" onclick="go(4)">
+          <div class="tile green">03</div>
+          <div class="grow">
+            <h3 style="margin:0">Chapter 03 · Number System</h3>
+            <div class="progress" style="margin:8px 0"><i style="width:55%"></i></div>
+            <span class="tiny muted">5 of 9 topics completed</span>
+          </div>
+          <span class="badge blue">Resume</span>
+        </button>
+      </section>
+
+      <!-- ============ 3 · COURSE CHAPTERS ============ -->
+      <section class="screen" id="s3">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Your course · 3 months</div>
+            <h1 style="margin-bottom:2px">Course chapters</h1>
+            <p style="margin:0">Follow the weekly plan to finish your syllabus.</p>
+          </div>
+          <button class="icon-btn" aria-label="Back" onclick="go(2)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="glass card">
+          <div class="between"><b style="font-size:13px">Overall progress</b><b style="color:var(--royal)">42%</b></div>
+          <div class="progress" style="margin-top:10px"><i style="width:42%"></i></div>
+          <p class="tiny muted" style="margin:10px 0 0">On track · 6 chapters · 3 months guided plan</p>
+        </div>
+
+        <div class="stack" style="margin-top:12px">
+          <button class="glass card row" style="text-align:left;cursor:pointer;width:100%;border:1px solid var(--stroke)" onclick="go(4)">
+            <div class="tile green">01</div>
+            <div class="grow"><h3 style="margin:0">ICT: World and Bangladesh</h3><span class="tiny muted">6 topics · 100% complete</span><div class="progress" style="margin-top:8px"><i class="green" style="width:100%"></i></div></div>
+            <span class="badge green">Done</span>
+          </button>
+          <button class="glass card row" style="text-align:left;cursor:pointer;width:100%;border:1px solid var(--stroke)" onclick="go(4)">
+            <div class="tile">02</div>
+            <div class="grow"><h3 style="margin:0">Communication Systems</h3><span class="tiny muted">7 topics · 70% complete</span><div class="progress" style="margin-top:8px"><i style="width:70%"></i></div></div>
+            <span class="badge blue">Active</span>
+          </button>
+          <button class="glass card row" style="text-align:left;cursor:pointer;width:100%;border:1px solid var(--stroke)" onclick="go(4)">
+            <div class="tile lav">03</div>
+            <div class="grow"><h3 style="margin:0">Number System & Devices</h3><span class="tiny muted">9 topics · 55% complete</span><div class="progress" style="margin-top:8px"><i style="width:55%"></i></div></div>
+            <span class="badge blue">Current</span>
+          </button>
+          <div class="glass card row" style="opacity:.72">
+            <div class="tile amber">04</div>
+            <div class="grow"><h3 style="margin:0">Web Design and HTML</h3><span class="tiny muted">Opens in Week 5</span></div>
+            <span class="badge amber">Locked</span>
+          </div>
+          <div class="glass card row" style="opacity:.72">
+            <div class="tile amber">05</div>
+            <div class="grow"><h3 style="margin:0">Programming Language</h3><span class="tiny muted">Opens in Week 7</span></div>
+            <span class="badge amber">Locked</span>
+          </div>
+          <div class="glass card row" style="opacity:.72">
+            <div class="tile amber">06</div>
+            <div class="grow"><h3 style="margin:0">Database Management</h3><span class="tiny muted">Opens in Week 9</span></div>
+            <span class="badge amber">Locked</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4 · CHAPTER / LESSON ============ -->
+      <section class="screen" id="s4">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Chapter 03</div>
+            <h1 style="margin-bottom:2px;font-size:22px">Number System & Digital Devices</h1>
+            <p style="margin:0">9 topics · Estimated 3h 20m</p>
+          </div>
+          <button class="icon-btn" aria-label="Back" onclick="go(3)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+        </div>
+
+        <div class="glass card">
+          <div class="between"><b style="font-size:13px">Chapter progress</b><b style="color:var(--royal)">55%</b></div>
+          <div class="progress" style="margin-top:10px"><i style="width:55%"></i></div>
+        </div>
+
+        <div class="tabs" style="margin-top:14px">
+          <button class="active" onclick="tab(this,'p-lessons')">Lessons</button>
+          <button onclick="tab(this,'p-notes')">Notes</button>
+          <button onclick="tab(this,'p-mcq')">MCQ</button>
+        </div>
+
+        <div id="p-lessons" class="glass card">
+          <div class="item"><div class="tile green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></div><div class="grow"><h3 style="margin:0">Introduction to Number System</h3><span class="tiny muted">12 min · Completed</span></div><span class="badge green">Done</span></div>
+          <div class="item"><div class="tile green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></div><div class="grow"><h3 style="margin:0">Decimal Number System</h3><span class="tiny muted">18 min · Completed</span></div><span class="badge green">Done</span></div>
+          <div class="item"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 4 14 8-14 8z"/></svg></div><div class="grow"><h3 style="margin:0">Binary Number System</h3><span class="tiny muted">22 min · Current lesson</span></div><button class="btn btn-primary btn-sm" onclick="go(5)">Continue</button></div>
+          <div class="item"><div class="tile lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 4 14 8-14 8z"/></svg></div><div class="grow"><h3 style="margin:0">Octal and Hexadecimal</h3><span class="tiny muted">25 min · Not started</span></div><span class="badge">Next</span></div>
+          <div class="item"><div class="tile lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 4 14 8-14 8z"/></svg></div><div class="grow"><h3 style="margin:0">Number Conversion</h3><span class="tiny muted">30 min · Not started</span></div><span class="badge">Next</span></div>
+        </div>
+
+        <div id="p-notes" class="glass card" style="display:none">
+          <h3>Topic notes · PDF</h3>
+          <p>Binary is a base-2 number system using only 0 and 1. Each position represents a power of 2.</p>
+          <div class="notice">Example: (1011)₂ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = (11)₁₀</div>
+          <button class="btn btn-ghost btn-full" style="margin-top:14px" onclick="toast('Downloading topic notes…')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download notes
+          </button>
+        </div>
+
+        <div id="p-mcq" class="glass card" style="display:none">
+          <h3>Quick MCQ practice</h3>
+          <p>Test your understanding of the binary number system.</p>
+          <button class="btn btn-primary btn-full" onclick="go(5)">Start practice →</button>
+        </div>
+      </section>
+
+      <!-- ============ 5 · MCQ PRACTICE ============ -->
+      <section class="screen" id="s5">
+        <div class="page-head">
+          <div class="row">
+            <button class="icon-btn" aria-label="Back" onclick="go(4)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div><div class="eyebrow" style="margin:0">MCQ Practice</div><h1 style="font-size:20px;margin:0">Chapter 03</h1></div>
+          </div>
+          <span class="badge blue" id="timer">00:14:32</span>
+        </div>
+
+        <div class="between" style="margin-bottom:8px"><b style="font-size:13px">Question 3 of 10</b><span class="tiny muted" id="scoreLabel">Practice score 2 / 3</span></div>
+        <div class="progress" style="margin-bottom:18px"><i style="width:30%"></i></div>
+
+        <div class="glass card">
+          <h2 style="font-size:16px;line-height:1.5">Which of the following is the base of the binary number system?</h2>
+          <p class="small muted">Choose one correct answer.</p>
+          <div id="mcqs" style="margin-top:14px">
+            <div class="option" onclick="mcq(this,false)"><span class="key">A</span>8</div>
+            <div class="option" onclick="mcq(this,true)"><span class="key">B</span>2</div>
+            <div class="option" onclick="mcq(this,false)"><span class="key">C</span>10</div>
+            <div class="option" onclick="mcq(this,false)"><span class="key">D</span>16</div>
+          </div>
+          <div id="feedback" class="notice" style="display:none;margin-top:4px"></div>
+        </div>
+
+        <div class="row" style="margin-top:14px">
+          <button class="btn btn-ghost grow" onclick="toast('Question flagged for review')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 21V4h12l-1 4h5l-2 6 2 6H4"/></svg>Flag
+          </button>
+          <button class="btn btn-primary grow" onclick="nextMCQ()">Next question
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ 6 · RESULT & PERFORMANCE ============ -->
+      <section class="screen" id="s6">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Week 04 · Result</div>
+            <h1 style="margin-bottom:2px">Your performance</h1>
+            <p style="margin:0">Great work, Turjo — here's your breakdown.</p>
+          </div>
+          <button class="icon-btn" aria-label="Share" onclick="toast('Result link copied')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          </button>
+        </div>
+
+        <div class="glass hero-card" style="justify-content:center;flex-direction:column;text-align:center;gap:10px">
+          <div class="ring" style="--p:85;width:132px;height:132px"><div><b style="font-size:30px">85%</b><span>score</span></div></div>
+          <div>
+            <h2 style="font-size:22px;margin:4px 0">Excellent! 🎉</h2>
+            <p style="margin:0">You answered 17 of 20 questions correctly.</p>
+          </div>
+        </div>
+
+        <div class="grid cols-2 lg-4" style="margin-top:12px">
+          <div class="glass card center"><div class="tiny muted">Correct</div><b style="font-size:20px;color:var(--teal)">17</b></div>
+          <div class="glass card center"><div class="tiny muted">Wrong</div><b style="font-size:20px;color:#D2553C">3</b></div>
+          <div class="glass card center"><div class="tiny muted">Skipped</div><b style="font-size:20px">0</b></div>
+          <div class="glass card center"><div class="tiny muted">Time</div><b style="font-size:20px">31m</b></div>
+        </div>
+
+        <div class="section-title">Chapter-wise performance</div>
+        <div class="glass card">
+          <div class="between small" style="margin-bottom:7px"><span>Number systems</span><b>90%</b></div>
+          <div class="progress"><i class="green" style="width:90%"></i></div>
+          <div class="between small" style="margin:14px 0 7px"><span>Digital devices</span><b>72%</b></div>
+          <div class="progress"><i style="width:72%"></i></div>
+          <div class="between small" style="margin:14px 0 7px"><span>Conversions</span><b>60%</b></div>
+          <div class="progress"><i class="warm" style="width:60%"></i></div>
+        </div>
+
+        <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="toast('Leaderboard opening…')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+          View leaderboard — Rank #12
+        </button>
+        <button class="btn btn-ghost btn-full" style="margin-top:10px" onclick="go(5)">Try another practice set</button>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== MOBILE BOTTOM NAV ===================== -->
+<nav class="bottomnav glass">
+  <button class="nav-item active" data-key="home" onclick="go(2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+  <button class="nav-item" data-key="chapters" onclick="go(3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Course</button>
+  <button class="nav-item" data-key="mcq" onclick="go(5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Practice</button>
+  <button class="nav-item" data-key="results" onclick="go(6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>Results</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Navigation ---------- */
+const KEY_FOR = {1:"home",2:"home",3:"chapters",4:"chapters",5:"mcq",6:"results"};
+function go(n){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+  const key = KEY_FOR[n] || "home";
+  document.querySelectorAll("[data-key]").forEach(b=>b.classList.toggle("active", b.dataset.key===key));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- Toast ---------- */
+const toastEl = document.getElementById("toast");
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(()=>toastEl.classList.remove("show"), 2200);
+}
+
+/* ---------- Chapter tabs ---------- */
+function tab(btn,id){
+  btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  ["p-lessons","p-notes","p-mcq"].forEach(x=>{
+    const el=document.getElementById(x);
+    if(el) el.style.display = (x===id ? "block" : "none");
+  });
+}
+
+/* ---------- MCQ interaction ---------- */
+function mcq(el, ok){
+  const wrap = document.getElementById("mcqs");
+  if(wrap.dataset.locked) return;
+  wrap.dataset.locked = "1";
+  el.classList.add(ok ? "correct" : "wrong");
+  const fb = document.getElementById("feedback");
+  fb.style.display = "block";
+  fb.style.background = ok ? "rgba(54,191,175,.14)" : "rgba(242,142,120,.16)";
+  fb.style.borderColor = ok ? "rgba(54,191,175,.32)" : "rgba(210,85,60,.32)";
+  fb.style.color = ok ? "#176b62" : "#a3402c";
+  fb.textContent = ok
+    ? "✓ Correct! Binary uses base 2 and digits 0 and 1."
+    : "✕ Not quite. The correct answer is B. 2 — binary uses two digits: 0 and 1.";
+}
+function nextMCQ(){
+  const wrap = document.getElementById("mcqs");
+  wrap.dataset.locked = "";
+  wrap.querySelectorAll(".option").forEach(o=>o.classList.remove("correct","wrong"));
+  document.getElementById("feedback").style.display = "none";
+  toast("Next practice question loaded (demo)");
+}
+</script>
+</body>
+</html>
