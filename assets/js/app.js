@@ -388,9 +388,9 @@
   };
   App.stopCourseCta = function () {
     if (App._ctaOnScroll) {
-      window.removeEventListener("scroll", App._ctaOnScroll);
+      (App._ctaScroller || window).removeEventListener("scroll", App._ctaOnScroll);
       window.removeEventListener("resize", App._ctaOnScroll);
-      App._ctaOnScroll = null;
+      App._ctaOnScroll = null; App._ctaScroller = null;
     }
   };
   App.startCourseCta = function () {
@@ -412,7 +412,8 @@
       requestAnimationFrame(function () { ticking = false; update(); });
     };
     App._ctaOnScroll = onScroll;
-    window.addEventListener("scroll", onScroll, { passive: true });
+    App._ctaScroller = document.querySelector(".content") || window; /* in-app pages scroll .content; public pages scroll the document */
+    App._ctaScroller.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     update();
   };

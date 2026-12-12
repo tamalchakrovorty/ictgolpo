@@ -167,9 +167,10 @@
   function parallax() {
     sfxRaf = 0;
     if (!sfxBand || !sfxBand.isConnected) return;
-    sfxBand.style.setProperty("--sy", Math.min(400, Math.max(0, window.scrollY || 0)).toFixed(1));
+    const sc = sfxBand.closest(".content");
+    sfxBand.style.setProperty("--sy", Math.min(400, Math.max(0, sc ? sc.scrollTop : (window.scrollY || 0))).toFixed(1));
   }
-  window.addEventListener("scroll", function () { if (sfxBand && !sfxRaf) sfxRaf = requestAnimationFrame(parallax); }, { passive: true });
+  window.addEventListener("scroll", function () { if (sfxBand && !sfxRaf) sfxRaf = requestAnimationFrame(parallax); }, { passive: true, capture: true }); /* capture: in-app scrolling happens in .content */
   function scrollFx() {
     if (sfxIO) { sfxIO.disconnect(); sfxIO = null; }
     sfxBand = null;
