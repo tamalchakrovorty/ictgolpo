@@ -3026,3 +3026,30 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .crs .mc-page .crs-price{font-size:14px}
   .crs .mc-page .crs-mine{font-size:14px}
 }
+
+/* ============ My Courses — polish: one-surface slides, stronger enrolled card, hero deco rings ============ */
+/* slides: single continuous gradient surface (no banner/body seam), art straightened + larger */
+.crs .mc-page .crs-ban{background:transparent}
+.crs .mc-page .crs-ban::after{display:none}
+.crs .mc-page .crs-ban .golpo-art{width:42%;height:76%;transform:none;filter:drop-shadow(0 4px 3px #23547d35)}
+/* enrolled card: accent border, concentric radii, chevron in a soft well */
+.crs .mc-page .mc-row{border-radius:20px;border-color:#B9D3F2}
+[data-theme=dark] .crs .mc-page .mc-row{border-color:var(--line)}
+.crs .mc-page .mc-cover{border-radius:14px;background:linear-gradient(135deg,#C9DDF8,#9FBEF0 55%,#7DA8E4)}
+[data-theme=dark] .crs .mc-page .mc-cover{background:linear-gradient(135deg,#22345e,#1a2a4a)}
+.crs .mc-page .mc-chev{width:34px;height:34px;border-radius:50%;background:rgba(88,155,231,.14);place-items:center}
+@media(min-width:601px) and (max-width:1024px){
+  .crs .mc-page .mc-cover{border-radius:16px}
+}
+/* section heading in ink like Dashboard panel headings; Active pill padding normalized */
+.crs .mc-page .mc-section h2{color:var(--ink)}
+.crs .mc-page .mc-tag2{padding:4px 10px}
+/* hero deco rings (Dashboard-style concentric circles, clipped inside the band) */
+.crs .mc-page .pl-center-head.mc-band::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at calc(100% - 4%) 22%,transparent 40px,rgba(255,255,255,.30) 41px,transparent 42px,transparent 62px,rgba(255,255,255,.20) 63px,transparent 64px,transparent 84px,rgba(255,255,255,.12) 85px,transparent 86px),
+    radial-gradient(circle at 2% 52%,transparent 30px,rgba(255,255,255,.22) 31px,transparent 32px,transparent 48px,rgba(255,255,255,.12) 49px,transparent 50px)}
+[data-theme=dark] .crs .mc-page .pl-center-head.mc-band::after{
+  background:
+    radial-gradient(circle at calc(100% - 4%) 22%,transparent 40px,rgba(255,255,255,.16) 41px,transparent 42px,transparent 62px,rgba(255,255,255,.10) 63px,transparent 64px,transparent 84px,rgba(255,255,255,.06) 85px,transparent 86px),
+    radial-gradient(circle at 2% 52%,transparent 30px,rgba(255,255,255,.12) 31px,transparent 32px,transparent 48px,rgba(255,255,255,.06) 49px,transparent 50px)}
