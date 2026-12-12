@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-12T07:34:48Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-12T07:52:42Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3114,6 +3114,54 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 /* duration tag strip removed — title now starts at the card top */
 .crs .mc-page .crs-ban{display:none}
 .crs .mc-page .crs-slide-b{padding-top:16px}
+
+/* ============ Wavy hero family — every wavy band matches the My Courses hero spec ============ */
+/* band box: 150px min-height, padding 24/22 (30/26 tablet); inner heading padding folded into the band */
+.pl-center-head,.pl-center-head.mc-band{min-height:150px;padding:24px 4px 22px}
+.pl-center-head .workspace-heading{padding:0}
+.pl-center-head h1{margin-top:0}
+/* wave: flush bottom, −22px side bleed (phone/desktop values; MC/Practice tablet calc rules outrank this) */
+.pl-center-head::before,.pl-center-head.mc-band::before{top:-8px;bottom:0;left:-22px;right:-22px}
+/* type — phone */
+.pl-center-head h1,.pl-center-head.mc-band h1{font-size:26px;font-weight:800;letter-spacing:-.8px;line-height:1.12}
+.pl-center-head .page-sub,.pl-center-head .mc-sub{font-size:12.5px;font-weight:500;line-height:1.5;color:#3D5C7E}
+[data-theme=dark] .pl-center-head .page-sub{color:#A9BEDD}
+.wk-page .pl-center-head .page-sub{font-size:12.5px;font-weight:500;line-height:1.5}
+.pl-hero p{font-weight:500}
+/* deco rings on every wavy hero (same values as the My Courses band) */
+.pl-center-head::after,.pl-page .pl-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at calc(100% - 4%) 22%,transparent 40px,rgba(255,255,255,.30) 41px,transparent 42px,transparent 62px,rgba(255,255,255,.20) 63px,transparent 64px,transparent 84px,rgba(255,255,255,.12) 85px,transparent 86px),
+    radial-gradient(circle at 2% 52%,transparent 30px,rgba(255,255,255,.22) 31px,transparent 32px,transparent 48px,rgba(255,255,255,.12) 49px,transparent 50px)}
+[data-theme=dark] .pl-center-head::after,[data-theme=dark] .pl-page .pl-hero::after{
+  background:
+    radial-gradient(circle at calc(100% - 4%) 22%,transparent 40px,rgba(255,255,255,.16) 41px,transparent 42px,transparent 62px,rgba(255,255,255,.10) 63px,transparent 64px,transparent 84px,rgba(255,255,255,.06) 85px,transparent 86px),
+    radial-gradient(circle at 2% 52%,transparent 30px,rgba(255,255,255,.12) 31px,transparent 32px,transparent 48px,rgba(255,255,255,.06) 49px,transparent 50px)}
+/* type + band padding — tablet (601–1024px) */
+@media(min-width:601px) and (max-width:1024px){
+  .pl-center-head,.pl-center-head.mc-band{padding-top:30px;padding-bottom:26px}
+  .pl-center-head::before,.pl-center-head.mc-band::before{top:-16px}
+  .pl-center-head h1,.pl-center-head.mc-band h1{font-size:34px}
+  .pl-center-head .page-sub,.pl-center-head .mc-sub{font-size:14.5px}
+  .wk-page .pl-center-head .page-sub{font-size:14.5px}
+}
+@media(min-width:601px) and (max-width:960px){
+  /* full-width bands (QBank/Weekly): wave lands exactly on the viewport edges, like My Courses' column formula */
+  .pl-center-head::before,.pl-center-head.mc-band::before{left:-15px;right:-15px}
+}
+@media(min-width:901px) and (max-width:1024px){
+  .pl-center-head h1,.pl-center-head.mc-band h1{font-weight:850;line-height:1.02}
+}
+@media(min-width:961px) and (max-width:1024px){
+  .pl-center-head::before,.pl-center-head.mc-band::before{top:-22px}
+}
+/* type + wave top — desktop (>1024px) */
+@media(min-width:1025px){
+  .pl-center-head::before,.pl-center-head.mc-band::before{top:-8px}
+  .pl-center-head h1,.pl-center-head.mc-band h1{font-size:clamp(32px,9vw,44px);font-weight:850;letter-spacing:-1.4px;line-height:1.02}
+  .pl-center-head .page-sub,.pl-center-head .mc-sub{font-size:14.5px;line-height:1.35}
+  .wk-page .pl-center-head .page-sub{font-size:14.5px;line-height:1.35}
+}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23608FFB'/%3E%3Ctext x='16' y='21' font-size='11' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EICT%3C/text%3E%3C/svg%3E">
 </head>
