@@ -94,7 +94,7 @@
           fill(t("xm.qMix"), { n: next.qids.length, m: next.cqId ? 1 : 0 }) + ' · ' +
           fill(t("xm.timeMix"), { n: next.mcqMins, m: next.cqMins || 0 }) + '</p>' +
         '<p class="small mt-s">' + fill(t("xm.covers"), { topics }) + '</p>' +
-        '<div class="row wrap mt" style="gap:10px">' + main +
+        '<div class="row wrap mt wk-actions">' + main +
           (res ? '' : '<button class="btn btn-outline" onclick="App.go(\'exam/' + next.id + '/practice\')">' + t("xm.practiceTry") + '</button>') + '</div>' +
         (!res && !w.open ? '<p class="tiny muted mt-s">' + t("xm.practiceNote") + '</p>' : '') + '</div>';
     }

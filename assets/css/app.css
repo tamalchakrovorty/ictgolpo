@@ -3195,3 +3195,24 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .qa-page .qa-row .li-s,.qa-page .qa-snippet{font-size:13px}
   .qa-page .qa-row-stats{font-size:14px}
 }
+
+/* ============ Weekly Exams — Exam rules card wears the Coming-up panel surface ============ */
+.shell .wk-page .wk-top .card.wk-card:nth-child(2){background:linear-gradient(180deg,#EAF3FC,#D9E9FA);border:1px solid #D2E2F3;box-shadow:0 10px 26px -16px rgba(34,52,88,.45),inset 0 1px 0 #ffffffcc;backdrop-filter:none;-webkit-backdrop-filter:none}
+[data-theme=dark] .shell .wk-page .wk-top .card.wk-card:nth-child(2){background:linear-gradient(180deg,#1C2B44,#15223A);border-color:var(--line);box-shadow:0 12px 28px -18px rgba(0,0,0,.7)}
+.wk-actions{gap:10px}
+/* ============ Weekly Exams (phone) — buttons share one row; compact spacing so hero + both cards fit the screen ============ */
+@media(max-width:600px){
+  .wk-page .pl-center-head{margin-bottom:12px}
+  .wk-page .wk-top{gap:12px}
+  .wk-page .wk-top .wk-card{padding:14px}
+  .wk-page .exam-overview h2{margin-top:6px}
+  .wk-page .wk-next-meta{margin-top:4px}
+  .wk-page .exam-overview .small{margin-top:6px}
+  .wk-page .exam-overview .tiny{margin-top:6px}
+  .wk-page .wk-actions{flex-wrap:nowrap;gap:8px;margin-top:10px}
+  .wk-page .wk-actions .btn{flex:1 1 0;min-width:0;padding:4px 10px;gap:6px;white-space:normal;line-height:1.15}
+  .wk-page .wk-actions .btn:first-child{flex-grow:1.25}
+  .wk-page .wk-actions .btn:only-child{flex:0 1 auto}
+  .wk-page .wk-actions .btn svg{width:15px;height:15px}
+  .wk-page .wk-top .wk-card .stack{gap:8px;margin-top:6px}
+}
