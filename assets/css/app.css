@@ -3149,3 +3149,54 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .pl-center-head .page-sub,.pl-center-head .mc-sub{font-size:14.5px;line-height:1.35}
   .wk-page .pl-center-head .page-sub{font-size:14.5px;line-height:1.35}
 }
+
+/* ============ Q&A listing pages — wavy hero family, Practice accent course cards ============ */
+.qa-page .qa-ask-row{display:flex;justify-content:flex-end;margin:0 0 12px}
+/* course forum: back button sits above the band — clear the wave's top bleed (max 22px) */
+.qa-page>.btn-ghost+.pl-center-head{margin-top:22px}
+/* section headings: Practice section-title type + accent bar */
+.qa-page .section-head h2{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;letter-spacing:-.72px;color:var(--ink)}
+.qa-page .section-head h2::before{content:"";flex:0 0 6px;width:6px;height:26px;border-radius:8px;background:var(--b2)}
+/* course cards: .pl-tile surface */
+.shell .content .qa-page .card.qa-cat{gap:10px;padding:14px;border-radius:18px;background:linear-gradient(180deg,#D7EBFF,#A9CAFA);border:1px solid #B9D3F2;box-shadow:0 7px 20px rgba(37,69,126,.09);transition:transform .15s,box-shadow .15s}
+.shell .content .qa-page .card.qa-cat:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,69,126,.12)}
+.shell .content .qa-page .card.qa-cat.on{border-color:#2B6CB0;box-shadow:0 7px 20px rgba(37,69,126,.09),0 0 0 2px rgba(43,108,176,.35)}
+[data-theme=dark] .shell .content .qa-page .card.qa-cat{background:linear-gradient(180deg,#233A5F,#1A2E4F);border-color:var(--line);box-shadow:0 7px 20px rgba(0,0,0,.45)}
+[data-theme=dark] .shell .content .qa-page .card.qa-cat:hover{box-shadow:0 10px 26px rgba(0,0,0,.55)}
+[data-theme=dark] .shell .content .qa-page .card.qa-cat.on{border-color:#7CC8FF;box-shadow:0 7px 20px rgba(0,0,0,.45),0 0 0 2px rgba(124,200,255,.4)}
+.qa-page .qa-cat .tile{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.62);color:#24618F}
+[data-theme=dark] .qa-page .qa-cat .tile{background:rgba(255,255,255,.09);color:#B7E3FF}
+/* course card + thread row type: exact Practice scale */
+.qa-page .qa-cat b{font-size:15.5px}
+.qa-page .qa-cat .tiny{font-size:11.5px}
+.qa-page .qa-cat-desc{font-size:12.5px}
+.qa-page .qa-cat-foot{font-size:11.5px}
+.qa-page .qa-row-title{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+.qa-page .qa-row .li-s{font-size:12.5px}
+.qa-page .qa-snippet{font-size:12.5px}
+.qa-page .qa-row-stats{font-size:11.5px}
+/* search: Coming-up panel border/shadow (focus ring keeps the original rule) */
+.qa-page .qa-search:not(:focus-within){border:1px solid #D2E2F3;box-shadow:var(--neu-out-sm),inset 0 1px 0 var(--gl-sheen)}
+[data-theme=dark] .qa-page .qa-search:not(:focus-within){border-color:var(--line)}
+@media(min-width:901px){
+  .shell .content .qa-page .card.qa-cat{padding:18px;border-radius:20px}
+}
+@media(min-width:601px) and (max-width:1024px){
+  .qa-page .section-head h2{font-size:21px}
+  .qa-page .section-head h2::before{height:24px}
+  .qa-page .qa-cat b{font-size:18px}
+  .qa-page .qa-cat-desc{font-size:14px}
+  .qa-page .qa-cat .tiny,.qa-page .qa-cat-foot{font-size:13.5px}
+  .qa-page .qa-row-title{font-size:18px}
+  .qa-page .qa-row .li-s,.qa-page .qa-snippet{font-size:14px}
+  .qa-page .qa-row-stats{font-size:13.5px}
+}
+@media(min-width:1025px){
+  .qa-page .section-head h2{font-size:20px}
+  .qa-page .qa-cat b{font-size:16px}
+  .qa-page .qa-cat-desc{font-size:13px}
+  .qa-page .qa-cat .tiny,.qa-page .qa-cat-foot{font-size:14px}
+  .qa-page .qa-row-title{font-size:16px}
+  .qa-page .qa-row .li-s,.qa-page .qa-snippet{font-size:13px}
+  .qa-page .qa-row-stats{font-size:14px}
+}

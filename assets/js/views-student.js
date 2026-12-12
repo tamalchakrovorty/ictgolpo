@@ -554,9 +554,10 @@
   function qaCoursePage(courseId) {
     const course = qaCourses().find(c => c.id === courseId);
     if (!course) {
-      return App.pageHead(t("s.forum"), t("f.askSub")) +
+      return '<div class="qa-page">' +
+        '<div class="pl-center-head">' + App.pageHead(t("s.forum"), t("f.askSub")) + '</div>' +
         '<div class="empty">' + ic("info") + '<h3>' + t("f.notEnrolled") + '</h3>' +
-        '<button class="btn btn-primary mt" onclick="App.go(\'qa\')">' + t("f.backQa") + '</button></div>';
+        '<button class="btn btn-primary mt" onclick="App.go(\'qa\')">' + t("f.backQa") + '</button></div></div>';
     }
     if (qaCourse !== course.id) { qaCourse = course.id; App.store.set("qaCourse", course.id); }
     if (qaChapter && !App.chaptersOf(course.id).some(c => c.id === qaChapter)) qaChapter = null;
@@ -565,14 +566,16 @@
     const rows = qaFiltered(scoped);
     const askBtn = '<button class="btn btn-primary btn-sm" onclick="App.qa.ask(\'' + course.id + '\', ' + (qaChapter ? "'" + qaChapter + "'" : "null") + ')">' + ic("plus") + t("f.askQuestion") + '</button>';
     const heading = qaChapter ? (App.chapter(qaChapter) || {}).title : t("f.allQuestions");
-    return '<button class="btn btn-ghost btn-sm" onclick="App.go(\'qa\')">' + ic("arrowLeft") + t("f.backQa") + '</button>' +
-      App.pageHead(qaEsc(course.title), num(stats.questions) + ' ' + t(stats.questions === 1 ? "f.questionOne" : "f.questions") + ' · ' +
-        num(stats.replies) + ' ' + t(stats.replies === 1 ? "f.replyOne" : "f.replyMany"), askBtn) +
+    return '<div class="qa-page">' +
+      '<button class="btn btn-ghost btn-sm" onclick="App.go(\'qa\')">' + ic("arrowLeft") + t("f.backQa") + '</button>' +
+      '<div class="pl-center-head">' + App.pageHead(qaEsc(course.title), num(stats.questions) + ' ' + t(stats.questions === 1 ? "f.questionOne" : "f.questions") + ' · ' +
+        num(stats.replies) + ' ' + t(stats.replies === 1 ? "f.replyOne" : "f.replyMany")) + '</div>' +
+      '<div class="qa-ask-row">' + askBtn + '</div>' +
       '<div class="section-head"><h2>' + t("f.chapters") + '</h2></div>' +
       '<div class="qa-chapter-head">' + qaChapterChips(course.id) + qaChapterPicker(course.id) + '</div>' +
       qaSearchBox(course.id) +
       '<div class="section-head"><h2>' + qaEsc(heading) + '</h2></div>' + qaToolbar() +
-      (rows.length ? '<div class="list">' + rows.map(qaThreadRow).join("") + '</div>' : qaEmpty());
+      (rows.length ? '<div class="list">' + rows.map(qaThreadRow).join("") + '</div>' : qaEmpty()) + '</div>';
   }
 
   V.qa = function (p) {
@@ -580,14 +583,17 @@
     qaChapter = null;
     const list = qaCourses();
     if (!list.length) {
-      return App.pageHead(t("s.forum"), t("f.askSub")) +
+      return '<div class="qa-page">' +
+        '<div class="pl-center-head">' + App.pageHead(t("s.forum"), t("f.askSub")) + '</div>' +
         '<div class="empty">' + ic("message") + '<h2>' + t("f.enrolFirst") + '</h2><p class="small">' + t("f.enrolFirstSub") + '</p>' +
-        '<button class="btn btn-primary mt" onclick="App.go(\'courses\')">' + t("f.enrolCta") + '</button></div>';
+        '<button class="btn btn-primary mt" onclick="App.go(\'courses\')">' + t("f.enrolCta") + '</button></div></div>';
     }
     const askBtn = '<button class="btn btn-primary btn-sm" onclick="App.qa.ask()">' + ic("plus") + t("f.askQuestion") + '</button>';
-    return App.pageHead(t("s.forum"), t("f.askSub"), askBtn) +
+    return '<div class="qa-page">' +
+      '<div class="pl-center-head">' + App.pageHead(t("s.forum"), t("f.askSub")) + '</div>' +
+      '<div class="qa-ask-row">' + askBtn + '</div>' +
       qaSearchBox() +
-      '<div class="section-head"><h2>' + t("p.myCourses") + '</h2></div>' + qaCourseCards() + recentQuestions(list);
+      '<div class="section-head"><h2>' + t("p.myCourses") + '</h2></div>' + qaCourseCards() + recentQuestions(list) + '</div>';
   };
   function recentQuestions(courses) {
     const recent = courses.flatMap(c => qaThreads(c.id)).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0,3);
