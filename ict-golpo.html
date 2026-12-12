@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-12T08:46:38Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-12T08:51:08Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3228,6 +3228,25 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .wk-page .wk-actions .btn:only-child{flex:0 1 auto}
   .wk-page .wk-actions .btn svg{width:15px;height:15px}
   .wk-page .wk-top .wk-card .stack{gap:8px;margin-top:6px}
+}
+
+/* ============ Wavy heroes flush to the header — top bleed fills the content padding (16px ≤960px / 22px >960px) ============ */
+@media(max-width:600px){
+  .pl-center-head::before,.pl-center-head.mc-band::before,.mc-page .pl-center-head.mc-band::before{top:-16px}
+}
+@media(min-width:1025px){
+  .pl-center-head::before,.pl-center-head.mc-band::before,.mc-page .pl-center-head.mc-band::before{top:-22px}
+}
+/* Practice hero sits 2px lower (.pl-page padding-top) — bleed 2px further to land flush */
+@media(max-width:960px){
+  .pl-page .pl-hero::before{top:-18px}
+}
+@media(min-width:961px){
+  .pl-page .pl-hero::before{top:-24px}
+}
+/* Q&A course forum: keep the back button clear of the taller desktop bleed */
+@media(min-width:961px){
+  .qa-page>.btn-ghost+.pl-center-head{margin-top:26px}
 }
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23608FFB'/%3E%3Ctext x='16' y='21' font-size='11' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EICT%3C/text%3E%3C/svg%3E">
