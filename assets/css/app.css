@@ -3247,3 +3247,57 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 .pl-center-head .page-sub,.pl-center-head .mc-sub,.wk-page .pl-center-head .page-sub,.pl-page .pl-hero p{color:#24466A}
 [data-theme=dark] .pl-center-head h1,[data-theme=dark] .pl-center-head.mc-band h1,[data-theme=dark] .pl-page .pl-hero h1{color:var(--ink)}
 [data-theme=dark] .pl-center-head .page-sub,[data-theme=dark] .pl-center-head .mc-sub,[data-theme=dark] .wk-page .pl-center-head .page-sub,[data-theme=dark] .pl-page .pl-hero p{color:#A9BEDD}
+
+/* ============ Tablet polish (601–1024px) — Weekly Exams + sister student pages: centered 720px column, tablet type scale ============ */
+@media(min-width:601px) and (max-width:1024px){
+  /* Weekly Exams: hero stays full-bleed, the card pair is capped at 720px (side-by-side from 901px as today) */
+  .wk-page .wk-top{max-width:720px;margin-inline:auto;gap:20px}
+  .wk-page .empty{max-width:720px;margin-inline:auto}
+  .wk-page .wk-top .wk-card.pad-l{padding:24px}
+  .wk-page .wk-card h3{font-size:18px}
+  .wk-page .exam-overview h2{font-size:22px}
+  .wk-page .wk-next-meta{font-size:14px}
+  .wk-page .wk-card .small{font-size:13.5px;line-height:1.55}
+  .wk-page .wk-card .tiny{font-size:13.5px}
+  /* plain-heading sister pages share the centered column + heading step */
+  .res-page,.lb-page,.ex-page,.qa-thread-page{max-width:720px;margin-inline:auto}
+  .res-page .page-title,.lb-page .page-title,.ex-page .page-title{font-size:26px}
+  .res-page .page-sub,.lb-page .page-sub,.ex-page .page-sub{font-size:14px}
+  .res-page .notice,.lb-page .notice,.ex-page .notice{font-size:14px;line-height:1.6}
+  .res-page .small,.lb-page .small,.ex-page .small{font-size:13.5px}
+  .res-page .tiny,.lb-page .tiny,.ex-page .tiny{font-size:12.5px}
+  /* Results rows */
+  .res-page .list{gap:12px}
+  .res-page .li{padding:16px 18px;gap:14px}
+  .res-page .li .li-t{font-size:18px}
+  .res-page .li .li-s{font-size:14px}
+  .res-page .res-score{font-size:19px;white-space:nowrap}
+  /* Leaderboard */
+  .lb-page .tabs button{font-size:13.5px;padding:10px 16px}
+  .lb-page .podium .face{width:64px;height:64px}
+  .lb-page table.data{font-size:14px}
+  .lb-page table.data th{font-size:12px}
+  .lb-page table.data td{padding:14px 16px}
+  /* Q&A thread detail (body/reply text already 16px — left untouched, only headings/meta step up) */
+  .qa-thread-page .qa-crumb{font-size:13.5px}
+  .qa-thread-page .qa-thread-title{font-size:22px}
+  .qa-thread-page .qa-replies-head h2{font-size:20px}
+  .qa-thread-page .qa-reply-card{padding:18px}
+  .qa-thread-page .qa-reply-name{font-size:14.5px}
+  .qa-thread-page .qa-reply-time{font-size:13px}
+  .qa-thread-page .qa-composer .textarea{font-size:14.5px}
+  .qa-thread-page .small{font-size:13.5px}
+  .qa-thread-page .tiny{font-size:12.5px}
+  /* Exam intro + take */
+  .ex-page .card.pad-l{padding:24px}
+  .ex-page .card h3{font-size:18px}
+  .ex-page .stat{padding:18px}
+  .ex-page .stat .k{font-size:12.5px}
+  .ex-page .stat .v{font-size:26px}
+  .ex-page .li .li-t{font-size:16px}
+  .ex-page .li .li-s{font-size:13.5px}
+  .ex-page .opt{font-size:15px;padding:16px 18px}
+  .ex-page .opt .key{width:28px;height:28px;font-size:12px}
+  .ex-page .timer-pill{font-size:14px;padding:8px 14px}
+  .ex-page .qnav{gap:10px}
+}

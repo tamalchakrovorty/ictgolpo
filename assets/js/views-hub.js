@@ -490,14 +490,14 @@
     const rowHtml = r => { const you = r.studentId === uid();
       return '<tr' + (you ? ' style="background:rgba(96,143,251,.08);font-weight:700"' : '') + '><td><b>' + num(r.pos) + '</b></td><td>' + (you ? t("lb.you") + " · " : "") + esc(displayName(r)) + '</td>' +
         '<td class="small muted">' + esc(r.college || "—") + '</td><td><b>' + num(r.val) + '%</b></td><td>' + (lbTab === "improved" ? '<span class="badge ' + (r.gain > 0 ? "green" : r.gain < 0 ? "red" : "gray") + '">' + (r.gain > 0 ? "▲ " : r.gain < 0 ? "▼ " : "") + num(Math.abs(r.gain)) + '</span>' : move(r)) + '</td></tr>'; };
-    return App.pageHead(t("s.leaderboard"), t("lb.sub"), '<button class="btn-outline btn btn-sm" onclick="App.go(\'settings/privacy\')">' + ic("eye") + t("lb.privacy") + '</button>') +
+    return '<div class="lb-page">' + App.pageHead(t("s.leaderboard"), t("lb.sub"), '<button class="btn-outline btn btn-sm" onclick="App.go(\'settings/privacy\')">' + ic("eye") + t("lb.privacy") + '</button>') +
       band + tabs +
       (list.length >= 3 ? '<div class="card"><div class="podium">' + podium(top[1]) + podium(top[0]) + podium(top[2]) + '</div></div>' : '') +
       '<div class="table-wrap mt"><table class="data"><thead><tr><th>#</th><th>' + t("lb.student") + '</th><th>' + t("lb.college") + '</th><th>' + t(lbTab === "week" ? "lb.weekScore" : "lb.score") + '</th><th>' + t("lb.move") + '</th></tr></thead><tbody>' +
         list.map(rowHtml).join("") + '</tbody></table></div>' +
       (me2 ? '' : '') +
       '<div class="notice mt">' + ic("shield") + ' ' + fill(t("lb.yourSetting"), { v: t("lb.opt_" + pref) }) + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'settings/privacy\')">' + t("a.edit") + '</a></div>' +
-      '<p class="small muted mt">' + fill(t("lb.how"), W()) + '</p>';
+      '<p class="small muted mt">' + fill(t("lb.how"), W()) + '</p></div>';
   };
 
   /* ======================= live classes ======================= */

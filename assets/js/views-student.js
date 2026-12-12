@@ -653,9 +653,9 @@
     const cid = th.courseId || "c1";
     /* students may only open threads from courses they are enrolled in */
     if (!qaStaff() && !qaCourses().some(c => c.id === cid)) {
-      return App.pageHead(t("s.forum"), t("f.askSub")) +
+      return '<div class="qa-thread-page">' + App.pageHead(t("s.forum"), t("f.askSub")) +
         '<div class="empty">' + ic("lock") + '<h3>' + t("f.notEnrolled") + '</h3>' +
-        '<button class="btn btn-primary mt" onclick="App.go(\'qa\')">' + t("f.backQa") + '</button></div>';
+        '<button class="btn btn-primary mt" onclick="App.go(\'qa\')">' + t("f.backQa") + '</button></div></div>';
     }
     const course = App.course(cid), ch = App.chapter(th.chapterId);
     const ls = th.lessonId ? App.lesson(th.lessonId) : null;
@@ -665,7 +665,7 @@
     const back = staff ? "forum-inbox" : "qa/c/" + cid;
     const backLabel = staff ? t("t.forum") : t("f.backQa");
     const status = th.solvedReplyId ? ["f.solved", "green"] : th.status === "answered" ? ["f.answered", "green"] : ["f.waiting", "amber"];
-    return '<button class="btn btn-ghost btn-sm" onclick="App.go(\'' + back + '\')">' + ic("arrowLeft") + backLabel + '</button>' +
+    return '<div class="qa-thread-page"><button class="btn btn-ghost btn-sm" onclick="App.go(\'' + back + '\')">' + ic("arrowLeft") + backLabel + '</button>' +
       '<div class="qa-crumb mt-s">' +
         (course ? '<a class="qa-crumb-link" onclick="App.go(\'qa/c/' + cid + '\')">' + qaEsc(course.title) + '</a><span>›</span>' : '') +
         '<span>' + qaEsc(ch ? ch.title : "") + '</span>' + (ls ? '<span>›</span><span>' + qaEsc(ls.title) + '</span>' : '') + '</div>' +
@@ -692,7 +692,7 @@
       ((!th.locked || staff) ? '<div class="card p mt qa-composer"><div class="qa-replyto-chip" id="qa-replyto" hidden>' + t("f.replyTo") + ' <b id="qa-replyto-name"></b>' +
           '<button type="button" onclick="App.qa.cancelReply()" aria-label="' + t("a.cancel") + '">' + ic("close") + '</button></div>' +
           '<textarea class="textarea" id="qa-reply" placeholder="' + t("f.reply") + '"></textarea>' +
-          '<div class="row mt-s"><button class="btn btn-primary" onclick="App.qa.reply(\'' + th.id + '\')">' + ic("send") + t("f.replyBtn") + '</button></div></div>' : '');
+          '<div class="row mt-s"><button class="btn btn-primary" onclick="App.qa.reply(\'' + th.id + '\')">' + ic("send") + t("f.replyBtn") + '</button></div></div>' : '') + '</div>';
   };
 
   /* course → chapter → lesson cascade used by the ask-question modal */

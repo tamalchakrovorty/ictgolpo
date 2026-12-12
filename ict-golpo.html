@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-12T09:06:02Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-12T09:32:02Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3260,6 +3260,60 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 .pl-center-head .page-sub,.pl-center-head .mc-sub,.wk-page .pl-center-head .page-sub,.pl-page .pl-hero p{color:#24466A}
 [data-theme=dark] .pl-center-head h1,[data-theme=dark] .pl-center-head.mc-band h1,[data-theme=dark] .pl-page .pl-hero h1{color:var(--ink)}
 [data-theme=dark] .pl-center-head .page-sub,[data-theme=dark] .pl-center-head .mc-sub,[data-theme=dark] .wk-page .pl-center-head .page-sub,[data-theme=dark] .pl-page .pl-hero p{color:#A9BEDD}
+
+/* ============ Tablet polish (601–1024px) — Weekly Exams + sister student pages: centered 720px column, tablet type scale ============ */
+@media(min-width:601px) and (max-width:1024px){
+  /* Weekly Exams: hero stays full-bleed, the card pair is capped at 720px (side-by-side from 901px as today) */
+  .wk-page .wk-top{max-width:720px;margin-inline:auto;gap:20px}
+  .wk-page .empty{max-width:720px;margin-inline:auto}
+  .wk-page .wk-top .wk-card.pad-l{padding:24px}
+  .wk-page .wk-card h3{font-size:18px}
+  .wk-page .exam-overview h2{font-size:22px}
+  .wk-page .wk-next-meta{font-size:14px}
+  .wk-page .wk-card .small{font-size:13.5px;line-height:1.55}
+  .wk-page .wk-card .tiny{font-size:13.5px}
+  /* plain-heading sister pages share the centered column + heading step */
+  .res-page,.lb-page,.ex-page,.qa-thread-page{max-width:720px;margin-inline:auto}
+  .res-page .page-title,.lb-page .page-title,.ex-page .page-title{font-size:26px}
+  .res-page .page-sub,.lb-page .page-sub,.ex-page .page-sub{font-size:14px}
+  .res-page .notice,.lb-page .notice,.ex-page .notice{font-size:14px;line-height:1.6}
+  .res-page .small,.lb-page .small,.ex-page .small{font-size:13.5px}
+  .res-page .tiny,.lb-page .tiny,.ex-page .tiny{font-size:12.5px}
+  /* Results rows */
+  .res-page .list{gap:12px}
+  .res-page .li{padding:16px 18px;gap:14px}
+  .res-page .li .li-t{font-size:18px}
+  .res-page .li .li-s{font-size:14px}
+  .res-page .res-score{font-size:19px;white-space:nowrap}
+  /* Leaderboard */
+  .lb-page .tabs button{font-size:13.5px;padding:10px 16px}
+  .lb-page .podium .face{width:64px;height:64px}
+  .lb-page table.data{font-size:14px}
+  .lb-page table.data th{font-size:12px}
+  .lb-page table.data td{padding:14px 16px}
+  /* Q&A thread detail (body/reply text already 16px — left untouched, only headings/meta step up) */
+  .qa-thread-page .qa-crumb{font-size:13.5px}
+  .qa-thread-page .qa-thread-title{font-size:22px}
+  .qa-thread-page .qa-replies-head h2{font-size:20px}
+  .qa-thread-page .qa-reply-card{padding:18px}
+  .qa-thread-page .qa-reply-name{font-size:14.5px}
+  .qa-thread-page .qa-reply-time{font-size:13px}
+  .qa-thread-page .qa-composer .textarea{font-size:14.5px}
+  .qa-thread-page .small{font-size:13.5px}
+  .qa-thread-page .tiny{font-size:12.5px}
+  /* Exam intro + take */
+  .ex-page .card.pad-l{padding:24px}
+  .ex-page .card h3{font-size:18px}
+  .ex-page .stat{padding:18px}
+  .ex-page .stat .k{font-size:12.5px}
+  .ex-page .stat .v{font-size:26px}
+  .ex-page .li .li-t{font-size:16px}
+  .ex-page .li .li-s{font-size:13.5px}
+  .ex-page .opt{font-size:15px;padding:16px 18px}
+  .ex-page .opt .key{width:28px;height:28px;font-size:12px}
+  .ex-page .timer-pill{font-size:14px;padding:8px 14px}
+  .ex-page .qnav{gap:10px}
+}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23608FFB'/%3E%3Ctext x='16' y='21' font-size='11' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EICT%3C/text%3E%3C/svg%3E">
 </head>
@@ -7459,9 +7513,9 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
     const cid = th.courseId || "c1";
     /* students may only open threads from courses they are enrolled in */
     if (!qaStaff() && !qaCourses().some(c => c.id === cid)) {
-      return App.pageHead(t("s.forum"), t("f.askSub")) +
+      return '<div class="qa-thread-page">' + App.pageHead(t("s.forum"), t("f.askSub")) +
         '<div class="empty">' + ic("lock") + '<h3>' + t("f.notEnrolled") + '</h3>' +
-        '<button class="btn btn-primary mt" onclick="App.go(\'qa\')">' + t("f.backQa") + '</button></div>';
+        '<button class="btn btn-primary mt" onclick="App.go(\'qa\')">' + t("f.backQa") + '</button></div></div>';
     }
     const course = App.course(cid), ch = App.chapter(th.chapterId);
     const ls = th.lessonId ? App.lesson(th.lessonId) : null;
@@ -7471,7 +7525,7 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
     const back = staff ? "forum-inbox" : "qa/c/" + cid;
     const backLabel = staff ? t("t.forum") : t("f.backQa");
     const status = th.solvedReplyId ? ["f.solved", "green"] : th.status === "answered" ? ["f.answered", "green"] : ["f.waiting", "amber"];
-    return '<button class="btn btn-ghost btn-sm" onclick="App.go(\'' + back + '\')">' + ic("arrowLeft") + backLabel + '</button>' +
+    return '<div class="qa-thread-page"><button class="btn btn-ghost btn-sm" onclick="App.go(\'' + back + '\')">' + ic("arrowLeft") + backLabel + '</button>' +
       '<div class="qa-crumb mt-s">' +
         (course ? '<a class="qa-crumb-link" onclick="App.go(\'qa/c/' + cid + '\')">' + qaEsc(course.title) + '</a><span>›</span>' : '') +
         '<span>' + qaEsc(ch ? ch.title : "") + '</span>' + (ls ? '<span>›</span><span>' + qaEsc(ls.title) + '</span>' : '') + '</div>' +
@@ -7498,7 +7552,7 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
       ((!th.locked || staff) ? '<div class="card p mt qa-composer"><div class="qa-replyto-chip" id="qa-replyto" hidden>' + t("f.replyTo") + ' <b id="qa-replyto-name"></b>' +
           '<button type="button" onclick="App.qa.cancelReply()" aria-label="' + t("a.cancel") + '">' + ic("close") + '</button></div>' +
           '<textarea class="textarea" id="qa-reply" placeholder="' + t("f.reply") + '"></textarea>' +
-          '<div class="row mt-s"><button class="btn btn-primary" onclick="App.qa.reply(\'' + th.id + '\')">' + ic("send") + t("f.replyBtn") + '</button></div></div>' : '');
+          '<div class="row mt-s"><button class="btn btn-primary" onclick="App.qa.reply(\'' + th.id + '\')">' + ic("send") + t("f.replyBtn") + '</button></div></div>' : '') + '</div>';
   };
 
   /* course → chapter → lesson cascade used by the ask-question modal */
@@ -9107,11 +9161,11 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   /* ======================= exam: intro, take, part 2 ======================= */
   V.exam = function (p) {
     const e = examOf(p[0]);
-    if (!e) return backBtn("weekly-exams", t("s.weekly")) + App.empty(t("xm.notFound"), '<button class="btn btn-primary" onclick="App.go(\'weekly-exams\')">' + t("s.weekly") + '</button>');
-    if (p[1] === "part2") return part2(e, p[2]);
+    if (!e) return '<div class="ex-page">' + backBtn("weekly-exams", t("s.weekly")) + App.empty(t("xm.notFound"), '<button class="btn btn-primary" onclick="App.go(\'weekly-exams\')">' + t("s.weekly") + '</button>') + '</div>';
+    if (p[1] === "part2") return '<div class="ex-page">' + part2(e, p[2]) + '</div>';
     const r = run();
-    if (r && r.examId === e.id) return take(e, r);
-    return intro(e, p[1] === "practice" || e.kind === "demo");
+    if (r && r.examId === e.id) return '<div class="ex-page ex-take">' + take(e, r) + '</div>';
+    return '<div class="ex-page ex-intro">' + intro(e, p[1] === "practice" || e.kind === "demo") + '</div>';
   };
   function intro(e, practice) {
     const demo = e.kind === "demo";
@@ -9373,14 +9427,14 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
     return '<div class="li clickable" onclick="App.go(\'result/' + r.id + '\')"><span class="tile ' + (pub ? "green" : "amber") + '">' + ic(pub ? "check" : "clock") + '</span>' +
       '<div class="grow"><div class="li-t">' + esc(e.title) + '</div><div class="li-s">' + kindLabel(r) + ' · ' + fmtDate(r.submittedAt) +
         (pub ? '' : ' · ' + t((STATE[r.state] || STATE.CQ_PENDING)[0])) + '</div></div>' +
-      (pub ? '<b style="font-size:17px;white-space:nowrap">' + num(r.total) + ' <span class="small muted">/ ' + num(r.maxTotal) + '</span></b>' : stateBadge(r)) + '</div>';
+      (pub ? '<b class="res-score">' + num(r.total) + ' <span class="small muted">/ ' + num(r.maxTotal) + '</span></b>' : stateBadge(r)) + '</div>';
   }
   V.results = function () {
     const mine = myResults();
-    return App.pageHead(t("s.results"), t("xm.resultsSub"), '<button class="btn btn-outline btn-sm" onclick="App.go(\'weekly-exams\')">' + ic("calendar") + t("s.weekly") + '</button>') +
+    return '<div class="res-page">' + App.pageHead(t("s.results"), t("xm.resultsSub"), '<button class="btn btn-outline btn-sm" onclick="App.go(\'weekly-exams\')">' + ic("calendar") + t("s.weekly") + '</button>') +
       (mine.length ? '<div class="list">' + mine.map(resultRow).join("") + '</div>'
         : App.empty(t("xm.noResults"), '<button class="btn btn-primary" onclick="App.go(\'weekly-exams\')">' + t("s.weekly") + '</button>')) +
-      '<div class="notice mt">' + ic("info") + ' ' + t("xm.finalNote") + '</div>';
+      '<div class="notice mt">' + ic("info") + ' ' + t("xm.finalNote") + '</div></div>';
   };
 
   let solFilter = "wrong";
@@ -11537,14 +11591,14 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
     const rowHtml = r => { const you = r.studentId === uid();
       return '<tr' + (you ? ' style="background:rgba(96,143,251,.08);font-weight:700"' : '') + '><td><b>' + num(r.pos) + '</b></td><td>' + (you ? t("lb.you") + " · " : "") + esc(displayName(r)) + '</td>' +
         '<td class="small muted">' + esc(r.college || "—") + '</td><td><b>' + num(r.val) + '%</b></td><td>' + (lbTab === "improved" ? '<span class="badge ' + (r.gain > 0 ? "green" : r.gain < 0 ? "red" : "gray") + '">' + (r.gain > 0 ? "▲ " : r.gain < 0 ? "▼ " : "") + num(Math.abs(r.gain)) + '</span>' : move(r)) + '</td></tr>'; };
-    return App.pageHead(t("s.leaderboard"), t("lb.sub"), '<button class="btn-outline btn btn-sm" onclick="App.go(\'settings/privacy\')">' + ic("eye") + t("lb.privacy") + '</button>') +
+    return '<div class="lb-page">' + App.pageHead(t("s.leaderboard"), t("lb.sub"), '<button class="btn-outline btn btn-sm" onclick="App.go(\'settings/privacy\')">' + ic("eye") + t("lb.privacy") + '</button>') +
       band + tabs +
       (list.length >= 3 ? '<div class="card"><div class="podium">' + podium(top[1]) + podium(top[0]) + podium(top[2]) + '</div></div>' : '') +
       '<div class="table-wrap mt"><table class="data"><thead><tr><th>#</th><th>' + t("lb.student") + '</th><th>' + t("lb.college") + '</th><th>' + t(lbTab === "week" ? "lb.weekScore" : "lb.score") + '</th><th>' + t("lb.move") + '</th></tr></thead><tbody>' +
         list.map(rowHtml).join("") + '</tbody></table></div>' +
       (me2 ? '' : '') +
       '<div class="notice mt">' + ic("shield") + ' ' + fill(t("lb.yourSetting"), { v: t("lb.opt_" + pref) }) + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'settings/privacy\')">' + t("a.edit") + '</a></div>' +
-      '<p class="small muted mt">' + fill(t("lb.how"), W()) + '</p>';
+      '<p class="small muted mt">' + fill(t("lb.how"), W()) + '</p></div>';
   };
 
   /* ======================= live classes ======================= */

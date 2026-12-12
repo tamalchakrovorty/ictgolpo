@@ -110,11 +110,11 @@
   /* ======================= exam: intro, take, part 2 ======================= */
   V.exam = function (p) {
     const e = examOf(p[0]);
-    if (!e) return backBtn("weekly-exams", t("s.weekly")) + App.empty(t("xm.notFound"), '<button class="btn btn-primary" onclick="App.go(\'weekly-exams\')">' + t("s.weekly") + '</button>');
-    if (p[1] === "part2") return part2(e, p[2]);
+    if (!e) return '<div class="ex-page">' + backBtn("weekly-exams", t("s.weekly")) + App.empty(t("xm.notFound"), '<button class="btn btn-primary" onclick="App.go(\'weekly-exams\')">' + t("s.weekly") + '</button>') + '</div>';
+    if (p[1] === "part2") return '<div class="ex-page">' + part2(e, p[2]) + '</div>';
     const r = run();
-    if (r && r.examId === e.id) return take(e, r);
-    return intro(e, p[1] === "practice" || e.kind === "demo");
+    if (r && r.examId === e.id) return '<div class="ex-page ex-take">' + take(e, r) + '</div>';
+    return '<div class="ex-page ex-intro">' + intro(e, p[1] === "practice" || e.kind === "demo") + '</div>';
   };
   function intro(e, practice) {
     const demo = e.kind === "demo";
@@ -376,14 +376,14 @@
     return '<div class="li clickable" onclick="App.go(\'result/' + r.id + '\')"><span class="tile ' + (pub ? "green" : "amber") + '">' + ic(pub ? "check" : "clock") + '</span>' +
       '<div class="grow"><div class="li-t">' + esc(e.title) + '</div><div class="li-s">' + kindLabel(r) + ' · ' + fmtDate(r.submittedAt) +
         (pub ? '' : ' · ' + t((STATE[r.state] || STATE.CQ_PENDING)[0])) + '</div></div>' +
-      (pub ? '<b style="font-size:17px;white-space:nowrap">' + num(r.total) + ' <span class="small muted">/ ' + num(r.maxTotal) + '</span></b>' : stateBadge(r)) + '</div>';
+      (pub ? '<b class="res-score">' + num(r.total) + ' <span class="small muted">/ ' + num(r.maxTotal) + '</span></b>' : stateBadge(r)) + '</div>';
   }
   V.results = function () {
     const mine = myResults();
-    return App.pageHead(t("s.results"), t("xm.resultsSub"), '<button class="btn btn-outline btn-sm" onclick="App.go(\'weekly-exams\')">' + ic("calendar") + t("s.weekly") + '</button>') +
+    return '<div class="res-page">' + App.pageHead(t("s.results"), t("xm.resultsSub"), '<button class="btn btn-outline btn-sm" onclick="App.go(\'weekly-exams\')">' + ic("calendar") + t("s.weekly") + '</button>') +
       (mine.length ? '<div class="list">' + mine.map(resultRow).join("") + '</div>'
         : App.empty(t("xm.noResults"), '<button class="btn btn-primary" onclick="App.go(\'weekly-exams\')">' + t("s.weekly") + '</button>')) +
-      '<div class="notice mt">' + ic("info") + ' ' + t("xm.finalNote") + '</div>';
+      '<div class="notice mt">' + ic("info") + ' ' + t("xm.finalNote") + '</div></div>';
   };
 
   let solFilter = "wrong";
