@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-12T09:02:48Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-12T09:06:02Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3223,12 +3223,15 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .wk-page .exam-overview .small{margin-top:6px}
   .wk-page .exam-overview .tiny{margin-top:6px}
   .wk-page .wk-actions{flex-wrap:nowrap;gap:8px;margin-top:10px}
-  .wk-page .wk-actions .btn{flex:1 1 0;min-width:0;padding:4px 10px;gap:6px;white-space:normal;line-height:1.15}
+  .wk-page .wk-actions .btn{flex:1 1 0;min-width:0;padding:4px 6px;gap:4px;white-space:normal;line-height:1.15;font-size:11.5px}
   .wk-page .wk-actions .btn:first-child{flex-grow:1.25}
-  .wk-page .wk-actions.wk-locked .btn:first-child{flex-grow:1}
+  .wk-page .wk-actions.wk-locked .btn:first-child{flex-grow:1.45}
   .wk-page .wk-actions .btn:only-child{flex:0 1 auto}
   .wk-page .wk-actions .btn svg{width:15px;height:15px}
   .wk-page .wk-top .wk-card .stack{gap:8px;margin-top:6px}
+}
+@media(max-width:340px){
+  .wk-page .wk-actions .btn{font-size:10px}
 }
 
 /* ============ Wavy heroes flush to the header — top bleed fills the content padding (16px ≤960px / 22px >960px) ============ */
