@@ -3212,6 +3212,7 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .wk-page .wk-actions{flex-wrap:nowrap;gap:8px;margin-top:10px}
   .wk-page .wk-actions .btn{flex:1 1 0;min-width:0;padding:4px 10px;gap:6px;white-space:normal;line-height:1.15}
   .wk-page .wk-actions .btn:first-child{flex-grow:1.25}
+  .wk-page .wk-actions.wk-locked .btn:first-child{flex-grow:1}
   .wk-page .wk-actions .btn:only-child{flex:0 1 auto}
   .wk-page .wk-actions .btn svg{width:15px;height:15px}
   .wk-page .wk-top .wk-card .stack{gap:8px;margin-top:6px}

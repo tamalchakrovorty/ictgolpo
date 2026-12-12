@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-12T08:57:48Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-12T09:02:48Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3225,6 +3225,7 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .wk-page .wk-actions{flex-wrap:nowrap;gap:8px;margin-top:10px}
   .wk-page .wk-actions .btn{flex:1 1 0;min-width:0;padding:4px 10px;gap:6px;white-space:normal;line-height:1.15}
   .wk-page .wk-actions .btn:first-child{flex-grow:1.25}
+  .wk-page .wk-actions.wk-locked .btn:first-child{flex-grow:1}
   .wk-page .wk-actions .btn:only-child{flex:0 1 auto}
   .wk-page .wk-actions .btn svg{width:15px;height:15px}
   .wk-page .wk-top .wk-card .stack{gap:8px;margin-top:6px}
@@ -3946,7 +3947,7 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
     "xm.when": "When", "xm.questions": "Questions", "xm.time": "Time", "xm.marks": "Marks", "xm.attempts": "Attempts", "xm.unlimited": "Unlimited",
     "xm.qMix": "{n} MCQ + {m} CQ", "xm.timeMix": "{n} + {m} min",
     "xm.covers": "Covers: {topics}.", "xm.window": "Opens at {from}, closes at {to}.",
-    "xm.opensAt": "Opens {day} {time}", "xm.opensToast": "The exam opens on {day} at {time}.", "xm.closed": "This exam has closed",
+    "xm.opensAt": "Opens {day} {time}", "xm.closesAt": "Closes {time}", "xm.opensToast": "The exam opens on {day} at {time}.", "xm.closed": "This exam has closed",
     "xm.lockedSub": "Come back when the window opens. Until then you can try a practice run.", "xm.closedSub": "The exam window has ended. You can still do a practice run.",
     "xm.viewResult": "View result", "xm.resume": "Resume exam", "xm.practiceTry": "Try a practice run",
     "xm.practiceNote": "A practice run uses the same questions and timer, but it is not counted in your rank.",
@@ -4810,7 +4811,7 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
     "xm.when": "কখন", "xm.questions": "প্রশ্ন", "xm.time": "সময়", "xm.marks": "নম্বর", "xm.attempts": "চেষ্টা", "xm.unlimited": "সীমাহীন",
     "xm.qMix": "{n}টি MCQ + {m}টি সৃজনশীল", "xm.timeMix": "{n} + {m} মিনিট",
     "xm.covers": "বিষয়: {topics}।", "xm.window": "খুলবে {from}-এ, বন্ধ হবে {to}-এ।",
-    "xm.opensAt": "খুলবে {day} {time}", "xm.opensToast": "পরীক্ষা খুলবে {day} {time}-এ।", "xm.closed": "এই পরীক্ষা বন্ধ হয়ে গেছে",
+    "xm.opensAt": "খুলবে {day} {time}", "xm.closesAt": "বন্ধ হবে {time}", "xm.opensToast": "পরীক্ষা খুলবে {day} {time}-এ।", "xm.closed": "এই পরীক্ষা বন্ধ হয়ে গেছে",
     "xm.lockedSub": "সময় হলে ফিরে আসুন। ততক্ষণ অনুশীলন পরীক্ষা দিতে পারেন।", "xm.closedSub": "পরীক্ষার সময় শেষ। অনুশীলন পরীক্ষা এখনও দেওয়া যাবে।",
     "xm.viewResult": "ফলাফল দেখুন", "xm.resume": "পরীক্ষা চালিয়ে যান", "xm.practiceTry": "অনুশীলন পরীক্ষা দিন",
     "xm.practiceNote": "অনুশীলন পরীক্ষায় একই প্রশ্ন ও টাইমার থাকে, তবে র‍্যাঙ্কে গণ্য হয় না।",
@@ -9073,7 +9074,7 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
     if (next) {
       const w = examWindow(next), res = myResult(next.id, false), days = Math.ceil((w.from - Date.now()) / 864e5);
       const topics = [...new Set(next.qids.map(q => Q(q).lessonId).filter(Boolean))].map(lessonTitle).join(", ");
-      const badge = w.open ? '<span class="badge red">● ' + t("xm.openNow") + '</span>'
+      const badge = w.open ? '<span class="badge red">● ' + t("xm.openNow") + ' · ' + fill(t("xm.closesAt"), { time: fmtTime(next.windowTo) }) + '</span>'
         : '<span class="badge amber">' + (days <= 0 ? t("xm.today") : days === 1 ? t("xm.tomorrow") : fill(t("xm.inDays"), { n: days })) + '</span>';
       let main;
       if (res) main = '<button class="btn btn-primary" onclick="App.go(\'result/' + res.id + '\')">' + t("xm.viewResult") + ' ' + ic("arrowRight") + '</button>';
@@ -9081,14 +9082,15 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
       else if (w.open) main = '<button class="btn btn-primary" onclick="App.go(\'exam/' + next.id + '\')">' + t("ex.start") + ' ' + ic("arrowRight") + '</button>';
       else main = '<button class="btn btn-soft" aria-disabled="true" onclick="App.ex.locked(\'' + next.id + '\')">' +
         ic("lock") + fill(t("xm.opensAt"), { day: fmtDay(next.windowFrom), time: fmtTime(next.windowFrom) }) + '</button>';
+      const locked = !res && !w.open && !(r && r.examId === next.id && !r.practice);
       nextCard = '<div class="card p pad-l exam-overview wk-card"><div class="between"><div class="eyebrow">' + t("xm.next") + '</div>' + badge + '</div>' +
         '<h2 class="mt-s">' + esc(next.title) + '</h2>' +
         '<p class="wk-next-meta">' + fmtDate(next.windowFrom) + ' · ' + fmtTime(next.windowFrom) + ' · ' +
           fill(t("xm.qMix"), { n: next.qids.length, m: next.cqId ? 1 : 0 }) + ' · ' +
           fill(t("xm.timeMix"), { n: next.mcqMins, m: next.cqMins || 0 }) + '</p>' +
         '<p class="small mt-s">' + fill(t("xm.covers"), { topics }) + '</p>' +
-        '<div class="row wrap mt wk-actions">' + main +
-          (res ? '' : '<button class="btn btn-outline" onclick="App.go(\'exam/' + next.id + '/practice\')">' + t("xm.practiceTry") + '</button>') + '</div>' +
+        '<div class="row wrap mt wk-actions' + (locked ? ' wk-locked' : '') + '">' + main +
+          (res ? '' : '<button class="btn ' + (locked ? 'btn-primary' : 'btn-outline') + '" onclick="App.go(\'exam/' + next.id + '/practice\')">' + t("xm.practiceTry") + '</button>') + '</div>' +
         (!res && !w.open ? '<p class="tiny muted mt-s">' + t("xm.practiceNote") + '</p>' : '') + '</div>';
     }
     const rules = '<div class="card p pad-l wk-card"><h3>' + t("xm.rules") + '</h3><div class="stack mt-s small">' +

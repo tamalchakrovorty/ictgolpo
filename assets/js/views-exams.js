@@ -80,7 +80,7 @@
     if (next) {
       const w = examWindow(next), res = myResult(next.id, false), days = Math.ceil((w.from - Date.now()) / 864e5);
       const topics = [...new Set(next.qids.map(q => Q(q).lessonId).filter(Boolean))].map(lessonTitle).join(", ");
-      const badge = w.open ? '<span class="badge red">● ' + t("xm.openNow") + '</span>'
+      const badge = w.open ? '<span class="badge red">● ' + t("xm.openNow") + ' · ' + fill(t("xm.closesAt"), { time: fmtTime(next.windowTo) }) + '</span>'
         : '<span class="badge amber">' + (days <= 0 ? t("xm.today") : days === 1 ? t("xm.tomorrow") : fill(t("xm.inDays"), { n: days })) + '</span>';
       let main;
       if (res) main = '<button class="btn btn-primary" onclick="App.go(\'result/' + res.id + '\')">' + t("xm.viewResult") + ' ' + ic("arrowRight") + '</button>';
@@ -88,14 +88,15 @@
       else if (w.open) main = '<button class="btn btn-primary" onclick="App.go(\'exam/' + next.id + '\')">' + t("ex.start") + ' ' + ic("arrowRight") + '</button>';
       else main = '<button class="btn btn-soft" aria-disabled="true" onclick="App.ex.locked(\'' + next.id + '\')">' +
         ic("lock") + fill(t("xm.opensAt"), { day: fmtDay(next.windowFrom), time: fmtTime(next.windowFrom) }) + '</button>';
+      const locked = !res && !w.open && !(r && r.examId === next.id && !r.practice);
       nextCard = '<div class="card p pad-l exam-overview wk-card"><div class="between"><div class="eyebrow">' + t("xm.next") + '</div>' + badge + '</div>' +
         '<h2 class="mt-s">' + esc(next.title) + '</h2>' +
         '<p class="wk-next-meta">' + fmtDate(next.windowFrom) + ' · ' + fmtTime(next.windowFrom) + ' · ' +
           fill(t("xm.qMix"), { n: next.qids.length, m: next.cqId ? 1 : 0 }) + ' · ' +
           fill(t("xm.timeMix"), { n: next.mcqMins, m: next.cqMins || 0 }) + '</p>' +
         '<p class="small mt-s">' + fill(t("xm.covers"), { topics }) + '</p>' +
-        '<div class="row wrap mt wk-actions">' + main +
-          (res ? '' : '<button class="btn btn-outline" onclick="App.go(\'exam/' + next.id + '/practice\')">' + t("xm.practiceTry") + '</button>') + '</div>' +
+        '<div class="row wrap mt wk-actions' + (locked ? ' wk-locked' : '') + '">' + main +
+          (res ? '' : '<button class="btn ' + (locked ? 'btn-primary' : 'btn-outline') + '" onclick="App.go(\'exam/' + next.id + '/practice\')">' + t("xm.practiceTry") + '</button>') + '</div>' +
         (!res && !w.open ? '<p class="tiny muted mt-s">' + t("xm.practiceNote") + '</p>' : '') + '</div>';
     }
     const rules = '<div class="card p pad-l wk-card"><h3>' + t("xm.rules") + '</h3><div class="stack mt-s small">' +
