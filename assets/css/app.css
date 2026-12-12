@@ -3236,10 +3236,10 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .qa-page>.btn-ghost+.pl-center-head{margin-top:26px}
 }
 
-/* ============ Wavy heroes — deep ocean gradient with white text (dark navy richened) ============ */
-.pl-center-head::before,.pl-center-head.mc-band::before,.pl-page .pl-hero::before{background:linear-gradient(115deg,#5E97DE 0%,#2F6FC2 65%,#84B6EF 100%)}
+/* ============ Wavy heroes — Dashboard Azure Bold gradient, dark ink text (dark navy richened) ============ */
+.pl-center-head::before,.pl-center-head.mc-band::before,.pl-page .pl-hero::before{background:linear-gradient(115deg,#7FA8DE 0%,#5B97DB 65%,#A9C6F0 100%)}
 [data-theme=dark] .pl-center-head::before,[data-theme=dark] .pl-center-head.mc-band::before,[data-theme=dark] .pl-page .pl-hero::before{background:linear-gradient(115deg,#162E57 0%,#23497E 65%,#12263F 100%)}
-.pl-center-head h1,.pl-center-head.mc-band h1,.pl-page .pl-hero h1{color:#fff}
-.pl-center-head .page-sub,.pl-center-head .mc-sub,.wk-page .pl-center-head .page-sub,.pl-page .pl-hero p{color:rgba(255,255,255,.94)}
+.pl-center-head h1,.pl-center-head.mc-band h1,.pl-page .pl-hero h1{color:var(--ink)}
+.pl-center-head .page-sub,.pl-center-head .mc-sub,.wk-page .pl-center-head .page-sub,.pl-page .pl-hero p{color:#24466A}
 [data-theme=dark] .pl-center-head h1,[data-theme=dark] .pl-center-head.mc-band h1,[data-theme=dark] .pl-page .pl-hero h1{color:var(--ink)}
 [data-theme=dark] .pl-center-head .page-sub,[data-theme=dark] .pl-center-head .mc-sub,[data-theme=dark] .wk-page .pl-center-head .page-sub,[data-theme=dark] .pl-page .pl-hero p{color:#A9BEDD}
