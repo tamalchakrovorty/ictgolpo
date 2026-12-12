@@ -3098,3 +3098,6 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 [data-theme=dark] .shell .crs .mc-page .crs-slider .card.crs-slide{background:linear-gradient(180deg,#1C2B44,#15223A);border-color:var(--line);box-shadow:0 12px 28px -18px rgba(0,0,0,.7)}
 .crs .mc-page .crs-ban .golpo-art{display:none}
 .crs .mc-page .crs-ban{justify-content:flex-end}
+/* duration tag strip removed — title now starts at the card top */
+.crs .mc-page .crs-ban{display:none}
+.crs .mc-page .crs-slide-b{padding-top:16px}
