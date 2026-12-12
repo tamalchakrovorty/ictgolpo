@@ -3053,3 +3053,42 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   background:
     radial-gradient(circle at calc(100% - 4%) 22%,transparent 40px,rgba(255,255,255,.16) 41px,transparent 42px,transparent 62px,rgba(255,255,255,.10) 63px,transparent 64px,transparent 84px,rgba(255,255,255,.06) 85px,transparent 86px),
     radial-gradient(circle at 2% 52%,transparent 30px,rgba(255,255,255,.12) 31px,transparent 32px,transparent 48px,rgba(255,255,255,.06) 49px,transparent 50px)}
+
+/* ============ My Courses — Enrolled wears Practice action-card styling; Explore wears Coming-up white panel (no banner) ============ */
+/* enrolled: Practice study-card surface, deco circle, circular icon well, pale chevron well */
+.crs .mc-page .mc-row{background:linear-gradient(180deg,#D7EBFF,#A9CAFA);border:1px solid #B9D3F2;border-radius:22px;box-shadow:0 7px 20px rgba(37,69,126,.09)}
+[data-theme=dark] .crs .mc-page .mc-row{background:linear-gradient(180deg,#233A5F,#1A2E4F);border-color:var(--line);box-shadow:0 7px 20px rgba(0,0,0,.45)}
+.crs .mc-page .mc-row:hover{box-shadow:0 10px 24px rgba(37,69,126,.12)}
+[data-theme=dark] .crs .mc-page .mc-row:hover{box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.crs .mc-page .mc-row::after{content:"";position:absolute;z-index:0;width:150px;height:130px;right:-52px;bottom:-88px;border-radius:50%;background:rgba(210,226,255,.28);pointer-events:none}
+[data-theme=dark] .crs .mc-page .mc-row::after{background:rgba(255,255,255,.05)}
+.crs .mc-page .mc-cover,.crs .mc-page .mc-hero-main,.crs .mc-page .mc-chev{position:relative;z-index:1}
+.crs .mc-page .mc-cover{width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,#e9f2ff,#d9e8ff);box-shadow:inset 0 1px 0 #ffffff}
+.crs .mc-page .mc-cover svg{width:60%;height:60%}
+[data-theme=dark] .crs .mc-page .mc-cover{background:linear-gradient(145deg,#1b2c4a,#15243d)}
+.crs .mc-page .mc-chev{width:34px;height:34px;background:#e8efff;color:#11264e}
+[data-theme=dark] .crs .mc-page .mc-chev{background:#22304c;color:#e8eefb}
+.crs .mc-page .mc-bar{background:rgba(255,255,255,.55)}
+.crs .mc-page .mc-bar i{background:#2B6CB0}
+[data-theme=dark] .crs .mc-page .mc-bar{background:rgba(255,255,255,.14)}
+[data-theme=dark] .crs .mc-page .mc-bar i{background:#8FC1F5}
+.crs .mc-page .mc-pct{color:#1D4E89}
+[data-theme=dark] .crs .mc-page .mc-pct{color:#BFE0FF}
+.crs .mc-page .mc-tag2{background:rgba(255,255,255,.8);color:#1E7B4F}
+[data-theme=dark] .crs .mc-page .mc-tag2{background:rgba(255,255,255,.14);color:#8AE2AB}
+@media(min-width:601px) and (max-width:1024px){
+  .crs .mc-page .mc-row{border-radius:24px}
+  .crs .mc-page .mc-cover{width:72px;height:72px}
+  .crs .mc-page .mc-chev{width:38px;height:38px}
+}
+/* explore: Coming-up white panel surface (replicating the accent-slide selector so it wins) */
+.shell .crs .mc-page .crs-slider .card.crs-slide{background:var(--surface);border-color:var(--line);box-shadow:var(--e1)}
+[data-theme=dark] .shell .crs .mc-page .crs-slider .card.crs-slide{background:var(--surface);border-color:var(--line);box-shadow:var(--e1)}
+/* banner div becomes a slim header row: art in a small tinted well (like Coming-up day-tiles) + duration pill */
+.crs .mc-page .crs-ban{display:flex;align-items:center;justify-content:space-between;aspect-ratio:auto;padding:16px 16px 0;background:transparent}
+.crs .mc-page .crs-ban .golpo-art{width:48px;height:48px;padding:9px;box-sizing:border-box;border-radius:14px;background:#EFF5FF;transform:none;filter:none}
+[data-theme=dark] .crs .mc-page .crs-ban .golpo-art{background:rgba(255,255,255,.08)}
+.crs .mc-page .crs-ban-tag{position:static;background:#EAF2FE}
+[data-theme=dark] .crs .mc-page .crs-ban-tag{background:rgba(255,255,255,.1);color:var(--b1)}
+.crs .mc-page .crs-slide-b{padding:12px 16px 16px}
+.crs .mc-page .crs-slide-f{border-top:1px solid var(--line);padding-top:10px}
