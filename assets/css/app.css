@@ -2303,9 +2303,9 @@ html[data-textsize="l"] .content{zoom:1.12}
 .bottom-nav .bn .nt-dot{position:absolute;top:4px;right:calc(50% - 20px)}
 .chip[disabled]{cursor:not-allowed}
 
-/* ===== Mobile menu drawer (≤960px, all roles) — slides in from the right ===== */
+/* ===== Mobile menu drawer (≤1024px, all roles) — slides in from the right ===== */
 .m-drawer,.md-backdrop{display:none}
-@media(max-width:960px){
+@media(max-width:1024px){
   .md-backdrop{display:block;position:fixed;inset:0;z-index:60;background:rgba(10,20,40,.5);opacity:0;pointer-events:none;transition:opacity .22s ease;will-change:opacity}
   .md-backdrop.show{opacity:1;pointer-events:auto;transition:opacity .28s ease}
   .m-drawer{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(80vw,312px);
@@ -3300,4 +3300,42 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .ex-page .opt .key{width:28px;height:28px;font-size:12px}
   .ex-page .timer-pill{font-size:14px;padding:8px 14px}
   .ex-page .qnav{gap:10px}
+}
+
+/* ============ Bottom navigation — unified centered dock ≤1024px (phone + tablet); sidebar shell >1024px ============ */
+@media(max-width:1024px){
+  :root{--nav-h:64px;--nav-gap:calc(10px + env(safe-area-inset-bottom,0px))}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .sidebar{display:none}
+  .menu-btn{display:grid!important;place-items:center}
+  .content{padding-bottom:calc(var(--nav-h) + var(--nav-gap) + 22px)}
+  .toast-wrap{bottom:calc(var(--nav-h) + var(--nav-gap) + 10px)}
+  .shell::after{content:"";position:fixed;left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 24px));bottom:0;height:calc(var(--nav-h) + var(--nav-gap) + 12px);z-index:37;pointer-events:none;
+    background:rgb(244,247,255);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
+  [data-theme="dark"] .shell::after{background:rgb(12,19,34)}
+  .bottom-nav,.shell .bottom-nav.student-dock{display:flex;position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:var(--nav-gap);z-index:38;
+    width:min(620px,calc(100% - 24px));height:var(--nav-h);align-items:stretch;justify-content:space-around;gap:3px;padding:7px;
+    background:var(--nav-fill);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+    border:1px solid var(--line-2);border-radius:26px;
+    box-shadow:var(--neu-out-surface),inset 0 1px 0 var(--gl-rim-in),inset 0 2px 7px var(--neu-lo-in),inset 0 0 0 1px var(--gl-rim-in),0 0 0 1px var(--gl-rim-edge)}
+  .bottom-nav .bn{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    border:0;background:none;font:700 10px var(--font);color:var(--muted);cursor:pointer;padding:0 6px;border-radius:16px;
+    transition:color .2s,box-shadow .2s,transform .14s,background .2s}
+  .bottom-nav .bn:active{transform:scale(.94)}
+  .bottom-nav .bn.on{color:var(--b2);background:linear-gradient(180deg,rgba(99,113,173,.13),rgba(99,113,173,.04));box-shadow:var(--neu-in-c)}
+  .shell .bottom-nav.student-dock .bn.on{background:var(--surface-3)}
+  .bottom-nav .bn>span:last-child{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:1.2}
+  .bottom-nav .bn-ic{position:relative;display:grid;place-items:center;flex:none}
+  .bottom-nav .bn .nt-dot{top:-5px;right:-11px}
+  .shell .bottom-nav.student-dock .bn:nth-child(3) .bn-ic>svg{box-sizing:content-box;background:linear-gradient(#3F8FD0,#24618F);color:#fff;padding:9px;border-radius:50%;margin-top:-14px;box-shadow:0 3px 7px #214f7c38}
+  .shell .bottom-nav.student-dock .bn:nth-child(3).on{background:transparent;box-shadow:none}
+}
+@media(min-width:601px) and (max-width:1024px){
+  :root{--nav-h:72px}
+  .bottom-nav,.shell .bottom-nav.student-dock{padding:9px;gap:8px;border-radius:28px}
+  .bottom-nav .bn{min-height:54px;font-size:11.5px}
+  .bottom-nav .bn>span:last-child{font-size:11.5px}
+  .bottom-nav .bn svg{width:24px;height:24px}
+  .shell .bottom-nav.student-dock .bn:nth-child(3) .bn-ic>svg{margin-top:-8px;padding:10px}
 }

@@ -844,14 +844,14 @@
     const primary = (NAV[role] || []).filter(i => !i.g).slice(0, 4);
     if (role === "STUDENT") {
       /* Home · Courses · Practice · Exams · Q&A — everything else is in the ☰ menu */
-      const pick = [["dashboard", "home", "bn.home", ["dashboard"]], ["my-courses", "book", "bn.courses", ["my-courses", "chapters", "chapter", "lesson"]],
+      const pick = [["dashboard", "home", "bn.home", ["dashboard"]], ["my-courses", "book", "bn.courses", ["my-courses", "course", "chapters", "chapter", "lesson"]],
         ["practice", "checkCircle", "bn.practice", ["practice", "practice-run", "practice-set", "qbank", "cq", "extra"]],
-        ["weekly-exams", "calendar", "bn.exams", ["weekly-exams", "exam", "demo-exams"]], ["qa", "message", "bn.qa", ["qa", "qa-thread"]]];
+        ["weekly-exams", "calendar", "bn.exams", ["weekly-exams", "exam", "demo-exams", "result"]], ["qa", "message", "bn.qa", ["qa", "qa-thread"]]];
       const qaOpen = navCounts(role).qa || 0;
       return '<nav class="bottom-nav student-dock" aria-label="' + t("md.tabs") + '">' + pick.map(p => {
         const on = p[3].indexOf(route) > -1;
         const badge = p[0] === "qa" && qaOpen ? '<span class="nt-dot" aria-hidden="true">' + window.n_(qaOpen > 9 ? "9+" : qaOpen) + '</span>' : "";
-        return '<button class="bn ' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : '') + ' onclick="App.go(\'' + p[0] + '\')" style="position:relative"' + (badge ? ' aria-label="' + t(p[2]) + ' · ' + window.n_(qaOpen) + '"' : '') + '>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + ({home:"home",book:"find",checkCircle:"practice",calendar:"trophy",message:"chat"}[p[1]]) + '"/></svg><span>' + t(p[2]) + '</span>' + badge + '</button>';
+        return '<button class="bn ' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : '') + ' onclick="App.go(\'' + p[0] + '\')"' + (badge ? ' aria-label="' + t(p[2]) + ' · ' + window.n_(qaOpen) + '"' : '') + '>' + '<span class="bn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + ({home:"home",book:"find",checkCircle:"practice",calendar:"trophy",message:"chat"}[p[1]]) + '"/></svg>' + badge + '</span><span>' + t(p[2]) + '</span></button>';
       }).join("") + '</nav>';
     }
     return '<nav class="bottom-nav">' + primary.map(it => bnBtn(it, route)).join("") + '</nav>';
