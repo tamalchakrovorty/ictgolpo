@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-12T10:02:02Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-12T10:05:19Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3322,9 +3322,9 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .sidebar{display:none}
   .menu-btn{display:grid!important;place-items:center}
   .content{padding-bottom:calc(var(--nav-h) + var(--nav-gap) + 22px)}
-  .toast-wrap{bottom:calc(var(--nav-h) + var(--nav-gap) + 10px)}
+  .toast-wrap{bottom:calc(var(--nav-h) + var(--nav-gap) + 10px);bottom:calc(var(--nav-h) + var(--nav-gap) + 10px + 100dvh - 100svh)}
   .shell::after{display:none}
-  .bottom-nav,.shell .bottom-nav.student-dock{display:flex;position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:var(--nav-gap);z-index:38;
+  .bottom-nav,.shell .bottom-nav.student-dock{display:flex;position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:var(--nav-gap);bottom:calc(var(--nav-gap) + 100dvh - 100svh);z-index:38;
     width:min(620px,calc(100% - 24px));height:var(--nav-h);align-items:stretch;justify-content:space-around;gap:3px;padding:7px;
     background:var(--nav-fill);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
     border:1px solid var(--line-2);border-radius:26px;
