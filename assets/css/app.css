@@ -3332,11 +3332,13 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .shell .bottom-nav.student-dock .bn:nth-child(3).on{background:transparent;box-shadow:none}
 }
 @media(min-width:601px) and (max-width:1024px){
-  :root{--nav-h:76px;--nav-gap:calc(14px + env(safe-area-inset-bottom,0px))}
-  .bottom-nav,.shell .bottom-nav.student-dock{width:min(720px,calc(100% - 48px));padding:10px 12px;gap:10px;border-radius:30px}
+  :root{--nav-h:76px;--nav-gap:calc(22px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav,.shell .bottom-nav.student-dock{width:min(720px,calc(100% - 48px));padding:10px 12px;gap:10px;border-radius:30px;
+    box-shadow:var(--neu-out-surface),inset 0 1px 0 var(--gl-rim-in),inset 0 2px 7px var(--neu-lo-in),inset 0 0 0 1px var(--gl-rim-in),0 18px 38px -14px rgba(25,48,84,.35)}
   .shell::after{width:min(720px,calc(100% - 48px))}
   .bottom-nav .bn{min-height:56px;gap:4px;font-size:12.5px}
   .bottom-nav .bn>span:last-child{font-size:12px}
   .bottom-nav .bn svg{width:26px;height:26px}
-  .shell .bottom-nav.student-dock .bn:nth-child(3) .bn-ic>svg{margin-top:-6px;padding:7px}
+  .shell .bottom-nav.student-dock .bn:nth-child(3) .bn-ic{transform:translateY(-16px)}
+  .shell .bottom-nav.student-dock .bn:nth-child(3) .bn-ic>svg{margin-top:-10px;padding:11px}
 }
