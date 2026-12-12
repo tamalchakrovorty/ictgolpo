@@ -1942,7 +1942,7 @@ body.sheet-open{overflow:hidden}
   .crs-slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
     margin:0 -15px;padding:6px 15px 18px;scroll-padding:0 15px;overscroll-behavior-x:contain}   /* = .content side padding */
   .crs-slider::-webkit-scrollbar{display:none}
-  .crs .crs-slide{flex:0 0 84%;scroll-snap-align:start;padding:0;overflow:hidden;border-radius:22px}
+  .crs .crs-slide{flex:0 0 60%;scroll-snap-align:start;padding:0;overflow:hidden;border-radius:20px}
   .crs .crs-ban{position:relative;aspect-ratio:2/1;background:linear-gradient(135deg,#DEE7F9,#B7C5E8 55%,#8799CF);overflow:hidden}
   .crs-ban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .crs-ban::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,rgba(10,22,52,.18),transparent);pointer-events:none}
@@ -1962,7 +1962,7 @@ body.sheet-open{overflow:hidden}
   .crs-dots{display:flex;justify-content:center;gap:6px;margin-top:-6px}
   .crs-dots i{width:7px;height:7px;border-radius:99px;background:var(--line-2);transition:width .25s ease,background .25s ease}
   .crs-dots i.on{width:20px;background:var(--grad)}
-@media(min-width:901px){.crs .crs-slide{flex-basis:360px}}
+@media(min-width:901px){.crs .crs-slide{flex-basis:250px}}
 @media(prefers-reduced-motion:reduce){.crs-intro .card,.crs-intro .cl-acc,.crs-intro>.list,.crs .cl-acc.just .acc-b,.crs .cl-acc.just .cl-chev{animation:none!important}}
 
 [hidden]{display:none!important}
@@ -2656,6 +2656,10 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 .pl-center-head.mc-band::before{bottom:-16px}
 .pl-center-head.mc-band h1{font-size:26px}
 @media(min-width:901px){.pl-center-head.mc-band h1{font-size:36px}}
+/* My Courses hero — same size as the Practice hero */
+.mc-page .pl-center-head.mc-band{min-height:150px;padding-top:24px;padding-bottom:22px}
+.mc-page .pl-center-head.mc-band::before{top:-8px;bottom:0;left:-22px;right:-22px}
+.mc-page .pl-center-head.mc-band h1{margin-top:0}
 @media(min-width:901px){.pl-center-head::before{inset:-22px -22px -2px -22px}}
 .pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pl-tile{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;padding:14px;border-radius:18px;cursor:pointer;color:inherit;
@@ -2796,19 +2800,26 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 .mc-head h1{font-size:26px;letter-spacing:-.8px;line-height:1.2;margin:2px 0 2px}
 .mc-sub{color:var(--muted);margin:0 0 14px;font-size:14px}
 .mc-list{display:grid;gap:12px}
-.mc-row{position:relative;display:block;width:100%;text-align:left;padding:14px 16px 14px 18px;border:1px solid var(--line);border-radius:16px;
+.mc-row{position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:18px;
   background:var(--surface);box-shadow:var(--e1);cursor:pointer;color:var(--ink);overflow:hidden;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
-.mc-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--b2)}
+.mc-row:not(.mc-hero)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--b2)}
 .mc-row:hover{transform:translateY(-1px);box-shadow:var(--e2)}
 .mc-row:active{transform:scale(.99)}
+.mc-cover{flex:none;width:84px;height:84px;border-radius:16px;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(135deg,#DEE7F9,#B7C5E8 55%,#8799CF)}
+.mc-cover svg{width:72%;height:72%}
+[data-theme=dark] .mc-cover{background:linear-gradient(135deg,#22345e,#1a2a4a)}
+.mc-hero-main{flex:1;min-width:0;display:grid;gap:6px}
 .mc-row-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.mc-row-top b{font-size:15.5px;font-weight:800;letter-spacing:-.2px}
+.mc-row-top b{font-size:16.5px;font-weight:800;letter-spacing:-.2px}
 .mc-tag2{font-size:10.5px;font-weight:700;color:#2F9E63;background:rgba(47,158,99,.12);border-radius:999px;padding:3px 9px;flex:none}
-.mc-bar{display:block;height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden;margin:11px 0 8px}
+.mc-bar-row{display:flex;align-items:center;gap:12px}
+.mc-bar{flex:1;display:block;height:8px;border-radius:99px;background:var(--surface-3);overflow:hidden}
 .mc-bar i{display:block;height:100%;border-radius:99px;background:var(--grad)}
-.mc-meta{display:block;font-size:12.5px;color:var(--muted);padding-right:22px}
-.mc-chev{position:absolute;right:12px;bottom:12px;color:var(--muted);display:grid}
-.mc-chev svg{width:18px;height:18px}
+.mc-pct{font-size:14px;font-weight:800;color:var(--b2);letter-spacing:-.2px;flex:none}
+.mc-meta{display:block;font-size:13px;color:var(--muted)}
+.mc-chev{position:static;flex:none;color:var(--muted);display:grid}
+.mc-chev svg{width:20px;height:20px}
 .mc-section{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
 .mc-section h2{font-size:15px;letter-spacing:-.2px;margin:0;color:var(--muted)}
 .mc-link{border:0;background:none;color:var(--b2);font-weight:700;font-size:12.5px;padding:4px 0;cursor:pointer}
@@ -2840,4 +2851,178 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   [data-theme=dark] .pl-study-ic,[data-theme=dark] .pl-study.purple .pl-study-ic,[data-theme=dark] .pl-study.green .pl-study-ic{background:none;color:inherit}
   [data-theme=dark] .pl-study-ar,[data-theme=dark] .pl-study.purple .pl-study-ar,[data-theme=dark] .pl-study.green .pl-study-ar{background:#22304c;color:#E8EEFB}
   [data-theme=dark] .pl-study.purple,[data-theme=dark] .pl-study.green{background:linear-gradient(180deg,#233A5F,#1A2E4F);border-color:var(--line)}
+}
+
+/* ============ Dashboard · tablet (601–1024px): mobile layout, scaled up in a centered column ============ */
+@media(min-width:601px) and (max-width:1024px){
+  .dsh{--dsh-air:20px;max-width:720px;margin-inline:auto;gap:20px}
+  .dsh .dsh-fold{gap:22px}
+  .dsh .dsh-band{padding:26px 26px 58px;border-radius:0 0 32px 32px;
+    margin-left:calc(-15px - max(0px,(100vw - 750px)/2));margin-right:calc(-15px - max(0px,(100vw - 750px)/2))}
+  .dsh-id{margin-bottom:20px}
+  .dsh-id h1{font-size:34px}
+  .dsh-sub{font-size:14.5px;margin-top:7px}
+  .dsh-streak{font-size:13px;min-height:30px;padding:0 13px}
+  .dsh .dsh-nums{margin-top:18px}
+  .dsh-num{min-height:56px;padding:4px 8px}
+  .dsh-num b{font-size:clamp(26px,4vw,34px)}
+  .dsh-num span{font-size:13px}
+  .dsh .dsh-strip{grid-template-columns:62px minmax(0,1fr) auto;min-height:104px;padding:16px 18px;gap:14px;border-radius:22px;margin-top:-46px}
+  .dsh .dsh-ring{width:62px;height:62px}
+  .dsh .dsh-ring b{font-size:15px}
+  .dsh-strip-txt small{font-size:12px}
+  .dsh-strip-txt b{font-size:17px}
+  .dsh-strip-txt span{font-size:13.5px}
+  .dsh .dsh-play{padding:11px 16px;border-radius:12px;gap:6px}
+  .dsh .dsh-play span{font-size:13px}
+  .dsh-play svg{width:20px;height:20px}
+  .main-menu h2,.chapter-shelf h2{font-size:20px;margin-bottom:10px}
+  .dsh .dsh-scs{gap:14px;padding:6px 2px}
+  .dsh .dsh-sc{min-height:104px;padding:12px 6px;gap:8px}
+  .dsh .dsh-sc-ic{width:54px;height:54px}
+  .dsh .dsh-sc-ic svg{width:100%;height:100%}
+  .dsh .dsh-sc>span:last-child{font-size:13.5px}
+  .shelf-book{flex-basis:36%;padding:16px}
+  .shelf-book b{font-size:15.5px}
+  .shelf-book small,.shelf-book span{font-size:12px}
+  .dsh-panel{padding:6px 20px}
+  .dsh-ph h2{font-size:18px}
+  .dsh-link{font-size:13.5px}
+  .dsh-day{width:56px;height:60px;border-radius:16px}
+  .dsh-day small{font-size:11px}
+  .dsh-day b{font-size:22px}
+  .dsh-ev{grid-template-columns:56px minmax(0,1fr) auto;gap:16px}
+  .dsh-time::before{left:27px}
+  .dsh-ev-txt span{font-size:12.5px}
+  .dsh-ev-txt b{font-size:16px}
+  .dsh-act{min-height:48px;min-width:48px;padding:0 18px;font-size:14px}
+  .dsh-bell{padding:0;width:48px}
+  .dsh-tabs button{font-size:18px}
+  .dsh-topic{padding:16px 0}
+  .dsh-topic-t{font-size:15.5px}
+  .dsh-topic b{font-size:15px}
+  .dsh-result{padding:18px 0}
+  .dsh-score b{font-size:40px}
+  .dsh-result-t b{font-size:16px}
+  .dsh-result-t>span{font-size:13.5px}
+  .dsh-empty{font-size:14.5px;padding:18px 0}
+}
+@media(min-width:961px) and (max-width:1024px){
+  .dsh .dsh-band{margin-top:-22px;margin-left:-22px;margin-right:-22px}
+}
+
+/* ============ Practice · tablet (601–1024px): mobile layout, scaled up in a centered column ============ */
+@media(min-width:601px) and (max-width:1024px){
+  .pl-page{max-width:720px;margin-inline:auto;min-height:0;justify-content:flex-start;gap:20px}
+  .pl-page .pl-hero{padding:30px 4px 26px}
+  .pl-page .pl-hero::before{top:-16px;left:calc(-15px - max(0px,(100vw - 750px)/2));right:calc(-15px - max(0px,(100vw - 750px)/2))}
+  .pl-page .pl-hero-copy{max-width:100%}
+  .pl-page .pl-hero h1{font-size:34px;letter-spacing:-.8px}
+  .pl-page .pl-hero p{font-size:14.5px;line-height:1.5}
+  .pl-page .pl-section-title{font-size:21px;margin:6px 0 14px}
+  .pl-page .pl-section-title::before{height:24px}
+  .pl-page .pl-study-list{gap:18px}
+  .pl-page .pl-study{min-height:118px;padding:20px 22px;gap:20px;border-radius:24px}
+  .pl-page .pl-study-ic{flex-basis:60px;width:60px;height:60px}
+  .pl-page .pl-study-ic svg{width:100%;height:100%}
+  .pl-page .pl-study-t b{font-size:18px;letter-spacing:-.2px}
+  .pl-page .pl-study-t>span{font-size:14px}
+  .pl-page .pl-study-ar{flex-basis:42px;width:42px;height:42px}
+  .pl-page .pl-study-ar svg{width:22px;height:22px}
+  .pl-page .pl-notice{font-size:13.5px;line-height:1.5;margin-top:16px;gap:10px}
+  .pl-page .pl-notice i{flex-basis:20px;width:20px;height:20px;font-size:13px}
+}
+@media(min-width:961px) and (max-width:1024px){
+  .pl-page .pl-hero::before{top:-22px;left:-22px;right:-22px}
+}
+
+/* ============ My Courses · tablet (601–1024px): mobile layout, scaled up in a centered column ============ */
+@media(min-width:601px) and (max-width:1024px){
+  .mc-page{max-width:720px;margin-inline:auto}
+  .mc-page .pl-center-head.mc-band{padding-top:30px;padding-bottom:26px}
+  .mc-page .pl-center-head.mc-band h1{font-size:34px}
+  .mc-page .pl-center-head .mc-sub{font-size:14.5px}
+  .mc-page .pl-center-head.mc-band::before{top:-16px;left:calc(-16px - max(0px,(100vw - 752px)/2));right:calc(-16px - max(0px,(100vw - 752px)/2))}
+  .mc-page .mc-list{gap:16px}
+  .mc-page .mc-row{gap:20px;padding:22px}
+  .mc-page .mc-cover{width:116px;height:116px;border-radius:18px}
+  .mc-page .mc-row-top b{font-size:19px}
+  .mc-page .mc-tag2{font-size:11.5px;padding:4px 11px}
+  .mc-page .mc-bar{height:9px}
+  .mc-page .mc-pct{font-size:16px}
+  .mc-page .mc-meta{font-size:14px}
+  .mc-page .mc-chev svg{width:22px;height:22px}
+  .mc-page .mc-section{margin:26px 0 12px}
+  .mc-page .mc-section h2{font-size:17.5px}
+  .mc-page .mc-link{font-size:13.5px}
+  .mc-page .crs-slider .crs-slide{flex-basis:220px}
+  .mc-page .crs-slide-b{padding:14px 16px 16px}
+  .mc-page .crs .crs-slide-b h3{font-size:16px}
+  .mc-page .crs-slide-b p{font-size:13px}
+  .mc-page .crs-rate{font-size:13px}
+  .mc-page .crs-rate svg{width:15px;height:15px}
+  .mc-page .crs-price{font-size:12.5px;padding:5px 11px}
+  .mc-page .crs-mine{font-size:12px;padding:5px 10px}
+  .mc-page .crs-ban-tag{font-size:11.5px;padding:6px 12px}
+}
+@media(min-width:961px) and (max-width:1024px){
+  .mc-page .pl-center-head.mc-band::before{top:-22px;left:-22px;right:-22px}
+}
+/* My Courses hero — at 901–1024px the Practice title tightens to 1.02/850 */
+@media(min-width:901px) and (max-width:1024px){
+  .mc-page .pl-center-head.mc-band h1{font-weight:850;line-height:1.02}
+}
+/* My Courses hero — desktop type matches the Practice hero */
+@media(min-width:1025px){
+  .mc-page .pl-center-head.mc-band::before{top:-8px}
+  .mc-page .pl-center-head.mc-band h1{font-size:clamp(32px,9vw,44px);font-weight:850;letter-spacing:-1.4px;line-height:1.02}
+  .mc-page .pl-center-head.mc-band .mc-sub{font-size:14.5px;line-height:1.35}
+}
+
+/* ============ My Courses — font sizes exactly match the Practice page scale ============ */
+/* phone (≤600px): section 18 / card title 15.5 / body 12.5 / small 11.5 */
+.crs .mc-page .mc-row-top b{font-size:15.5px}
+.crs .mc-page .mc-meta{font-size:12.5px}
+.crs .mc-page .mc-pct{font-size:15.5px}
+.crs .mc-page .mc-section h2{font-size:18px}
+.crs .mc-page .mc-link{font-size:11.5px}
+.crs .mc-page .crs-slide-b h3{font-size:15.5px}
+.crs .mc-page .crs-slide-b p{font-size:12.5px}
+.crs .mc-page .crs-rate{font-size:12.5px}
+.crs .mc-page .mc-tag2{font-size:11.5px}
+.crs .mc-page .crs-ban-tag{font-size:11.5px}
+.crs .mc-page .crs-price{font-size:11.5px}
+.crs .mc-page .crs-mine{font-size:11.5px}
+/* exact Practice sizes in the small slides: let the Enrolled pill drop below the rating instead of squeezing it */
+.crs .mc-page .crs-slide-f{flex-wrap:wrap;row-gap:8px}
+.crs .mc-page .crs-mine,.crs .mc-page .crs-price{margin-left:auto}
+/* tablet (601–1024px): section 21 / card title 18 / body 14 / small 13.5 */
+@media(min-width:601px) and (max-width:1024px){
+  .crs .mc-page .mc-row-top b{font-size:18px}
+  .crs .mc-page .mc-meta{font-size:14px}
+  .crs .mc-page .mc-pct{font-size:18px}
+  .crs .mc-page .mc-section h2{font-size:21px}
+  .crs .mc-page .mc-link{font-size:13.5px}
+  .crs .mc-page .crs-slide-b h3{font-size:18px}
+  .crs .mc-page .crs-slide-b p{font-size:14px}
+  .crs .mc-page .crs-rate{font-size:14px}
+  .crs .mc-page .mc-tag2{font-size:13.5px}
+  .crs .mc-page .crs-ban-tag{font-size:13.5px}
+  .crs .mc-page .crs-price{font-size:13.5px}
+  .crs .mc-page .crs-mine{font-size:13.5px}
+}
+/* desktop (>1024px): section 20 / card title 16 / body 13 / small 14 */
+@media(min-width:1025px){
+  .crs .mc-page .mc-row-top b{font-size:16px}
+  .crs .mc-page .mc-meta{font-size:13px}
+  .crs .mc-page .mc-pct{font-size:16px}
+  .crs .mc-page .mc-section h2{font-size:20px}
+  .crs .mc-page .mc-link{font-size:14px}
+  .crs .mc-page .crs-slide-b h3{font-size:16px}
+  .crs .mc-page .crs-slide-b p{font-size:13px}
+  .crs .mc-page .crs-rate{font-size:13px}
+  .crs .mc-page .mc-tag2{font-size:14px}
+  .crs .mc-page .crs-ban-tag{font-size:14px}
+  .crs .mc-page .crs-price{font-size:14px}
+  .crs .mc-page .crs-mine{font-size:14px}
 }

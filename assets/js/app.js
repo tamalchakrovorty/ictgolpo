@@ -442,6 +442,7 @@
             const d = Math.abs(kids[k].getBoundingClientRect().left - base);
             if (d < min) { min = d; best = k; }
           }
+          if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 1) best = kids.length - 1; /* fully scrolled to the end */
           const next = (best + 1) % kids.length;
           const from = el.scrollLeft;
           const target = kids[next].getBoundingClientRect().left - base + from;

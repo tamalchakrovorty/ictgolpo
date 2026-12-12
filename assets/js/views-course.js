@@ -383,10 +383,13 @@
       const has = courseLessons(c.id).length;
       const S = has ? stats(c.id) : null;
       const pc = S ? S.pct : (e.progress || 0);
-      return '<button type="button" class="mc-row" onclick="App.go(\'chapters/' + c.id + '\')">' +
+      return '<button type="button" class="mc-row mc-hero" onclick="App.go(\'chapters/' + c.id + '\')">' +
+        '<span class="mc-cover">' + App.art(c.id === "c1" ? "courses" : "lessons") + '</span>' +
+        '<span class="mc-hero-main">' +
         '<span class="mc-row-top"><b>' + esc(c.title) + '</b><span class="mc-tag2">' + t("st.active") + '</span></span>' +
-        '<span class="mc-bar"><i style="width:' + pc + '%"></i></span>' +
-        '<span class="mc-meta">' + (has ? fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) + ' · ' + num(pc) + '%' : t("cl.noLessonsYet")) + '</span>' +
+        '<span class="mc-meta">' + (has ? fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) : t("cl.noLessonsYet")) + '</span>' +
+        '<span class="mc-bar-row"><span class="mc-bar"><i style="width:' + pc + '%"></i></span><b class="mc-pct">' + num(pc) + '%</b></span>' +
+        '</span>' +
         '<span class="mc-chev" aria-hidden="true">' + ic("chevronRight") + '</span>' +
         '</button>';
     }).join("");
@@ -422,6 +425,7 @@
       raf = requestAnimationFrame(function () { raf = 0;
         const kids = el.children, base = el.getBoundingClientRect().left; let best = 0, min = Infinity;
         for (let k = 0; k < kids.length; k++) { const d = Math.abs(kids[k].getBoundingClientRect().left - base - 0); if (d < min) { min = d; best = k; } }
+        if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 1) best = kids.length - 1; /* fully scrolled to the end */
         dots.forEach((d, i) => d.classList.toggle("on", i === best));
       });
     }, { passive: true });

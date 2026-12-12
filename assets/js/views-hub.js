@@ -338,11 +338,12 @@
       });
     }
   };
-  /* switching across the mobile breakpoint swaps layouts */
+  /* switching across the tablet breakpoint swaps layouts (mobile dashboard covers ≤1024px) */
+  const DASH_MQ = "(max-width:1024px)";
   (function () {
-    let wasMobile = App.isMobile();
+    let wasMobile = window.matchMedia(DASH_MQ).matches;
     window.addEventListener("resize", function () {
-      const m = App.isMobile(); if (m === wasMobile) return; wasMobile = m;
+      const m = window.matchMedia(DASH_MQ).matches; if (m === wasMobile) return; wasMobile = m;
       if (/^#\/dashboard\b/.test(location.hash) || (!location.hash && App.state.role === "STUDENT")) App.render();
     });
   })();
@@ -354,7 +355,7 @@
     if (!u || u.role !== "STUDENT" || !ens.length || !App.cl) return origDash.apply(this, arguments);   /* not enrolled / payment pending states */
     const en = ens[0], c = App.course(en.courseId) || {}, b = DB.batches.find(x => x.id === en.batchId) || {};
     const cids = ens.map(e => e.courseId);
-    if (App.isMobile()) return mobileDash(u, c, b, cids);
+    if (window.matchMedia(DASH_MQ).matches) return mobileDash(u, c, b, cids);
     const S = App.cl.stats(c.id), cur = App.lesson(S.cur);
     const ended = b.end && D(b.end).getTime() + 864e5 < Date.now();
     const exam = nextExam(cids), live = upcomingLive(cids)[0];
