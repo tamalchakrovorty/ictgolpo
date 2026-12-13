@@ -224,7 +224,7 @@
   /* users, enrollments, payments, notifications, audit log, coupons and batch seats survive a reload */
   const DB_KEY = "dbState", DB_VERSION = 1;
   const DB_KEYS = ["users", "enrollments", "payments", "notifications", "auditLog", "coupons", "batches", "results", "cqScripts", "lessonProgress", "lessonRatings", "contentReports", "lessonBookmarks", "liveReminders",
-    "practiceAttempts", "practiceFlags", "questionReads", "supportReports", "leaderboard", "liveClasses"];
+    "practiceAttempts", "practiceFlags", "inlineAnswers", "questionReads", "supportReports", "leaderboard", "liveClasses"];
   App.dbLoad = function () {
     let saved = null;
     try { saved = App.store.get(DB_KEY, null); } catch (e) {}

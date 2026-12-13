@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-13T16:19:31Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-13T16:39:05Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3880,6 +3880,24 @@ a.card{display:block;color:inherit}
   #device-status{bottom:calc(var(--nav-h) + var(--nav-gap) + 12px)}
 }
 
+/* Question-bank practice mode: options answer inline on the card. */
+.pl-opt.pl-pick{width:100%;min-height:var(--touch);text-align:left;font:inherit;font-size:var(--text-secondary);color:var(--ink);
+  background:var(--surface);cursor:pointer;transition:border-color .16s,background .16s,transform .12s}
+.pl-opt.pl-pick:hover{border-color:var(--action);background:var(--surface-2)}
+.pl-opt.pl-pick:active{transform:scale(.995)}
+.pl-opt.pl-pick:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.pl-opt.pl-pick.done{cursor:default}
+.pl-opt.pl-pick.done:not(.correct):not(.wrong){opacity:.72}
+.pl-opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--surface) 90%,var(--red));color:var(--ink);font-weight:700}
+.pl-opt.wrong .key{background:var(--red);border-color:var(--red);color:#fff}
+.pl-opt.wrong svg{width:16px;height:16px;color:var(--red)}
+[data-theme="dark"] .pl-opt.wrong{background:#321622}
+.pl-card .pl-opts-pick+.notice{margin-top:10px}
+.pl-seg button{color:var(--ink-2)}
+.pl-hint{display:flex;align-items:flex-start;gap:7px;margin:0 0 12px;line-height:1.45}
+.pl-hint svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--action)}
+.pl-seg button.on{color:var(--action)}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23608FFB'/%3E%3Ctext x='16' y='21' font-size='11' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EICT%3C/text%3E%3C/svg%3E">
 </head>
@@ -5410,6 +5428,7 @@ a.card{display:block;color:inherit}
     "pl.stAll": "All", "pl.stUnattempted": "Unattempted", "pl.stMistakes": "Mistakes", "pl.stBookmarked": "Saved",
     "pl.readList": "{n} read", "pl.attemptedList": "{n} attempted", "pl.noMatch": "No questions match. Try clearing your filters.",
     "pl.startSet": "Start practice",
+    "pl.tapHint": "Tap an option to check your answer. The explanation appears after you choose.",
     "pl.practiceThis": "Practise this question", "pl.markRead": "Mark as read", "pl.readDone": "Read", "pl.saveAria": "Save question", "pl.savedToast": "Saved", "pl.unsaved": "Removed from saved",
     "pl.explanation": "Explanation:", "pl.model": "Model answer:", "pl.selfScore": "Self score", "pl.writeAnswer": "Write your answer", "pl.reveal": "Reveal model answers", "pl.revealFirst": "Reveal the model answers first.",
     "pl.skip": "Skip", "pl.correct": "Correct!", "pl.incorrect": "Incorrect", "pl.setT": "Practice set",
@@ -6600,6 +6619,7 @@ a.card{display:block;color:inherit}
     "pl.stAll": "সব", "pl.stUnattempted": "অচেষ্টিত", "pl.stMistakes": "ভুল", "pl.stBookmarked": "সেভ করা",
     "pl.readList": "{n}টি পড়া", "pl.attemptedList": "{n}টি চেষ্টা করা", "pl.noMatch": "কোনো প্রশ্ন মেলেনি। ফিল্টার মুছে দেখুন।",
     "pl.startSet": "অনুশীলন শুরু করুন",
+    "pl.tapHint": "উত্তর যাচাই করতে যেকোনো অপশনে চাপ দিন। উত্তর বাছাই করলে ব্যাখ্যা দেখা যাবে।",
     "pl.practiceThis": "এই প্রশ্নটি অনুশীলন করুন", "pl.markRead": "পড়া হয়েছে চিহ্নিত করুন", "pl.readDone": "পড়া হয়েছে", "pl.saveAria": "প্রশ্ন সেভ করুন", "pl.savedToast": "সেভ হয়েছে", "pl.unsaved": "সেভ থেকে সরানো হয়েছে",
     "pl.explanation": "ব্যাখ্যা:", "pl.model": "আদর্শ উত্তর:", "pl.selfScore": "নিজে নম্বর দিন", "pl.writeAnswer": "আপনার উত্তর লিখুন", "pl.reveal": "আদর্শ উত্তর দেখুন", "pl.revealFirst": "প্রথমে আদর্শ উত্তর দেখুন।",
     "pl.skip": "বাদ দিন", "pl.correct": "সঠিক!", "pl.incorrect": "ভুল", "pl.setT": "অনুশীলন সেট",
@@ -7151,7 +7171,7 @@ a.card{display:block;color:inherit}
   /* users, enrollments, payments, notifications, audit log, coupons and batch seats survive a reload */
   const DB_KEY = "dbState", DB_VERSION = 1;
   const DB_KEYS = ["users", "enrollments", "payments", "notifications", "auditLog", "coupons", "batches", "results", "cqScripts", "lessonProgress", "lessonRatings", "contentReports", "lessonBookmarks", "liveReminders",
-    "practiceAttempts", "practiceFlags", "questionReads", "supportReports", "leaderboard", "liveClasses"];
+    "practiceAttempts", "practiceFlags", "inlineAnswers", "questionReads", "supportReports", "leaderboard", "liveClasses"];
   App.dbLoad = function () {
     let saved = null;
     try { saved = App.store.get(DB_KEY, null); } catch (e) {}
@@ -12442,6 +12462,7 @@ a.card{display:block;color:inherit}
     });
     DB.practiceAttempts = DB.practiceAttempts || [];
     DB.practiceFlags = DB.practiceFlags || [];
+    DB.inlineAnswers = DB.inlineAnswers || [];
   })();
 
   /* ======================= learning-state helpers (App.learn) ======================= */
@@ -12462,6 +12483,9 @@ a.card{display:block;color:inherit}
   function answersOf(u) {
     u = u || uid();
     const out = [];
+    (DB.inlineAnswers || []).filter(a => a.userId === u).forEach(a => {
+      const q = Q(a.qid); if (q) out.push({ qid: a.qid, ok: a.choice === q.correct, at: a.at, src: "inline" });
+    });
     DB.practiceAttempts.filter(a => a.userId === u).forEach(a => Object.keys(a.answers || {}).forEach(qid => {
       const q = Q(qid); if (q) out.push({ qid, ok: a.answers[qid] === q.correct, at: a.at, src: "practice" });
     }));
@@ -12525,6 +12549,7 @@ a.card{display:block;color:inherit}
       Object.keys(a.answers || {}).forEach(k => s[k] = 1);
       Object.keys(a.scores || {}).forEach(k => s[k] = 1);
     });
+    (DB.inlineAnswers || []).filter(a => a.userId === u).forEach(a => s[a.qid] = 1);
     return s;
   }
   const savedList = (u) => (DB.practiceFlags || []).filter(f => f.userId === (u || uid())).map(f => f.qid);
@@ -12678,10 +12703,10 @@ a.card{display:block;color:inherit}
 
     const count = '<div class="section-head" style="margin-bottom:8px"><h2>' + fill(t("pl.nQ"), { n: list.length }) + '</h2>' +
       '<span class="small muted">' + (plMode === "read" ? fill(t("pl.readList"), { n: list.filter(x => isRead(x.id)).length }) : fill(t("pl.attemptedList"), { n: list.filter(x => attSet[x.id]).length })) + '</span></div>';
-    const startAll = (plMode === "practice" && list.length) ? '<div class="pl-start"><button class="btn btn-primary" onclick="App.pr.start(\'set\',\'' + list.slice(0, MAX_SET).map(x => x.id).join(",") + '\')">' + ic("play") + t("pl.startSet") + '</button><span class="small muted">' + t("pr.notCount") + '</span></div>' : "";
+    const hint = plMode === "practice" && list.length ? '<p class="small muted pl-hint">' + ic("info") + ' ' + t("pl.tapHint") + '</p>' : '';
     const cards = list.length ? list.map(questionCard).join("") : App.empty(t("pl.noMatch"), '<button class="btn btn-outline mt" onclick="App.pl.clear()">' + t("pl.clear") + '</button>');
 
-    return backBtn(ctx.back, t("p.backPractice")) + App.pageHead(esc(ctx.title), ctx.sub) + tools + count + startAll +
+    return backBtn(ctx.back, t("p.backPractice")) + App.pageHead(esc(ctx.title), ctx.sub) + tools + count + hint +
       '<div class="stack">' + cards + '</div>';
   }
 
@@ -12702,6 +12727,7 @@ a.card{display:block;color:inherit}
       '<button class="btn btn-soft btn-sm" onclick="App.pl.toggleFilter()">' + t("pl.applyFilters") + '</button></div>';
   }
 
+  const inlineAnswer = id => (DB.inlineAnswers || []).find(a => a.userId === uid() && a.qid === id) || null;
   function questionCard(record) {
     const x = I18N.question(record);
     const cq = isCq(x), read = plMode === "read";
@@ -12711,11 +12737,11 @@ a.card{display:block;color:inherit}
         '<button class="btn-icon' + (saved ? " on" : "") + '" aria-label="' + t("pl.saveAria") + '" aria-pressed="' + saved + '" onclick="App.pr.flag(\'' + x.id + '\')">' + ic("bookmark") + '</button></div>' +
       '<p class="pl-meta">' + esc(topicNames(x)) + ' · ' + (x.src === "board" ? fill(t("pl.boardFrom"), { board: t("bd." + x.boardName) + " " + num(x.board) }) : t("pl.srcGolpo")) + '</p>' +
       '<h3 class="pl-q">' + esc(cq ? x.stem : x.text) + '</h3>' +
-      (cq ? cqRead(x, read) : mcqRead(x, read)) +
+      (cq ? cqRead(x, read) : read ? mcqRead(x, true) : mcqPractice(x)) +
       '<div class="row wrap mt-s" style="gap:8px">' +
         (read
           ? '<button class="btn ' + (readIt ? "btn-soft" : "btn-outline") + ' btn-sm" aria-pressed="' + readIt + '" onclick="App.pl.markRead(\'' + x.id + '\')">' + ic(readIt ? "check" : "eye") + t(readIt ? "pl.readDone" : "pl.markRead") + '</button>'
-          : '<button class="btn btn-primary btn-sm" onclick="App.pr.start(\'ids\',\'' + x.id + '\')">' + ic("play") + t("pl.practiceThis") + '</button>') +
+          : cq ? '<button class="btn btn-primary btn-sm" onclick="App.pr.start(\'ids\',\'' + x.id + '\')">' + ic("play") + t("pl.practiceThis") + '</button>' : '') +
         (ls ? '<button class="btn btn-ghost btn-sm" onclick="App.go(\'lesson/' + ls.id + '\')">' + ic("book") + t("xm.lesson") + '</button>' : '') +
       '</div></article>';
   }
@@ -12723,6 +12749,18 @@ a.card{display:block;color:inherit}
     return '<div class="pl-opts">' + x.options.map((o, j) => '<div class="pl-opt' + (read && j === x.correct ? " correct" : "") + '">' +
       '<span class="key">' + "ABCD"[j] + '</span><span class="grow">' + esc(o) + '</span>' + (read && j === x.correct ? ic("check") : '') + '</div>').join("") + '</div>' +
       (read ? '<div class="notice ok small mt-s"><b>' + t("pl.explanation") + '</b> ' + esc(x.explanation || "") + '</div>' : '');
+  }
+  function mcqPractice(x) {
+    const a = inlineAnswer(x.id), done = !!a, right = done && a.choice === x.correct;
+    return '<div class="pl-opts pl-opts-pick">' + x.options.map((o, j) => {
+      const picked = done && a.choice === j, ok = done && j === x.correct, bad = done && picked && !right;
+      return '<button type="button" class="pl-opt pl-pick' + (ok ? " correct" : "") + (bad ? " wrong" : "") + (done ? " done" : "") + '"' +
+        (done ? ' aria-pressed="' + picked + '" disabled' : ' onclick="App.pl.answer(\'' + x.id + '\',' + j + ')"') + '>' +
+        '<span class="key">' + "ABCD"[j] + '</span><span class="grow">' + esc(o) + '</span>' +
+        (ok ? ic("check") : bad ? ic("close") : '') + '</button>';
+    }).join("") + '</div>' +
+      (done ? '<div class="notice ' + (right ? "ok" : "err") + ' small mt-s" role="status"><b>' + t(right ? "pl.correct" : "pl.incorrect") + '</b> ' +
+        (x.explanation ? esc(x.explanation) : '') + '</div>' : '');
   }
   function cqRead(x, read) {
     return '<div class="stack mt-s">' + x.parts.map(pt => '<div class="cq-part"><b>' + esc(pt.k) + '</b><div class="grow">' + esc(pt.text) +
@@ -12893,6 +12931,14 @@ a.card{display:block;color:inherit}
     toggle(key, v) { const a = pl[key], i = a.indexOf(v); if (i > -1) a.splice(i, 1); else a.push(v); App.render(); },
     toggleFilter() { plOpen = !plOpen; App.render(); },
     clear() { pl = plDefaults(); plOpen = false; App.render(); },
+    answer(qid, choice) {
+      const q = Q(qid);
+      if (!q || inlineAnswer(qid)) return;
+      DB.inlineAnswers.push({ userId: uid(), qid, choice: +choice, at: nowIso() });
+      const u = me();
+      if (u && +choice === q.correct) u.xp = (u.xp || 0) + ((DB.settings.xp || {}).mcq || 0);
+      App.dbSave(); App.render();
+    },
     markRead(id) {
       const a = readsArr(), i = a.findIndex(x => x.userId === uid() && x.id === id);
       if (i > -1) a.splice(i, 1); else a.push({ userId: uid(), id, at: nowIso() });
