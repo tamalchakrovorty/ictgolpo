@@ -1201,6 +1201,8 @@
     "pl.readList": "{n} read", "pl.attemptedList": "{n} attempted", "pl.noMatch": "No questions match. Try clearing your filters.",
     "pl.startSet": "Start practice",
     "pl.tapHint": "Tap an option to check your answer. The explanation appears after you choose.",
+    "pl.reset": "Reset", "pl.resetQ": "Clear your practice answers for these {n} questions? The questions will be hidden again.",
+    "pl.resetDone": "Practice answers cleared.",
     "pl.practiceThis": "Practise this question", "pl.markRead": "Mark as read", "pl.readDone": "Read", "pl.saveAria": "Save question", "pl.savedToast": "Saved", "pl.unsaved": "Removed from saved",
     "pl.explanation": "Explanation:", "pl.model": "Model answer:", "pl.selfScore": "Self score", "pl.writeAnswer": "Write your answer", "pl.reveal": "Reveal model answers", "pl.revealFirst": "Reveal the model answers first.",
     "pl.skip": "Skip", "pl.correct": "Correct!", "pl.incorrect": "Incorrect", "pl.setT": "Practice set",
@@ -2392,6 +2394,8 @@
     "pl.readList": "{n}টি পড়া", "pl.attemptedList": "{n}টি চেষ্টা করা", "pl.noMatch": "কোনো প্রশ্ন মেলেনি। ফিল্টার মুছে দেখুন।",
     "pl.startSet": "অনুশীলন শুরু করুন",
     "pl.tapHint": "উত্তর যাচাই করতে যেকোনো অপশনে চাপ দিন। উত্তর বাছাই করলে ব্যাখ্যা দেখা যাবে।",
+    "pl.reset": "রিসেট", "pl.resetQ": "এই {n}টি প্রশ্নের অনুশীলন উত্তর মুছে ফেলবেন? উত্তরগুলো আবার লুকানো থাকবে।",
+    "pl.resetDone": "অনুশীলন উত্তর মুছে ফেলা হয়েছে।",
     "pl.practiceThis": "এই প্রশ্নটি অনুশীলন করুন", "pl.markRead": "পড়া হয়েছে চিহ্নিত করুন", "pl.readDone": "পড়া হয়েছে", "pl.saveAria": "প্রশ্ন সেভ করুন", "pl.savedToast": "সেভ হয়েছে", "pl.unsaved": "সেভ থেকে সরানো হয়েছে",
     "pl.explanation": "ব্যাখ্যা:", "pl.model": "আদর্শ উত্তর:", "pl.selfScore": "নিজে নম্বর দিন", "pl.writeAnswer": "আপনার উত্তর লিখুন", "pl.reveal": "আদর্শ উত্তর দেখুন", "pl.revealFirst": "প্রথমে আদর্শ উত্তর দেখুন।",
     "pl.skip": "বাদ দিন", "pl.correct": "সঠিক!", "pl.incorrect": "ভুল", "pl.setT": "অনুশীলন সেট",
@@ -2679,8 +2683,10 @@
       day: "numeric", month: "short", year: year ? "numeric" : undefined
     });
   }
-  let lang = "en";
-  try { if (localStorage.getItem("lang") === "bn") lang = "bn"; } catch (e) {}
+  /* Bangla is the default; an explicit choice from either toggle is remembered. */
+  let lang = "bn";
+  try { const saved = localStorage.getItem("lang"); if (saved === "en" || saved === "bn") lang = saved; } catch (e) {}
+  if (typeof document !== "undefined") document.documentElement.lang = lang;
 
   function setLang(l) {
     lang = l === "bn" ? "bn" : "en";

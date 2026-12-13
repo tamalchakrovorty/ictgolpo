@@ -310,7 +310,9 @@
 
     const count = '<div class="section-head" style="margin-bottom:8px"><h2>' + fill(t("pl.nQ"), { n: list.length }) + '</h2>' +
       '<span class="small muted">' + (plMode === "read" ? fill(t("pl.readList"), { n: list.filter(x => isRead(x.id)).length }) : fill(t("pl.attemptedList"), { n: list.filter(x => attSet[x.id]).length })) + '</span></div>';
-    const hint = plMode === "practice" && list.length ? '<p class="small muted pl-hint">' + ic("info") + ' ' + t("pl.tapHint") + '</p>' : '';
+    const answered = list.filter(x => inlineAnswer(x.id)).length;
+    const hint = plMode === "practice" && list.length ? '<div class="pl-practice-note"><p class="small muted pl-hint">' + ic("info") + ' ' + t("pl.tapHint") + '</p>' +
+      (answered ? '<button class="btn btn-outline btn-sm" onclick="App.pl.reset(\'' + list.map(x => x.id).join(",") + '\')">' + ic("refresh") + t("pl.reset") + '</button>' : '') + '</div>' : '';
     const cards = list.length ? list.map(questionCard).join("") : App.empty(t("pl.noMatch"), '<button class="btn btn-outline mt" onclick="App.pl.clear()">' + t("pl.clear") + '</button>');
 
     return backBtn(ctx.back, t("p.backPractice")) + App.pageHead(esc(ctx.title), ctx.sub) + tools + count + hint +
@@ -538,6 +540,14 @@
     toggle(key, v) { const a = pl[key], i = a.indexOf(v); if (i > -1) a.splice(i, 1); else a.push(v); App.render(); },
     toggleFilter() { plOpen = !plOpen; App.render(); },
     clear() { pl = plDefaults(); plOpen = false; App.render(); },
+    reset(csv) {
+      const ids = String(csv).split(","), mine = (DB.inlineAnswers || []).filter(a => a.userId === uid() && ids.indexOf(a.qid) > -1);
+      if (!mine.length) return;
+      App.confirm(fill(t("pl.resetQ"), { n: mine.length }), () => {
+        DB.inlineAnswers = DB.inlineAnswers.filter(a => !(a.userId === uid() && ids.indexOf(a.qid) > -1));
+        App.dbSave(); App.toast(t("pl.resetDone")); App.render();
+      }, { title: t("pl.reset"), yes: t("pl.reset"), danger: true });
+    },
     answer(qid, choice) {
       const q = Q(qid);
       if (!q || inlineAnswer(qid)) return;

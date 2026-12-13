@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-13T16:39:05Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-13T17:02:13Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
-<meta name="description" content="ICT GOLPO — HSC ICT learning platform for Bangladesh: recorded lessons, weekly exams, CQ evaluation and live doubt classes.">
-<title>ICT GOLPO — HSC ICT Learning Platform</title>
+<meta name="description" content="ICT GOLPO — বাংলাদেশের এইচএসসি আইসিটি শেখার প্ল্যাটফর্ম: রেকর্ডেড পাঠ, সাপ্তাহিক পরীক্ষা, সৃজনশীল মূল্যায়ন ও লাইভ প্রশ্নোত্তর ক্লাস। HSC ICT lessons, weekly exams, CQ evaluation and live doubt classes.">
+<title>ICT GOLPO — এইচএসসি আইসিটি শেখার প্ল্যাটফর্ম</title>
 <style>
 /* ============================================================
    ICT GOLPO — Design System
@@ -3897,6 +3897,20 @@ a.card{display:block;color:inherit}
 .pl-hint{display:flex;align-items:flex-start;gap:7px;margin:0 0 12px;line-height:1.45}
 .pl-hint svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--action)}
 .pl-seg button.on{color:var(--action)}
+.pl-practice-note{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pl-practice-note .pl-hint{margin:0;flex:1;min-width:0}
+.pl-practice-note .btn{flex:none}
+@media(max-width:400px){.pl-practice-note{flex-direction:column;align-items:stretch}.pl-practice-note .btn{align-self:flex-start}}
+
+/* Weekly Exams: the rules card doubles as a disclosure. */
+.wk-rules summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--touch);cursor:pointer;list-style:none}
+.wk-rules summary::-webkit-details-marker{display:none}
+.wk-rules summary::marker{content:""}
+.wk-rules summary:focus-visible{outline:2px solid var(--action);outline-offset:3px;border-radius:var(--r-sm)}
+.wk-rules-t{font-size:var(--text-card);font-weight:800;letter-spacing:-.2px;line-height:var(--heading-leading)}
+.wk-rules summary svg{width:20px;height:20px;color:var(--action);transition:transform .2s var(--ease)}
+.wk-rules[open] summary svg{transform:rotate(90deg)}
+.wk-rules[open] summary{margin-bottom:2px}
 
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23608FFB'/%3E%3Ctext x='16' y='21' font-size='11' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EICT%3C/text%3E%3C/svg%3E">
@@ -5429,6 +5443,8 @@ a.card{display:block;color:inherit}
     "pl.readList": "{n} read", "pl.attemptedList": "{n} attempted", "pl.noMatch": "No questions match. Try clearing your filters.",
     "pl.startSet": "Start practice",
     "pl.tapHint": "Tap an option to check your answer. The explanation appears after you choose.",
+    "pl.reset": "Reset", "pl.resetQ": "Clear your practice answers for these {n} questions? The questions will be hidden again.",
+    "pl.resetDone": "Practice answers cleared.",
     "pl.practiceThis": "Practise this question", "pl.markRead": "Mark as read", "pl.readDone": "Read", "pl.saveAria": "Save question", "pl.savedToast": "Saved", "pl.unsaved": "Removed from saved",
     "pl.explanation": "Explanation:", "pl.model": "Model answer:", "pl.selfScore": "Self score", "pl.writeAnswer": "Write your answer", "pl.reveal": "Reveal model answers", "pl.revealFirst": "Reveal the model answers first.",
     "pl.skip": "Skip", "pl.correct": "Correct!", "pl.incorrect": "Incorrect", "pl.setT": "Practice set",
@@ -6620,6 +6636,8 @@ a.card{display:block;color:inherit}
     "pl.readList": "{n}টি পড়া", "pl.attemptedList": "{n}টি চেষ্টা করা", "pl.noMatch": "কোনো প্রশ্ন মেলেনি। ফিল্টার মুছে দেখুন।",
     "pl.startSet": "অনুশীলন শুরু করুন",
     "pl.tapHint": "উত্তর যাচাই করতে যেকোনো অপশনে চাপ দিন। উত্তর বাছাই করলে ব্যাখ্যা দেখা যাবে।",
+    "pl.reset": "রিসেট", "pl.resetQ": "এই {n}টি প্রশ্নের অনুশীলন উত্তর মুছে ফেলবেন? উত্তরগুলো আবার লুকানো থাকবে।",
+    "pl.resetDone": "অনুশীলন উত্তর মুছে ফেলা হয়েছে।",
     "pl.practiceThis": "এই প্রশ্নটি অনুশীলন করুন", "pl.markRead": "পড়া হয়েছে চিহ্নিত করুন", "pl.readDone": "পড়া হয়েছে", "pl.saveAria": "প্রশ্ন সেভ করুন", "pl.savedToast": "সেভ হয়েছে", "pl.unsaved": "সেভ থেকে সরানো হয়েছে",
     "pl.explanation": "ব্যাখ্যা:", "pl.model": "আদর্শ উত্তর:", "pl.selfScore": "নিজে নম্বর দিন", "pl.writeAnswer": "আপনার উত্তর লিখুন", "pl.reveal": "আদর্শ উত্তর দেখুন", "pl.revealFirst": "প্রথমে আদর্শ উত্তর দেখুন।",
     "pl.skip": "বাদ দিন", "pl.correct": "সঠিক!", "pl.incorrect": "ভুল", "pl.setT": "অনুশীলন সেট",
@@ -6907,8 +6925,10 @@ a.card{display:block;color:inherit}
       day: "numeric", month: "short", year: year ? "numeric" : undefined
     });
   }
-  let lang = "en";
-  try { if (localStorage.getItem("lang") === "bn") lang = "bn"; } catch (e) {}
+  /* Bangla is the default; an explicit choice from either toggle is remembered. */
+  let lang = "bn";
+  try { const saved = localStorage.getItem("lang"); if (saved === "en" || saved === "bn") lang = saved; } catch (e) {}
+  if (typeof document !== "undefined") document.documentElement.lang = lang;
 
   function setLang(l) {
     lang = l === "bn" ? "bn" : "en";
@@ -10898,8 +10918,10 @@ a.card{display:block;color:inherit}
           (res ? '' : '<button class="btn ' + (locked ? 'btn-primary' : 'btn-outline') + '" onclick="App.go(\'exam/' + next.id + '/practice\')">' + t("xm.practiceTry") + '</button>') + '</div>' +
         (!res && !w.open ? '<p class="tiny muted mt-s">' + t("xm.practiceNote") + '</p>' : '') + '</div>';
     }
-    const rules = '<div class="card p pad-l wk-card"><h3>' + t("xm.rules") + '</h3><div class="stack mt-s small">' +
-      ["xm.r1", "xm.r2", "xm.r3", "xm.r4", "xm.r5"].map(k => '<div class="row" style="align-items:flex-start"><span style="color:var(--green)">' + ic("check") + '</span><span>' + t(k) + '</span></div>').join("") + '</div></div>';
+    const rules = '<details class="card p pad-l wk-card wk-rules">' +
+      '<summary><span class="wk-rules-t" role="heading" aria-level="3">' + t("xm.rules") + '</span>' + ic("chevronRight") + '</summary>' +
+      '<div class="stack mt-s small">' +
+      ["xm.r1", "xm.r2", "xm.r3", "xm.r4", "xm.r5"].map(k => '<div class="row" style="align-items:flex-start"><span style="color:var(--green)">' + ic("check") + '</span><span>' + t(k) + '</span></div>').join("") + '</div></details>';
 
     return '<div class="wk-page">' + head +
       '<div class="wk-top">' + (nextCard || '<div class="card p pad-l wk-card">' + App.empty(t("xm.noNext")) + '</div>') + rules + '</div>' +
@@ -12703,7 +12725,9 @@ a.card{display:block;color:inherit}
 
     const count = '<div class="section-head" style="margin-bottom:8px"><h2>' + fill(t("pl.nQ"), { n: list.length }) + '</h2>' +
       '<span class="small muted">' + (plMode === "read" ? fill(t("pl.readList"), { n: list.filter(x => isRead(x.id)).length }) : fill(t("pl.attemptedList"), { n: list.filter(x => attSet[x.id]).length })) + '</span></div>';
-    const hint = plMode === "practice" && list.length ? '<p class="small muted pl-hint">' + ic("info") + ' ' + t("pl.tapHint") + '</p>' : '';
+    const answered = list.filter(x => inlineAnswer(x.id)).length;
+    const hint = plMode === "practice" && list.length ? '<div class="pl-practice-note"><p class="small muted pl-hint">' + ic("info") + ' ' + t("pl.tapHint") + '</p>' +
+      (answered ? '<button class="btn btn-outline btn-sm" onclick="App.pl.reset(\'' + list.map(x => x.id).join(",") + '\')">' + ic("refresh") + t("pl.reset") + '</button>' : '') + '</div>' : '';
     const cards = list.length ? list.map(questionCard).join("") : App.empty(t("pl.noMatch"), '<button class="btn btn-outline mt" onclick="App.pl.clear()">' + t("pl.clear") + '</button>');
 
     return backBtn(ctx.back, t("p.backPractice")) + App.pageHead(esc(ctx.title), ctx.sub) + tools + count + hint +
@@ -12931,6 +12955,14 @@ a.card{display:block;color:inherit}
     toggle(key, v) { const a = pl[key], i = a.indexOf(v); if (i > -1) a.splice(i, 1); else a.push(v); App.render(); },
     toggleFilter() { plOpen = !plOpen; App.render(); },
     clear() { pl = plDefaults(); plOpen = false; App.render(); },
+    reset(csv) {
+      const ids = String(csv).split(","), mine = (DB.inlineAnswers || []).filter(a => a.userId === uid() && ids.indexOf(a.qid) > -1);
+      if (!mine.length) return;
+      App.confirm(fill(t("pl.resetQ"), { n: mine.length }), () => {
+        DB.inlineAnswers = DB.inlineAnswers.filter(a => !(a.userId === uid() && ids.indexOf(a.qid) > -1));
+        App.dbSave(); App.toast(t("pl.resetDone")); App.render();
+      }, { title: t("pl.reset"), yes: t("pl.reset"), danger: true });
+    },
     answer(qid, choice) {
       const q = Q(qid);
       if (!q || inlineAnswer(qid)) return;

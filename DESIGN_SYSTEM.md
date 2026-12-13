@@ -80,6 +80,10 @@ section entries. Use the content surface for lessons and tables.
 
 ## Translation and migration
 
+Bangla is the product default for first-time visitors; `I18N.getLang()` reads a
+saved `lang` choice and otherwise returns `bn`. Keep `index.html`'s `lang` and
+static title in Bangla too so the first paint matches.
+
 Use `t(key)` for labels, `I18N.field(record, name)` for localized built-in
 fields, `I18N.time(date)` for clock times and `n_()` for display numbers.
 Escape dynamic content at the rendering boundary. Keep user input, IDs,

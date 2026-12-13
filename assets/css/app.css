@@ -3608,3 +3608,17 @@ a.card{display:block;color:inherit}
 .pl-hint{display:flex;align-items:flex-start;gap:7px;margin:0 0 12px;line-height:1.45}
 .pl-hint svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--action)}
 .pl-seg button.on{color:var(--action)}
+.pl-practice-note{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pl-practice-note .pl-hint{margin:0;flex:1;min-width:0}
+.pl-practice-note .btn{flex:none}
+@media(max-width:400px){.pl-practice-note{flex-direction:column;align-items:stretch}.pl-practice-note .btn{align-self:flex-start}}
+
+/* Weekly Exams: the rules card doubles as a disclosure. */
+.wk-rules summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--touch);cursor:pointer;list-style:none}
+.wk-rules summary::-webkit-details-marker{display:none}
+.wk-rules summary::marker{content:""}
+.wk-rules summary:focus-visible{outline:2px solid var(--action);outline-offset:3px;border-radius:var(--r-sm)}
+.wk-rules-t{font-size:var(--text-card);font-weight:800;letter-spacing:-.2px;line-height:var(--heading-leading)}
+.wk-rules summary svg{width:20px;height:20px;color:var(--action);transition:transform .2s var(--ease)}
+.wk-rules[open] summary svg{transform:rotate(90deg)}
+.wk-rules[open] summary{margin-bottom:2px}

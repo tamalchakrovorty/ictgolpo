@@ -98,8 +98,10 @@
           (res ? '' : '<button class="btn ' + (locked ? 'btn-primary' : 'btn-outline') + '" onclick="App.go(\'exam/' + next.id + '/practice\')">' + t("xm.practiceTry") + '</button>') + '</div>' +
         (!res && !w.open ? '<p class="tiny muted mt-s">' + t("xm.practiceNote") + '</p>' : '') + '</div>';
     }
-    const rules = '<div class="card p pad-l wk-card"><h3>' + t("xm.rules") + '</h3><div class="stack mt-s small">' +
-      ["xm.r1", "xm.r2", "xm.r3", "xm.r4", "xm.r5"].map(k => '<div class="row" style="align-items:flex-start"><span style="color:var(--green)">' + ic("check") + '</span><span>' + t(k) + '</span></div>').join("") + '</div></div>';
+    const rules = '<details class="card p pad-l wk-card wk-rules">' +
+      '<summary><span class="wk-rules-t" role="heading" aria-level="3">' + t("xm.rules") + '</span>' + ic("chevronRight") + '</summary>' +
+      '<div class="stack mt-s small">' +
+      ["xm.r1", "xm.r2", "xm.r3", "xm.r4", "xm.r5"].map(k => '<div class="row" style="align-items:flex-start"><span style="color:var(--green)">' + ic("check") + '</span><span>' + t(k) + '</span></div>').join("") + '</div></details>';
 
     return '<div class="wk-page">' + head +
       '<div class="wk-top">' + (nextCard || '<div class="card p pad-l wk-card">' + App.empty(t("xm.noNext")) + '</div>') + rules + '</div>' +
