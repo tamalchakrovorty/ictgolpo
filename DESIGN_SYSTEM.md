@@ -68,7 +68,9 @@ section entries. Use the content surface for lessons and tables.
   Use labels as well as colors for status. Avoid nested elevated cards.
 - **Navigation:** the dock is outside the app scroller. Derive clearance from
   `--nav-h` and `--nav-gap`. Truncate only text, never icon wrappers. Keep
-  the desktop sidebar above the tablet breakpoint.
+  the desktop sidebar above the tablet breakpoint. On phones (≤600px) the dock
+  is seated flush on the bottom edge (rounded top corners, safe-area padding), so
+  no content can appear beneath it. Tablets keep the centered floating pill.
 - **Modal, sheet and toast:** wrap actions, keep the dismiss control visible,
   reserve `--shadow-lg` for floating layers. Avoid essential information in a toast alone.
 - **Tables:** use `.table-wrap` for contained horizontal scrolling. Use
