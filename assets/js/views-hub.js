@@ -16,7 +16,7 @@
   const D = iso => new Date(String(iso).length <= 10 ? iso + "T00:00" : iso);
   const fmtDate = iso => D(iso).toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" });
   const fmtDay = iso => D(iso).toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" });
-  const fmtTime = iso => D(iso).toLocaleTimeString(bn() ? "bn-BD" : "en-US", { hour: "numeric", minute: "2-digit" });
+  const fmtTime = iso => I18N.time(D(iso));
   const nowIso = () => new Date().toISOString();
   const pad = n => ("0" + n).slice(-2);
   const isoLocal = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
@@ -138,7 +138,7 @@
   function liveCardSmall(l) {
     const on = reminded(l), canJoin = Date.now() >= joinOpensAt(l);
     return '<div class="card p"><div class="between"><span class="badge purple">' + t("d.upcomingDoubt") + '</span><span style="color:var(--purple)">' + ic("video") + '</span></div>' +
-      '<h3 class="mt">' + esc(l.title) + '</h3><p class="small">' + fmtDay(l.date) + ' · ' + fmtTime(l.date) + ' · ' + esc(l.instructor) + '</p>' +
+      '<h3 class="mt">' + esc(I18N.field(l)) + '</h3><p class="small">' + fmtDay(l.date) + ' · ' + fmtTime(l.date) + ' · ' + esc(l.instructor) + '</p>' +
       '<div class="row wrap" style="gap:8px">' + (canJoin ? '<button class="btn btn-primary btn-sm" onclick="App.live.join(\'' + l.id + '\')">' + t("lv.join") + '</button>'
         : '<button class="btn btn-sm ' + (on ? "btn-primary" : "btn-outline") + '" aria-pressed="' + on + '" onclick="App.live.remind(\'' + l.id + '\')">' + ic(on ? "check" : "bell") + t(on ? "cl.remindOn" : "cl.remind") + '</button>') +
       '<button class="btn btn-ghost btn-sm" onclick="App.go(\'live\')">' + t("s.live") + ' ' + ic("arrowRight") + '</button></div></div>';
@@ -230,7 +230,7 @@
     const board = App.lb ? App.lb.batchSize() : 0;
     const head = '<header class="dsh-band">' + bandArt +
       '<div class="dsh-id"><div class="dsh-id-txt"><h1>' + t("d.hello") + ', ' + esc(u.name.split(" ")[0]) + '</h1>' +
-        '<p class="dsh-sub">' + (live ? (bn() ? "পরবর্তী লাইভ ক্লাস · " : "Next live class · ") + fmtDay(live.date) + " · " + fmtTime(live.date) : esc(c.title)) + '</p></div>' +
+        '<p class="dsh-sub">' + (live ? (bn() ? "পরবর্তী লাইভ ক্লাস · " : "Next live class · ") + fmtDay(live.date) + " · " + fmtTime(live.date) : esc(I18N.field(c))) + '</p></div>' +
       '<span class="dsh-streak' + (streak ? '' : ' off') + '" title="' + esc(streak ? fill(t("dh.streakLine"), { n: streak }) : t("dh.startStreak")) + '">' +
         '<i aria-hidden="true">🔥</i>' + fill(t("dsh.dayStreak"), { n: streak }) + '</span></div>' +
       '<div class="dsh-nums">' +
@@ -250,7 +250,7 @@
         '<svg viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle class="trk" cx="26" cy="26" r="23"/>' +
         (S.pct ? '<circle class="val" cx="26" cy="26" r="23" pathLength="100" style="--off:' + (100 - S.pct) + '"/>' : '') + '</svg>' +
         '<b data-count="' + S.pct + '" data-suffix="%">' + num(S.pct) + '%</b></span>' +
-      '<span class="dsh-strip-txt"><small>' + (cur ? t("d.continue") : t("cl.openCourse")) + '</small><b>' + esc(cur ? cur.title : c.title || "") + '</b>' +
+      '<span class="dsh-strip-txt"><small>' + (cur ? t("d.continue") : t("cl.openCourse")) + '</small><b>' + esc(I18N.field(cur || c)) + '</b>' +
         '<span>' + (where || fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total })) + '</span></span>' +
       '<span class="dsh-play"><span>' + t("cl.continue") + '</span>' + ic("arrowRight") + '</span></button>';
 
@@ -278,7 +278,7 @@
         const lessons = App.lessonsOf(ch.id).filter(l => l.status === "published");
         const open = App.cl.chOpen(ch);
         return '<button class="shelf-book" ' + go(open ? "chapter/" + ch.id : "chapters/" + c.id) + '><small>' +
-          t("cl.chapter") + ' ' + num(ch.n) + '</small><b>' + esc(ch.title) + '</b><span>' +
+          t("cl.chapter") + ' ' + num(ch.n) + '</small><b>' + esc(I18N.field(ch)) + '</b><span>' +
           (open ? num(lessons.length) + " " + t("s.lessons") : t("cl.openCourse")) + '</span></button>';
       }).join("") + '</div></section>' : '';
 
@@ -286,13 +286,13 @@
     const items = [];
     if (exam) {
       const open = Date.now() >= D(exam.windowFrom).getTime() && Date.now() <= D(exam.windowTo).getTime();
-      items.push({ at: exam.windowFrom, kind: "exam", label: t("dsh.exam"), title: exam.title,
+      items.push({ at: exam.windowFrom, kind: "exam", label: t("dsh.exam"), title: I18N.field(exam),
         act: open ? '<button class="dsh-act on" ' + go("exam/" + exam.id) + '>' + t("dsh.start") + '</button>'
           : '<button class="dsh-act" ' + go("exam/" + exam.id + "/practice") + '>' + t("dsh.practise") + '</button>' });
     }
     if (live) {
       const on = reminded(live);
-      items.push({ at: live.date, kind: "live", label: t("dsh.live"), title: live.title,
+      items.push({ at: live.date, kind: "live", label: t("dsh.live"), title: I18N.field(live),
         act: liveNow ? '<button class="dsh-act on" onclick="App.live.join(\'' + live.id + '\')">' + t("lv.join") + '</button>'
           : '<button class="dsh-act dsh-bell' + (on ? ' on' : '') + '" aria-pressed="' + on + '" aria-label="' + esc(t(on ? "cl.remindOn" : "cl.remind")) + '" onclick="App.live.remind(\'' + live.id + '\')">' + ic(on ? "check" : "bell") + '</button>' });
     }
@@ -306,7 +306,7 @@
 
     /* 5 · text tabs: weak topics | last result */
     const weakPane = weak.length ? weak.map((s, i) => { const l = App.lesson(s.lid) || {};
-        return '<button class="dsh-topic dsh-sr-item" style="--i:' + i + '" ' + go("lesson/" + l.id) + '><span class="dsh-topic-t">' + esc(l.title) + '</span><b>' + num(s.pct) + '%</b>' +
+        return '<button class="dsh-topic dsh-sr-item" style="--i:' + i + '" ' + go("lesson/" + l.id) + '><span class="dsh-topic-t">' + esc(I18N.field(l)) + '</span><b>' + num(s.pct) + '%</b>' +
           '<span class="dsh-chev" aria-hidden="true">' + ic("chevronRight") + '</span>' +
           '<i class="dsh-bar"><i class="' + (s.pct < 50 ? "coral" : "amber") + '" style="width:' + s.pct + '%"></i></i></button>'; }).join("")
       : '<p class="dsh-empty">' + t("dh.noWeak") + '</p>';
@@ -315,7 +315,7 @@
       const ok = last.state === "PUBLISHED", dlt = ok && last.prevRank && last.rank ? last.prevRank - last.rank : 0, e = App.exam(last.examId) || {};
       lastPane = '<button class="dsh-result dsh-sr-item" ' + go("result/" + last.id) + '>' +
         '<span class="dsh-score"><b>' + num(ok ? last.total : last.mcqScore) + '</b><small>/' + num(ok ? last.maxTotal : last.mcqTotal) + '</small></span>' +
-        '<span class="dsh-result-t"><b>' + esc(e.title || "") + '</b>' +
+        '<span class="dsh-result-t"><b>' + esc(I18N.field(e)) + '</b>' +
           '<span>' + (ok && last.rank ? '#' + num(last.rank) + ' / ' + num(last.takers) + (dlt > 0 ? ' · <em>▲ ' + num(dlt) + '</em>' : '') : t(ok ? "xm.stPublished" : "xm.stAwaiting")) + '</span></span>' +
         '<span class="dsh-chev" aria-hidden="true">' + ic("chevronRight") + '</span></button>';
     }
@@ -373,11 +373,11 @@
     const head = App.pageHead(t("d.hello") + ", " + esc(u.name.split(" ")[0]) + " 👋", new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }));
     const hero = '<div class="glass on-grad pad-l dash-hero" style="background:var(--scrim),radial-gradient(circle at 92% 0,rgba(255,255,255,.20),transparent 45%),var(--grad);color:#fff;margin-bottom:18px;position:relative;overflow:hidden">' +
       '<span class="badge" style="background:rgba(255,255,255,.22);color:#fff">' + esc(b.name || "") + '</span>' +
-      '<h2 class="dh-title">' + esc(c.title || "") + '</h2>' +
+      '<h2 class="dh-title">' + esc(I18N.field(c)) + '</h2>' +
       '<p class="dh-sub">' + (u.streak ? fill(t("dh.streakLine"), { n: u.streak }) : t("dh.startStreak")) + '</p>' +
       '<div class="dh-prog-wrap"><div class="between small" style="color:#fff"><span>' + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) + '</span><b>' + num(S.pct) + '%</b></div>' +
       '<div class="progress dh-prog"><i style="width:' + S.pct + '%"></i></div></div>' +
-      '<button class="btn dh-btn" onclick="App.go(\'' + (cur ? "lesson/" + cur.id : "chapters/" + c.id) + '\')">' + (cur ? t("d.continue") + ' · ' + esc(cur.title) : t("cl.openCourse")) + ' ' + ic("arrowRight") + '</button>' +
+      '<button class="btn dh-btn" onclick="App.go(\'' + (cur ? "lesson/" + cur.id : "chapters/" + c.id) + '\')">' + (cur ? t("d.continue") + ' · ' + esc(I18N.field(cur)) : t("cl.openCourse")) + ' ' + ic("arrowRight") + '</button>' +
       '<span class="hero-trophy" aria-hidden="true">' + ic("trophy") + '</span></div>';
     const endedNote = ended ? '<div class="notice warn mb">' + ic("calendar") + ' <span><b>' + fill(t("dh.endedT"), { date: fmtDate(b.end) }) + '</b> ' + t("dh.endedS") +
       ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'courses\')">' + t("dh.renew") + '</a></span></div>' : '';
@@ -391,7 +391,7 @@
     const examBox = exam ? (function () {
       const w = { from: D(exam.windowFrom).getTime(), to: D(exam.windowTo).getTime() }, open = Date.now() >= w.from && Date.now() <= w.to;
       return '<div class="card p"><div class="between"><span class="badge amber">' + t("d.upcomingExam") + '</span><span style="color:var(--amber)">' + ic("calendar") + '</span></div>' +
-        '<h3 class="mt">' + esc(exam.title) + '</h3><p class="small">' + fill(t("xm.qMix"), { n: exam.qids.length, m: exam.cqId ? 1 : 0 }) + ' · ' + fmtDay(exam.windowFrom) + ' · ' + fmtTime(exam.windowFrom) + '</p>' +
+        '<h3 class="mt">' + esc(I18N.field(exam)) + '</h3><p class="small">' + fill(t("xm.qMix"), { n: exam.qids.length, m: exam.cqId ? 1 : 0 }) + ' · ' + fmtDay(exam.windowFrom) + ' · ' + fmtTime(exam.windowFrom) + '</p>' +
         '<div class="row wrap" style="gap:8px">' + (open ? '<button class="btn btn-primary btn-sm" onclick="App.go(\'exam/' + exam.id + '\')">' + t("ex.start") + '</button>'
           : '<button class="btn btn-outline btn-sm" onclick="App.go(\'exam/' + exam.id + '/practice\')">' + t("xm.practiceTry") + '</button>') +
         '<button class="btn btn-ghost btn-sm" onclick="App.go(\'weekly-exams\')">' + t("s.weekly") + ' ' + ic("arrowRight") + '</button></div></div>';
@@ -407,7 +407,7 @@
       const d = ok && last.prevRank && last.rank ? last.prevRank - last.rank : null;
       lastBox = '<div class="card p clickable hover" onclick="App.go(\'result/' + last.id + '\')"><div class="between"><h3>' + t("dh.lastResult") + '</h3>' +
         (ok ? '<span class="badge green">' + t("xm.stPublished") + '</span>' : '<span class="badge amber">' + t("xm.stAwaiting") + '</span>') + '</div>' +
-        '<div class="small muted mt-s">' + esc(e.title || "") + '</div>' +
+        '<div class="small muted mt-s">' + esc(I18N.field(e)) + '</div>' +
         '<div class="row mt-s" style="gap:18px;align-items:flex-end"><div><div style="font-size:30px;font-weight:800;line-height:1;color:var(--b2)">' + num(ok ? last.total : last.mcqScore) +
           '<span class="muted" style="font-size:16px"> / ' + num(ok ? last.maxTotal : last.mcqTotal) + '</span></div><div class="tiny muted">' + t(ok ? "xm.yourScore" : "xm.mcqScore") + '</div></div>' +
         (ok && last.rank ? '<div><b style="font-size:20px">#' + num(last.rank) + '</b> <span class="small muted">/ ' + num(last.takers) + '</span>' +
@@ -417,7 +417,7 @@
     /* weak topics */
     const weakBox = '<div class="card p"><h3>' + t("dh.weak") + '</h3>' + (weak.length ? weak.map(s => {
         const l = App.lesson(s.lid);
-        return '<div class="between small mt"><a style="cursor:pointer;color:inherit" onclick="App.go(\'lesson/' + l.id + '\')">' + esc(l.title) + '</a><b>' + num(s.pct) + '%</b></div>' +
+        return '<div class="between small mt"><a style="cursor:pointer;color:inherit" onclick="App.go(\'lesson/' + l.id + '\')">' + esc(I18N.field(l)) + '</a><b>' + num(s.pct) + '%</b></div>' +
           '<div class="progress thin mt-s"><i class="' + (s.pct < 50 ? "coral" : "amber") + '" style="width:' + s.pct + '%"></i></div>';
       }).join("") : '<p class="small mt-s">' + t("dh.noWeak") + '</p>') +
       '<div class="row wrap mt" style="gap:8px">' + (mis.length ? '<button class="btn btn-primary btn-sm" onclick="App.pr.start(\'mistakes\')">' + ic("refresh") + fill(t("dh.reviseMistakes"), { n: Math.min(20, mis.length) }) + '</button>' : '') +
@@ -433,7 +433,7 @@
         const ls = App.lessonsOf(ch.id).filter(l => l.status === "published"), dn = ls.filter(l => App.cl.stateOf(l, S.cur, S.all) === "done").length, open = App.cl.chOpen(ch);
         const pc = ls.length ? Math.round(dn / ls.length * 100) : 0;
         return '<div class="li' + (open ? ' clickable" onclick="App.go(\'chapter/' + ch.id + '\')"' : '" style="opacity:.6"') + '><span class="tile sm ' + (!open ? "slate" : pc === 100 ? "green" : "") + '">' + (open ? num(ch.n) : ic("lock")) + '</span>' +
-          '<div class="grow"><div class="li-t">' + esc(ch.title) + '</div>' + (open ? '<div class="progress thin mt-s"><i class="' + (pc === 100 ? "green" : "") + '" style="width:' + pc + '%"></i></div>' : '') +
+          '<div class="grow"><div class="li-t">' + esc(I18N.field(ch)) + '</div>' + (open ? '<div class="progress thin mt-s"><i class="' + (pc === 100 ? "green" : "") + '" style="width:' + pc + '%"></i></div>' : '') +
           '<div class="li-s">' + (open ? fill(t("cl.doneOf"), { d: dn, n: ls.length }) : ch.opensAt ? fill(t("cl.opensOn"), { date: fmtDay(ch.opensAt) }) : t("c.comingSoon")) + '</div></div></div>';
       }).join("") + '</div></div>';
     /* HSC countdown */
@@ -447,7 +447,7 @@
     const trend = pub.filter(r => !r.demo).slice(0, 6).reverse();
     const trendBox = '<div class="card p"><div class="between"><h3>' + t("d.weeklyTrend") + '</h3><span class="badge blue">' + fill(t("dh.lastN"), { n: trend.length }) + '</span></div>' +
       (trend.length ? '<div class="bar-chart mt">' + trend.map(r => { const v = Math.round(r.total / r.maxTotal * 100), e = App.exam(r.examId) || {};
-        return '<div class="b" title="' + esc(e.title || "") + '"><small>' + num(v) + '</small><i style="height:' + Math.max(4, v) + '%"></i><small>' + esc((e.title || "").split(" · ")[0].replace(/^Week\s*/i, "W")) + '</small></div>'; }).join("") + '</div>'
+        return '<div class="b" title="' + esc(I18N.field(e)) + '"><small>' + num(v) + '</small><i style="height:' + Math.max(4, v) + '%"></i><small>' + esc((e.title || "").split(" · ")[0].replace(/^Week\s*/i, "W")) + '</small></div>'; }).join("") + '</div>'
         : '<p class="small muted mt">' + t("dh.noTrend") + '</p>') + '</div>';
     const heatBox = '<div class="card p"><div class="between"><h3>' + t("d.heat") + '</h3><span class="small muted">' + fill(t("dh.activeDays"), { n: ht.active }) + '</span></div><div class="heat mt">' + ht.h + '</div>' +
       '<div class="row small muted mt-s"><span>' + t("dh.less") + '</span><i style="width:11px;height:11px;border-radius:3px;background:var(--surface-3);display:inline-block"></i><i style="width:11px;height:11px;border-radius:3px;background:var(--b2);display:inline-block"></i><span>' + t("dh.more") + '</span></div></div>';
@@ -527,11 +527,11 @@
     return head + hero +
       '<div class="section-head"><h2>' + t("lv.coming") + '</h2></div>' +
       (coming.length ? '<div class="list">' + coming.map(l => { const on = reminded(l);
-        return '<div class="li"><span class="tile">' + ic("calendar") + '</span><div class="grow"><div class="li-t">' + esc(l.title) + '</div><div class="li-s">' + fmtDay(l.date) + ' · ' + fmtTime(l.date) + ' · ' + esc(l.instructor) + '</div></div>' +
+        return '<div class="li"><span class="tile">' + ic("calendar") + '</span><div class="grow"><div class="li-t">' + esc(I18N.field(l)) + '</div><div class="li-s">' + fmtDay(l.date) + ' · ' + fmtTime(l.date) + ' · ' + esc(l.instructor) + '</div></div>' +
           '<button class="btn btn-sm ' + (on ? "btn-primary" : "btn-outline") + '" aria-pressed="' + on + '" onclick="App.live.remind(\'' + l.id + '\')">' + ic(on ? "check" : "bell") + t(on ? "cl.remindOn" : "cl.remind") + '</button></div>'; }).join("") + '</div>'
         : '<p class="small muted">' + t("lv.noComing") + '</p>') +
       '<div class="section-head"><h2>' + t("lv.recordings") + '</h2></div>' +
-      (rec.length ? '<div class="list">' + rec.map(l => '<div class="li"><span class="tile">' + ic("play") + '</span><div class="grow"><div class="li-t">' + esc(l.title) + '</div><div class="li-s">' + fmtDay(l.date) + ' · ' + num(l.duration) + ' ' + t("cl.min") + '</div></div>' +
+      (rec.length ? '<div class="list">' + rec.map(l => '<div class="li"><span class="tile">' + ic("play") + '</span><div class="grow"><div class="li-t">' + esc(I18N.field(l)) + '</div><div class="li-s">' + fmtDay(l.date) + ' · ' + num(l.duration) + ' ' + t("cl.min") + '</div></div>' +
         '<button class="btn btn-outline btn-sm" onclick="App.live.watch(\'' + l.id + '\')">' + t("lv.watch") + '</button></div>').join("") + '</div>' : '<p class="small muted">' + t("lv.noRec") + '</p>') +
       '<div class="notice mt">' + ic("info") + ' ' + t("lv.doubtNote") + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'qa\')">' + t("s.forum") + ' →</a></div>';
   };
@@ -550,13 +550,13 @@
     join(id) {
       const l = DB.liveClasses.find(x => x.id === id); if (!l) return;
       if (Date.now() < joinOpensAt(l)) { App.toast(fill(t("lv.joinOpens"), { time: fmtTime(new Date(joinOpensAt(l)).toISOString()) })); return; }
-      App.modal({ title: esc(l.title), body: '<div class="video-frame" style="aspect-ratio:16/9;display:grid;place-items:center;color:#fff"><div class="center">' + ic("video") + '<p class="mt-s" style="color:#fff">' + t("lv.roomSim") + '</p></div></div>' +
+      App.modal({ title: esc(I18N.field(l)), body: '<div class="video-frame" style="aspect-ratio:16/9;display:grid;place-items:center;color:#fff"><div class="center">' + ic("video") + '<p class="mt-s" style="color:#fff">' + t("lv.roomSim") + '</p></div></div>' +
         '<p class="small mt">' + t("lv.roomNote") + '</p>',
         footer: '<button class="btn btn-outline" onclick="App.closeModal()">' + t("lv.leave") + '</button><button class="btn btn-primary" onclick="App.closeModal();App.live.doubt(\'' + id + '\')">' + t("lv.doubt") + '</button>' });
     },
     watch(id) {
       const l = DB.liveClasses.find(x => x.id === id); if (!l) return;
-      App.modal({ title: esc(l.title), body: '<div class="video-frame" style="aspect-ratio:16/9;display:grid;place-items:center;color:#fff"><div class="center">' + ic("play") + '<p class="mt-s" style="color:#fff">' + fill(t("lv.recSim"), { n: l.duration }) + '</p></div></div>' +
+      App.modal({ title: esc(I18N.field(l)), body: '<div class="video-frame" style="aspect-ratio:16/9;display:grid;place-items:center;color:#fff"><div class="center">' + ic("play") + '<p class="mt-s" style="color:#fff">' + fill(t("lv.recSim"), { n: l.duration }) + '</p></div></div>' +
         '<p class="small mt">' + fmtDay(l.date) + ' · ' + esc(l.instructor) + '</p>',
         footer: '<button class="btn btn-outline" onclick="App.closeModal()">' + t("a.close") + '</button><button class="btn btn-primary" onclick="App.closeModal();App.live.doubt(\'' + id + '\')">' + t("lv.doubt") + '</button>' });
     },

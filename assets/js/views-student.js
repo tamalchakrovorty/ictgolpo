@@ -192,7 +192,7 @@
     const selected = list.find(c => c.id === cur);
     const group = (courses, label) => courses.length ? '<div class="cf-group"><div class="cf-group-label">' + esc(label) + '</div>' +
       courses.map(c => '<button type="button" class="cf-option" data-course-id="' + esc(c.id) + '" data-search="' + esc(c.title + ' ' + (c.code || '')) + '" aria-pressed="' + (c.id === cur) + '" onclick="App.student.pickCourse(this.dataset.courseId)">' +
-        '<span>' + esc(c.title) + '</span>' + (c.id === cur ? ic("check") : '') + '</button>').join("") + '</div>' : '';
+        '<span>' + esc(I18N.field(c)) + '</span>' + (c.id === cur ? ic("check") : '') + '</button>').join("") + '</div>' : '';
     return '<div class="course-filter">' +
       '<span class="cf-ico" aria-hidden="true">' + ic("book") + '</span>' +
       '<span class="cf-label">' + t("p.course") + '</span>' +
@@ -327,7 +327,7 @@
       const ch = App.chapter(e.chapterId), ls = ch ? App.lessonsOf(ch.id).filter(l => l.status === "published") : [];
       const done = App.cl && ch ? ls.filter(l => { const S = App.cl.stats(ch.courseId); return App.cl.stateOf(l, S.cur, S.all) === "done"; }).length : 0;
       return '<div class="card p"><div class="between"><span class="badge blue">' + t("cl.chapter") + ' ' + num(ch ? ch.n : "") + '</span><span class="small muted">' + fill2(t("dm.attempts"), tries.length) + ' / ' + num(sets.length) + '</span></div>' +
-        '<h3 class="mt">' + esc(e.title) + '</h3><div class="list mt">' + sets.map((sname, i) => {
+        '<h3 class="mt">' + esc(I18N.field(e)) + '</h3><div class="list mt">' + sets.map((sname, i) => {
           const r = tries[i], next = i === tries.length, lockedSet = i > tries.length;
           const score = r ? num(r.total != null ? r.total : r.mcqScore) + '/' + num(r.maxTotal || e.mcqMarks) : '';
           return '<div class="li">' + App.tile("grid", "sm", r ? "green" : lockedSet ? "slate" : "") + '<div class="grow"><div class="li-t">' + t("dm.set").replace("{n}", sname) + '</div>' +
@@ -355,7 +355,7 @@
     const strong = topics.filter(x => x.pct >= 70).sort((a, b) => b.pct - a.pct).slice(0, 4);
     const weak = topics.filter(x => x.pct < 70).sort((a, b) => a.pct - b.pct).slice(0, 4);
     const delta = pcts.length >= 2 ? pcts[pcts.length - 1] - pcts[pcts.length - 2] : null;
-    const bar = (x, tone) => { const l = App.lesson(x.lid) || {}; return '<div class="between small mt"><a style="cursor:pointer;color:inherit" onclick="App.go(\'lesson/' + x.lid + '\')">' + esc(l.title || "") + '</a><b>' + num(x.pct) + '%</b></div><div class="progress thin mt-s"><i class="' + tone + '" style="width:' + x.pct + '%"></i></div>'; };
+    const bar = (x, tone) => { const l = App.lesson(x.lid) || {}; return '<div class="between small mt"><a style="cursor:pointer;color:inherit" onclick="App.go(\'lesson/' + x.lid + '\')">' + esc(I18N.field(l)) + '</a><b>' + num(x.pct) + '%</b></div><div class="progress thin mt-s"><i class="' + tone + '" style="width:' + x.pct + '%"></i></div>'; };
     return App.pageHead(t("s.score"), t("sc.sub")) +
       '<div class="stat-grid">' + App.stat(t("sc.avg"), avg == null ? "—" : num(avg) + "%", delta == null ? t("sc.oneMore") : (delta >= 0 ? "+" : "") + num(delta) + "% " + t("sc.vsLast"), delta != null && delta >= 0 ? "up" : "") +
         App.stat(t("sc.bestRank"), bestR ? "#" + num(bestR.rank) : "—", bestR ? esc(((App.exam(bestR.examId) || {}).title || "").split(" · ")[0]) : "") +
@@ -454,7 +454,7 @@
       const s = qaStats(c.id);
       return '<div class="card hover qa-cat' + (c.id === cur ? " on" : "") + '" onclick="App.go(\'qa/c/' + c.id + '\')">' +
         '<div class="row"><span class="tile ' + QA_TONES[i % QA_TONES.length] + '">' + App.art("courses") + '</span>' +
-        '<div class="grow"><b>' + qaEsc(c.title) + '</b><div class="tiny muted">' + qaEsc(c.code || "") + (c.level ? ' · ' + qaEsc(c.level) : "") + '</div></div>' +
+        '<div class="grow"><b>' + qaEsc(I18N.field(c)) + '</b><div class="tiny muted">' + qaEsc(c.code || "") + (c.level ? ' · ' + qaEsc(c.level) : "") + '</div></div>' +
         (c.id === cur ? '<span class="badge blue">' + t("f.selected") + '</span>' : '') + '</div>' +
         '<p class="qa-cat-desc">' + qaEsc(c.description || c.tagline || "") + '</p>' +
         '<div class="qa-cat-foot"><span>' + ic("message") + ' ' + num(s.questions) + ' ' + t(s.questions === 1 ? "f.questionOne" : "f.questions") + '</span>' +
@@ -511,7 +511,7 @@
     return '<div class="qa-chapters"><button class="chip ' + (!qaChapter ? "on" : "") + '" onclick="App.qa.chapter(null)">' + t("f.allChapters") +
       ' <span class="qa-chip-n">' + num(all.length) + '</span></button>' +
       chapters.map(ch => '<button class="chip ' + (qaChapter === ch.id ? "on" : "") + '" onclick="App.qa.chapter(\'' + ch.id + '\')">' +
-        num(ch.n) + '. ' + qaEsc(ch.title) + ' <span class="qa-chip-n">' + num(countOf(ch.id)) + '</span></button>').join("") + '</div>';
+        num(ch.n) + '. ' + qaEsc(I18N.field(ch)) + ' <span class="qa-chip-n">' + num(countOf(ch.id)) + '</span></button>').join("") + '</div>';
   }
 
   /* mobile-only searchable chapter picker (reuses the themed cf-* dropdown) */

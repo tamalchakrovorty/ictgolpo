@@ -10,7 +10,7 @@
       '<div class="cover on-grad ' + (c.id === "c2" ? "teal" : "") + '">' + App.art(c.id==="c2"?"lessons":"courses") + '<b>' + c.code + '</b>' +
       '<span class="badge" style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:#12233D;font-weight:800">' + c.level + '</span></div>' +
       '<div class="pad"><div class="between"><span class="badge blue">' + c.duration + '</span><span class="small muted">' + ic("star", "svg-inline") + ' ' + c.rating + '</span></div>' +
-      '<h3 class="mt-s">' + c.title + '</h3><p class="small" style="min-height:38px">' + c.tagline + '</p>' +
+      '<h3 class="mt-s">' + courseText(I18N.field(c)) + '</h3><p class="small" style="min-height:38px">' + courseText(I18N.field(c, "tagline")) + '</p>' +
       '<div class="between mt-s"><b style="font-size:17px">৳' + num(c.price) + '</b><span class="small muted">' + num(c.students) + '+ ' + t("c.students") + '</span></div></div></div>';
   }
 
@@ -148,7 +148,7 @@
   const courseText = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const courseNumber = value => new Intl.NumberFormat(I18N.getLang() === "bn" ? "bn-BD" : "en-BD").format(value);
   const courseHref = (route,id) => "#/" + route + "/" + encodeURIComponent(id);
-  const courseTitle = c => courseText(c.title);
+  const courseTitle = c => courseText(I18N.field(c));
   function courseIdentity(c) {
     return '<div class="course-identity"><span class="course-object">' + App.art(c.id === "c2" ? "lessons" : "courses") +
       '</span><div><small>' + courseText(c.code) + '</small><h1>' + courseTitle(c) + '</h1></div></div>';
@@ -158,7 +158,7 @@
     const pending = DB.payments.find(p => p.studentId === App.state.user?.id && p.courseId === c.id && p.status === "PENDING");
     if (enrollment) {
       const stats = App.cl.stats(c.id), lesson = App.lesson(stats.cur);
-      return { member:true, progress:stats.pct, title:lesson ? lesson.title : c.title,
+      return { member:true, progress:stats.pct, title:I18N.field(lesson || c),
         label:lesson ? t("d.continue") : t("cl.openCourse"), href:courseHref(lesson ? "lesson" : "chapters", lesson?.id || c.id) };
     }
     if (pending) return {pending:true,title:t("co.pendingT"),label:t("co.checkStatus"),href:"#/payment/pending/"+encodeURIComponent(pending.id)};
@@ -198,7 +198,7 @@
     const panel = (id,body) => '<section class="course-pane" role="tabpanel" tabindex="0" id="cp-'+id+'" aria-labelledby="ct-'+id+'"'+(id==="syllabus"?"":" hidden")+'>'+body+'</section>';
     const syllabus = '<h2>'+t("c.syllabus")+' <small>'+courseNumber(chapters.length)+' '+courseCopy("chapters","অধ্যায়")+'</small></h2><ol class="chapter-index">'+chapters.map((ch,i)=>{
       const ready = action.member && ch.status==="published" && App.cl.chOpen(ch);
-      const contents='<span class="chapter-index-no">'+courseNumber(i+1)+'</span><div><b>'+courseText(ch.title)+'</b><small>'+courseNumber(ch.lessons)+' '+t("s.lessons")+'</small></div>'+
+      const contents='<span class="chapter-index-no">'+courseNumber(i+1)+'</span><div><b>'+courseText(I18N.field(ch))+'</b><small>'+courseNumber(ch.lessons)+' '+t("s.lessons")+'</small></div>'+
         (ch.status!=="published"?'<span class="badge gray">'+t("c.comingSoon")+'</span>':ready?ic("chevronRight"):'');
       return '<li>'+(ready?'<a href="'+courseHref("chapter",ch.id)+'">'+contents+'</a>':'<div>'+contents+'</div>')+'</li>';
     }).join("")+'</ol>';

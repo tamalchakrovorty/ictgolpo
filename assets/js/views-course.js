@@ -21,7 +21,7 @@
   const nowIso = () => new Date().toISOString();
   const D = iso => new Date(String(iso).length <= 10 ? iso + "T00:00" : iso);
   const fmtDate = iso => D(iso).toLocaleDateString(loc(), { day: "numeric", month: "short" });
-  const fmtTime = iso => D(iso).toLocaleTimeString(bn() ? "bn-BD" : "en-US", { hour: "numeric", minute: "2-digit" });
+  const fmtTime = iso => I18N.time(D(iso));
   const fmtDay = iso => D(iso).toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" });
   const clock = s => { s = Math.max(0, Math.floor(s)); return num(Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2)); };
   const backBtn = (route, label) => '<button class="btn btn-ghost btn-sm" onclick="App.go(\'' + route + '\')">' + ic("arrowLeft") + esc(label) + '</button>';
@@ -216,7 +216,7 @@
       (lk ? ' aria-disabled="true"' : ' role="link" tabindex="0" onclick="App.go(\'lesson/' + l.id + '\')" onkeydown="if(event.key===\'Enter\')App.go(\'lesson/' + l.id + '\')"') +
       (opts.here ? ' aria-current="page"' : '') + ' data-st="' + st + '">' +
       '<span class="tile sm ' + u[0] + '">' + tileIc + '</span>' +
-      '<div class="grow"><div class="li-t">' + esc(l.title) + '</div><div class="li-s">' + metaOf(l, st) + '</div></div>' +
+      '<div class="grow"><div class="li-t">' + esc(I18N.field(l)) + '</div><div class="li-s">' + metaOf(l, st) + '</div></div>' +
       (opts.compact ? "" : badge) + '</div>';
   }
 
@@ -274,7 +274,7 @@
     if (App.isMobile()) {
       const tile = lk ? '<span class="tile sm slate">' + ic("lock") + '</span>' : all ? '<span class="tile sm green">' + ic("check") + '</span>' : '<span class="tile sm">' + num(ch.n) + '</span>';
       const dots = '<span class="cl-mini" aria-hidden="true">' + ls.map(l => '<i class="' + ({ done: "d", current: "c", watching: "c", skipped: "sk" }[st[l.id]] || "") + '"></i>').join("") + '</span>';
-      const body = '<span class="grow"><span class="cl-cht">' + t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(ch.title) + '</span>' +
+      const body = '<span class="grow"><span class="cl-cht">' + t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(I18N.field(ch)) + '</span>' +
         '<span class="cl-chs">' + (lk ? '<span class="cl-when">' + ic("calendar") + chLockText(ch) + '</span>' : dots + '<b class="cl-frac">' + num(done) + '/' + num(ls.length) + '</b>') + '</span></span>';
       return lk ? '<div class="acc-h cl-lockhead" aria-disabled="true">' + tile + body + '</div>'
         : '<button class="acc-h" aria-expanded="' + open + '" aria-controls="acc-' + ch.id + '" onclick="App.cl.toggle(\'' + ch.id + '\')">' + tile + body + '<span class="cl-chev">' + ic("chevronDown") + '</span></button>';
@@ -282,7 +282,7 @@
     const tile = lk ? '<span class="tile sm slate">' + ic("lock") + '</span>' : all ? '<span class="tile sm green">' + ic("check") + '</span>' : '<span class="tile sm">' + num(ch.n) + '</span>';
     const dots = '<span class="cl-mini" aria-hidden="true">' + ls.map(l => '<i class="' + ({ done: "d", current: "c", watching: "c", skipped: "sk" }[st[l.id]] || "") + '"></i>').join("") + '</span>';
     return '<button class="acc-h" aria-expanded="' + open + '" aria-controls="acc-' + ch.id + '" onclick="App.cl.toggle(\'' + ch.id + '\')">' + tile +
-      '<span class="grow"><span class="cl-cht">' + t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(ch.title) + '</span>' +
+      '<span class="grow"><span class="cl-cht">' + t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(I18N.field(ch)) + '</span>' +
       '<span class="cl-chs">' + (lk ? '<span class="badge amber">' + ic("calendar") + chLockText(ch) + '</span>' : dots + fill(t("cl.doneOf"), { d: done, n: ls.length })) + '</span></span>' +
       '<span class="cl-chev">' + ic("chevronDown") + '</span></button>';
   }
@@ -294,7 +294,7 @@
     if (isStudent() && !enrolledIn(cid)) return backBtn("my-courses", t("s.myCourses")) +
       App.empty(t("cl.notEnrolled"), '<button class="btn btn-primary" onclick="App.go(\'course/' + cid + '\')">' + t("cl.seeCourse") + '</button>');
     const chs = chaptersOf(cid);
-    if (!chs.length) return backBtn("my-courses", t("s.myCourses")) + App.pageHead(esc(c.title), "") + App.empty(t("cl.noLessonsYet"));
+    if (!chs.length) return backBtn("my-courses", t("s.myCourses")) + App.pageHead(esc(I18N.field(c)), "") + App.empty(t("cl.noLessonsYet"));
     const S = stats(cid), st = {};
     S.all.forEach(l => { st[l.id] = stateOf(l, S.cur, S.all); });
     courseLessons(cid).filter(l => l.status !== "published").forEach(l => { st[l.id] = "locked"; });
@@ -340,7 +340,7 @@
 
     clJust = null;
     return crs(backBtn("my-courses", t("s.myCourses")) +
-      App.pageHead(esc(c.title), App.isMobile()
+      App.pageHead(esc(I18N.field(c)), App.isMobile()
         /* phones: no hero card — progress lives in the subtitle; Continue + notes are in the open chapter */
         ? (batch ? esc(batch.name) + ' · ' : '') + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) + ' · <b class="cl-subpct">' + num(S.pct) + '%</b>'
         : batch ? esc(batch.name) + ' · ' + fill(t("cl.chCount"), { n: chs.length }) : fill(t("cl.chCount"), { n: chs.length })) +
@@ -362,7 +362,7 @@
     const mins = ls.reduce((a, l) => a + l.minutes, 0);
     const first = ls.find(l => st[l.id] !== "done" && st[l.id] !== "locked");
     return crs(backBtn("chapters/" + ch.courseId, t("cl.backCourse")) +
-      App.pageHead(t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(ch.title), fill(t("cl.chSub"), { n: ls.length, h: Math.floor(mins / 60), m: mins % 60 })) +
+      App.pageHead(t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(I18N.field(ch)), fill(t("cl.chSub"), { n: ls.length, h: Math.floor(mins / 60), m: mins % 60 })) +
       (chOpen(ch)
         ? '<div class="card p"><div class="between"><b>' + t("cl.chProgress") + '</b><b style="color:var(--b2)">' + num(pc) + '%</b></div><div class="progress mt-s"><i style="width:' + pc + '%"></i></div>' +
           '<div class="small muted mt-s">' + fill(t("cl.doneOf"), { d: done, n: ls.length }) + '</div></div>'
@@ -386,7 +386,7 @@
       return '<button type="button" class="mc-row mc-hero" onclick="App.go(\'chapters/' + c.id + '\')">' +
         '<span class="mc-cover">' + App.art(c.id === "c1" ? "courses" : "lessons") + '</span>' +
         '<span class="mc-hero-main">' +
-        '<span class="mc-row-top"><b>' + esc(c.title) + '</b><span class="mc-tag2">' + t("st.active") + '</span></span>' +
+        '<span class="mc-row-top"><b>' + esc(I18N.field(c)) + '</b><span class="mc-tag2">' + t("st.active") + '</span></span>' +
         '<span class="mc-meta">' + (has ? fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) : t("cl.noLessonsYet")) + '</span>' +
         '<span class="mc-bar-row"><span class="mc-bar"><i style="width:' + pc + '%"></i></span><b class="mc-pct">' + num(pc) + '%</b></span>' +
         '</span>' +
@@ -409,7 +409,7 @@
         'onclick="App.go(\'' + (mine ? 'chapters/' : 'course/') + c.id + '\')" onkeydown="if(event.key===\'Enter\')this.click()">' +
         '<div class="crs-ban">' + App.art(c.id === "c1" ? "courses" : "lessons") + '' +
           '<span class="crs-ban-tag">' + esc(c.duration) + '</span></div>' +
-        '<div class="crs-slide-b"><h3>' + esc(c.title) + '</h3><p class="small">' + esc(c.tagline) + '</p>' +
+        '<div class="crs-slide-b"><h3>' + esc(I18N.field(c)) + '</h3><p class="small">' + esc(I18N.field(c, "tagline")) + '</p>' +
           '<div class="crs-slide-f"><span class="crs-rate">' + ic("star") + num(c.rating) + ' · ' + num(c.students) + '+ ' + t("c.students") + '</span>' +
           (mine ? '<span class="crs-mine">' + ic("check") + t("cl.enrolledTag") + '</span>' : '<b class="crs-price">৳' + num(c.price) + '</b>') + '</div></div></div>'; };
     return '<div class="crs-slider" aria-roledescription="carousel" aria-label="' + esc(t("cl.explore")) + '">' + list.map(slide).join("") + '</div>' +
@@ -484,7 +484,7 @@
   function navCard(l, dir) {
     if (!l) return '<span></span>';
     return '<button class="card p hover cl-nb' + (dir === "next" ? " next" : "") + '" onclick="App.go(\'lesson/' + l.id + '\')">' +
-      '<small>' + (dir === "next" ? t("cl.nextL") + " ›" : "‹ " + t("cl.prevL")) + '</small><b>' + esc(l.title) + '</b></button>';
+      '<small>' + (dir === "next" ? t("cl.nextL") + " ›" : "‹ " + t("cl.prevL")) + '</small><b>' + esc(I18N.field(l)) + '</b></button>';
   }
   function pracHtml(l) {
     const qs = lessonQs(l), cq = lessonCq(l);
@@ -558,13 +558,13 @@
       '<button class="btn btn-outline btn-block btn-sm mt" onclick="App.go(\'live\')">' + t("cl.seeLive") + '</button></div>';
     const on = DB.liveReminders.some(x => x.userId === uid() && x.liveId === live.id);
     return '<div class="card p mt cl-live"><div class="between"><span class="badge purple">' + ic("video") + t("cl.liveT") + '</span></div>' +
-      '<div class="li-t mt-s">' + esc(live.title) + '</div><div class="small muted">' + fmtDay(live.date) + ' · ' + fmtTime(live.date) + ' · ' + esc(live.instructor) + '</div>' +
+      '<div class="li-t mt-s">' + esc(I18N.field(live)) + '</div><div class="small muted">' + fmtDay(live.date) + ' · ' + fmtTime(live.date) + ' · ' + esc(live.instructor) + '</div>' +
       '<div class="row wrap mt" style="gap:8px"><button class="btn btn-sm ' + (on ? "btn-primary" : "btn-outline") + '" aria-pressed="' + on + '" onclick="App.cl.remind(\'' + live.id + '\')">' + ic(on ? "check" : "bell") + t(on ? "cl.remindOn" : "cl.remind") + '</button>' +
       '<button class="btn btn-ghost btn-sm" onclick="App.cl.tab(\'q\',true)">' + ic("message") + t("cl.askQ") + '</button></div></div>';
   }
   function lockedLesson(l, ch) {
     return backBtn("chapters/" + l.courseId, t("cl.backCourse")) +
-      App.pageHead(esc(l.title), t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(ch.title)) +
+      App.pageHead(esc(I18N.field(l)), t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(I18N.field(ch))) +
       '<div class="card p pad-l" style="max-width:640px"><span class="tile lg slate">' + ic("lock") + '</span><h3 class="mt">' + t("cl.lockedT") + '</h3>' +
       '<p class="muted mt-s">' + (l.status !== "published" ? t("cl.lockedDraft") : fill(t("cl.lockedNote"), { when: chLockText(ch) })) + '</p>' +
       '<div class="row wrap mt" style="gap:8px"><button class="btn btn-primary" onclick="App.go(\'chapters/' + l.courseId + '\')">' + t("cl.backCourse") + '</button></div></div>';
@@ -598,7 +598,7 @@
           '<button class="btn-icon' + (bm ? " on" : "") + '" id="bm-btn" onclick="App.cl.bookmark(\'' + l.id + '\')" aria-pressed="' + bm + '" aria-label="' + esc(t(bm ? "cl.bmOn" : "cl.bm")) + '" title="' + esc(t(bm ? "cl.bmOn" : "cl.bm")) + '">' + ic("bookmark") + '</button>' +
           '<button class="btn-icon lesson-list-btn" onclick="App.student.toggleLessonDrawer()" aria-label="' + esc(t("s.lessonList")) + '" aria-expanded="false" aria-controls="lesson-drawer">' + ic("list") + '</button>' +
         '</div></div>' +
-      '<h1 class="page-title mt-s">' + esc(l.title) + '</h1>' +
+      '<h1 class="page-title mt-s">' + esc(I18N.field(l)) + '</h1>' +
       '<div class="grid lesson-grid" style="grid-template-columns:1.6fr 1fr;align-items:start">' +
       '<div>' + playerHtml(l, ch) +
         '<div class="between wrap mt" style="gap:10px"><span class="small muted">' + num(l.minutes) + ' ' + t("cl.minVideo") + ' · ' + t("cl.notes") + (qn ? ' · ' + num(qn) + ' MCQ' : '') + '</span>' +
@@ -620,7 +620,7 @@
       '</div>' +
       '<div class="lesson-backdrop" id="lesson-backdrop" onclick="App.student.closeLessonDrawer()"></div>' +
       '<aside class="lesson-drawer" id="lesson-drawer" role="dialog" aria-modal="true" aria-label="' + esc(t("s.lessonList")) + '">' +
-        '<div class="lesson-drawer-head"><b>' + t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(ch.title) + '</b>' +
+        '<div class="lesson-drawer-head"><b>' + t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(I18N.field(ch)) + '</b>' +
           '<button class="btn-icon" onclick="App.student.closeLessonDrawer()" aria-label="' + esc(t("a.close")) + '">' + ic("close") + '</button></div>' +
         '<div class="list lesson-drawer-list">' + rows + '</div></aside>';
   };

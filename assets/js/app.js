@@ -210,7 +210,7 @@
     back.innerHTML =
       '<div class="modal ' + (opts.size || "") + '" role="dialog" aria-modal="true">' +
       '<div class="modal-head"><h3>' + (opts.title || "") + '</h3>' +
-      '<button class="btn-icon" style="width:36px;height:36px;min-height:36px" onclick="App.closeModal()" aria-label="Close">' + ic('close') + '</button></div>' +
+      '<button class="btn-icon" style="width:36px;height:36px;min-height:36px" onclick="App.closeModal()" aria-label="' + t("a.close") + '">' + ic('close') + '</button></div>' +
       '<div class="modal-body">' + (opts.body || "") + '</div>' +
       (opts.footer ? '<div class="modal-foot">' + opts.footer + '</div>' : '') +
       '</div>';
@@ -566,8 +566,8 @@
       '<button class="btn-icon menu-btn" id="menu-btn" onclick="App.toggleSidebar()" aria-label="' + t("md.open") + '" aria-expanded="false" aria-controls="m-drawer">' + ic("menu") + '</button>' +
       '<div class="search-box hide" style="display:none"></div>' +
       '<div class="grow"></div>' +
-      '<button class="btn-icon tb-pref" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" aria-label="Language">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang()==='bn'?'EN':'বাং') + '</span></button>' +
-      '<button class="btn-icon tb-pref" title="' + t("x.theme") + '" onclick="App.toggleTheme()" aria-label="Theme">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
+      '<button class="btn-icon tb-pref" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang()==='bn'?'EN':'বাং') + '</span></button>' +
+      '<button class="btn-icon tb-pref" title="' + t("x.theme") + '" onclick="App.toggleTheme()" aria-label="' + t("x.theme") + '">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
       '<button class="btn-icon relative" title="' + t("s.notifications") + '" onclick="App.go(\'notifications\')" aria-label="' + t("s.notifications") + (unread ? " · " + unread : "") + '">' + ic("bell") +
         (unread ? '<span class="nt-dot">' + window.n_(unread > 9 ? "9+" : unread) + '</span>' : '') + '</button>' +
       userMenu() + '</header>';
@@ -813,7 +813,7 @@
     });
   })();
   /* closing on resize to desktop, and the body lock never outlives a render */
-  window.addEventListener("resize", function () { if (window.innerWidth > 960) App.closeDrawer(true); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1024) App.closeDrawer(true); });
 
   function sidebar(role, route) {
     const items = NAV[role] || [];
@@ -828,18 +828,14 @@
   }
 
   const SHORT = {
-    dashboard: "Home", "my-courses": "Courses", practice: "Practice", leaderboard: "Ranks", qa: "Q&A",
-    teacher: "Home", "assigned-courses": "Courses", "content-manager": "Lessons", "notes-manager": "Notes",
-    "question-bank": "Q-Bank", "demo-builder": "Demos", "exam-manager": "Exams", evaluation: "Evaluate",
-    "student-progress": "Students", "live-scheduler": "Live", "forum-inbox": "Forum",
-    moderator: "Home", "batch-management": "Batches", "help-desk": "Support", "payment-queue": "Payments",
-    admin: "Home", "user-management": "Users", "staff-management": "Staff", "course-management": "Courses",
-    enrollments: "Enroll", "admin-payments": "Payments", coupons: "Coupons", cms: "CMS",
-    reports: "Reports", "exam-oversight": "Exams", "platform-settings": "Settings", "audit-log": "Audit"
+    teacher: "bn.home", "assigned-courses": "bn.courses", "content-manager": "bn.lessons", "notes-manager": "bn.notes",
+    moderator: "bn.home", "batch-management": "bn.batches", "help-desk": "bn.support", "payment-queue": "bn.payments",
+    admin: "bn.home", "user-management": "bn.users", "staff-management": "bn.staff", "course-management": "bn.courses"
   };
-  function bnBtn(it, route, key) {
-    return '<button class="bn ' + ((key || it.k) === it.k || route === it.k ? "on" : "") +
-      '" onclick="App.go(\'' + it.k + '\')">' + ic(it.icon) + '<span>' + (SHORT[it.k] || t(it.l)) + '</span></button>';
+  function bnBtn(it, route) {
+    const active = route === it.k;
+    return '<button class="bn' + (active ? ' on" aria-current="page' : '') +
+      '" onclick="App.go(\'' + it.k + '\')">' + ic(it.icon) + '<span>' + t(SHORT[it.k] || it.l) + '</span></button>';
   }
   function bottomNav(role, route) {
     const primary = (NAV[role] || []).filter(i => !i.g).slice(0, 4);
@@ -855,14 +851,14 @@
         return '<button class="bn ' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : '') + ' onclick="App.go(\'' + p[0] + '\')"' + (badge ? ' aria-label="' + t(p[2]) + ' · ' + window.n_(qaOpen) + '"' : '') + '>' + '<span class="bn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + ({home:"home",book:"find",checkCircle:"practice",calendar:"trophy",message:"chat"}[p[1]]) + '"/></svg>' + badge + '</span><span>' + t(p[2]) + '</span></button>';
       }).join("") + '</nav>';
     }
-    return '<nav class="bottom-nav">' + primary.map(it => bnBtn(it, route)).join("") + '</nav>';
+    return '<nav class="bottom-nav" aria-label="' + t("md.tabs") + '">' + primary.map(it => bnBtn(it, route)).join("") + '</nav>';
   }
 
   App.attrRoute = route => String(route).replace(/[^a-z0-9-]/gi, "");
   function appLayout(route, body) {
     const role = App.state.role;
     return '<div class="shell" data-role="' + role + '" data-view="' + App.attrRoute(route) + '">' + sidebar(role, route) +
-      '<div class="main">' + topbar() + '<div class="content">' + body + '</div></div>' +
+      '<div class="main">' + topbar() + '<main class="content">' + body + '</main></div>' +
       bottomNav(role, route) + drawer(role, route) + '</div>';
   }
 
@@ -892,7 +888,7 @@
           '</div></div>'
         : '<button class="btn btn-ghost btn-sm pub-auth" onclick="App.go(\'login\')">' + t("nav.login") + '</button>' +
           '<button class="btn btn-primary btn-sm pub-auth" onclick="App.go(\'signup\')">' + t("nav.signup") + '</button>') +
-      '<button class="btn-icon pub-burger" onclick="App.togglePubDrawer()" aria-label="Menu">' + ic("menu") + '</button>' +
+      '<button class="btn-icon pub-burger" onclick="App.togglePubDrawer()" aria-label="' + t("md.title") + '">' + ic("menu") + '</button>' +
       '</div></div></header>' +
       pubDrawer(route, authed) +
       '<main>' + body + '</main>' + publicFooter();
@@ -903,7 +899,7 @@
       ["about", "nav.about", "info"], ["contact", "nav.contact", "mail"], ["faq", "nav.faq", "help"]
     ];
     return '<div class="pub-backdrop" id="pub-backdrop" onclick="App.togglePubDrawer()"></div>' +
-      '<aside class="pub-drawer" id="pub-drawer" aria-label="Menu">' +
+      '<aside class="pub-drawer" id="pub-drawer" aria-label="' + t("md.title") + '">' +
       '<div class="between mb">' +
       '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="App.go(\'home\')">' + brand(true) + '</a>' +
       '<button class="btn-icon" onclick="App.togglePubDrawer()" aria-label="' + t("a.close") + '">' + ic("close") + '</button></div>' +

@@ -17,6 +17,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import "./scripts/check-i18n.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const arg = process.argv[2];
@@ -56,7 +57,12 @@ function inlineImage() {
 
 /* ---------- 2. assemble ---------- */
 const html = read(path.join(ROOT, "index.html"));
-const css = read(path.join(ROOT, "assets", "css", "app.css"));
+const fontDir = path.join(ROOT, "assets", "fonts");
+const css = read(path.join(ROOT, "assets", "css", "app.css"))
+  .replace(/url\("\.\.\/fonts\/([\w-]+)\.woff2"\)/g, (_, family) => {
+    const data = readFileSync(path.join(fontDir, family + ".woff2"));
+    return `/* ${read(path.join(fontDir, family + "-OFL.txt"))} */url("data:font/woff2;base64,${data.toString("base64")}")`;
+  });
 const dataUri = inlineImage();
 
 let js = JS_ORDER.map((name) => read(path.join(ROOT, "assets", "js", name + ".js")));

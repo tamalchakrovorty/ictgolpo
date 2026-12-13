@@ -15,7 +15,7 @@
   const nowIso = () => new Date().toISOString();
   const D = iso => new Date(String(iso).length <= 10 ? iso + "T00:00" : iso);
   const fmtDay = iso => D(iso).toLocaleDateString(loc(), { weekday: "long" });
-  const fmtTime = iso => D(iso).toLocaleTimeString(I18N.getLang() === "bn" ? "bn-BD" : "en-US", { hour: "numeric", minute: "2-digit" });
+  const fmtTime = iso => I18N.time(D(iso));
   const fmtDate = iso => D(iso).toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" });
   const fmtDT = iso => D(iso).toLocaleDateString(loc(), { day: "numeric", month: "short" }) + " · " + fmtTime(iso);
   const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return num(("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2)); };
@@ -25,7 +25,7 @@
   const CQ = id => DB.cqQuestions.find(c => c.id === id);
   const examOf = id => DB.exams.find(e => e.id === id);
   const maxOf = e => (e.mcqMarks || 0) + (e.cqMarks || 0);
-  const lessonTitle = id => (App.lesson(id) || {}).title || "";
+  const lessonTitle = id => I18N.field(App.lesson(id));
   const nameOf = id => (DB.users.find(u => u.id === id) || DB.leaderboard.find(l => l.studentId === id) || { name: t("q.student") }).name;
   const byTimeDesc = (a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0);
   const myResults = () => DB.results.filter(r => me() && r.studentId === me().id).sort(byTimeDesc);
@@ -90,7 +90,7 @@
         ic("lock") + fill(t("xm.opensAt"), { day: fmtDay(next.windowFrom), time: fmtTime(next.windowFrom) }) + '</button>';
       const locked = !res && !w.open && !(r && r.examId === next.id && !r.practice);
       nextCard = '<div class="card p pad-l exam-overview wk-card"><div class="between"><div class="eyebrow">' + t("xm.next") + '</div>' + badge + '</div>' +
-        '<h2 class="mt-s">' + esc(next.title) + '</h2>' +
+        '<h2 class="mt-s">' + esc(I18N.field(next)) + '</h2>' +
         '<p class="wk-next-meta">' + fmtDate(next.windowFrom) + ' · ' + fmtTime(next.windowFrom) + ' · ' +
           fill(t("xm.qMix"), { n: next.qids.length, m: next.cqId ? 1 : 0 }) + ' · ' +
           fill(t("xm.timeMix"), { n: next.mcqMins, m: next.cqMins || 0 }) + '</p>' +
@@ -119,7 +119,7 @@
   function intro(e, practice) {
     const demo = e.kind === "demo";
     const back = backBtn(demo ? "demo-exams" : "weekly-exams", t(demo ? "s.demo" : "s.weekly"));
-    let head = App.pageHead(t("ex.instruction"), esc(e.title) + (practice && !demo ? ' · ' + t("xm.practiceRun") : ''));
+    let head = App.pageHead(t("ex.instruction"), esc(I18N.field(e)) + (practice && !demo ? ' · ' + t("xm.practiceRun") : ''));
     if (!demo && !enrolledIn(e.courseId)) return back + head + '<div class="empty">' + ic("lock") + '<h3>' + t("xm.enrollFirst") + '</h3>' +
       '<button class="btn btn-primary mt" onclick="App.go(\'course/' + e.courseId + '\')">' + t("c.enrollNow") + '</button></div>';
     const other = run();
@@ -161,7 +161,7 @@
     const q = Q(e.qids[r.cur]), last = r.cur === total - 1;
     return '<div class="between wrap mb" style="gap:10px"><span class="badge ' + (r.practice ? "gray" : "red") + '">' + (r.practice ? kindLabel({ practice: 1, demo: e.kind === "demo" }) : '● ' + t("xm.live")) + '</span>' +
         '<span class="timer-pill' + (left < 60000 ? " warn" : "") + '" id="ex-timer" role="timer" aria-label="' + esc(t("ex.timeLeft")) + '">' + ic("clock") + '<span>' + mmss(left) + '</span></span></div>' +
-      '<h1 class="page-title">' + esc(e.title) + '</h1>' + (e.cqId ? '<div class="page-sub">' + t("xm.part1") + ' · ' + t("xm.thenCq") + '</div>' : '') +
+      '<h1 class="page-title">' + esc(I18N.field(e)) + '</h1>' + (e.cqId ? '<div class="page-sub">' + t("xm.part1") + ' · ' + t("xm.thenCq") + '</div>' : '') +
       '<div class="between mt mb-s"><b>' + t("ex.question") + ' ' + num(r.cur + 1) + ' <span class="muted">/ ' + num(total) + '</span></b><span class="small muted">' + fill(t("xm.answeredN"), { n: answered, m: total }) + '</span></div>' +
       '<div class="progress mb"><i style="width:' + Math.round(answered / total * 100) + '%"></i></div>' +
       '<div class="grid" style="grid-template-columns:1.6fr 1fr;align-items:start">' +
@@ -203,7 +203,7 @@
     const steps = '<div class="row wrap mb" style="gap:8px"><span class="badge green">' + ic("check") + ' ' + t("xm.part1") + '</span><span class="badge ' + (scriptOf(res) ? "green" : "blue") + '">' +
       (scriptOf(res) ? ic("check") + ' ' : '') + t("xm.part2") + '</span></div>';
     const s = scriptOf(res);
-    if (s) return steps + App.pageHead(t("xm.cqSentT"), esc(e.title)) +
+    if (s) return steps + App.pageHead(t("xm.cqSentT"), esc(I18N.field(e))) +
       '<div class="card p pad-l" style="max-width:820px"><div class="row" style="gap:14px;align-items:flex-start"><span class="tile green lg">' + ic("check") + '</span><div class="grow"><h3>' +
         fill(t("xm.cqSentSub"), { n: (s.pages || []).length || s.pageCount || 0 }) + '</h3><p class="small mt-s">' + t(res.practice ? "xm.cqTutor" : "xm.cqSunday") + '</p></div></div>' +
         ((s.pages || []).length ? pageThumbs(s.pages, false, s.id) : '') +
@@ -214,7 +214,7 @@
     const end = res.cqStartedAt + (e.cqMins || 25) * 60000, left = end - Date.now();
     const answered = Object.keys(res.answers).filter(k => res.answers[k] != null).length;
     return steps +
-      '<div class="between wrap" style="gap:10px"><div><h1 class="page-title">' + t("xm.part2") + '</h1><div class="page-sub">' + esc(e.title) + '</div></div>' +
+      '<div class="between wrap" style="gap:10px"><div><h1 class="page-title">' + t("xm.part2") + '</h1><div class="page-sub">' + esc(I18N.field(e)) + '</div></div>' +
         '<span class="timer-pill' + (left < 120000 ? " warn" : "") + '" id="cq-timer" data-end="' + end + '" role="timer" aria-label="' + esc(t("ex.timeLeft")) + '">' + ic("clock") + '<span>' + mmss(left) + '</span></span></div>' +
       '<div class="notice ok mt">' + ic("check") + ' ' + fill(t("xm.mcqLocked"), { n: answered, m: e.qids.length }) + '</div>' +
       '<div class="grid mt" style="grid-template-columns:1.2fr 1fr;align-items:start">' + cqSheet(cq) +
@@ -374,7 +374,7 @@
   function resultRow(r) {
     const e = examOf(r.examId) || { title: "" }, pub = r.state === "PUBLISHED";
     return '<div class="li clickable" onclick="App.go(\'result/' + r.id + '\')"><span class="tile ' + (pub ? "green" : "amber") + '">' + ic(pub ? "check" : "clock") + '</span>' +
-      '<div class="grow"><div class="li-t">' + esc(e.title) + '</div><div class="li-s">' + kindLabel(r) + ' · ' + fmtDate(r.submittedAt) +
+      '<div class="grow"><div class="li-t">' + esc(I18N.field(e)) + '</div><div class="li-s">' + kindLabel(r) + ' · ' + fmtDate(r.submittedAt) +
         (pub ? '' : ' · ' + t((STATE[r.state] || STATE.CQ_PENDING)[0])) + '</div></div>' +
       (pub ? '<b class="res-score">' + num(r.total) + ' <span class="small muted">/ ' + num(r.maxTotal) + '</span></b>' : stateBadge(r)) + '</div>';
   }
@@ -395,7 +395,7 @@
     const e = examOf(r.examId), pub = r.state === "PUBLISHED";
     const items = e.qids.map((qid, i) => { const q = Q(qid), a = r.answers[qid]; return { i, q, a, st: a == null ? "s" : a === q.correct ? "r" : "w" }; });
     const cnt = k => items.filter(x => x.st === k).length;
-    const head = backBtn("results", t("s.results")) + App.pageHead(esc(e.title), kindLabel(r) + ' · ' + fmtDT(r.submittedAt),
+    const head = backBtn("results", t("s.results")) + App.pageHead(esc(I18N.field(e)), kindLabel(r) + ' · ' + fmtDT(r.submittedAt),
       (!r.practice && e.kind === "weekly" ? '<button class="btn btn-outline btn-sm" onclick="App.go(\'leaderboard\')">' + ic("trophy") + t("s.leaderboard") + '</button>' : ''));
 
     /* score + rank */
@@ -457,12 +457,12 @@
   function cqResult(r) {
     const e = examOf(r.examId), cq = CQ(e.cqId), s = scriptOf(r);
     const back = backBtn("result/" + r.id, t("xm.backResult"));
-    if (!cq || r.state !== "PUBLISHED" || r.cqScore == null) return back + App.pageHead(t("xm.cqResultT"), esc(e.title)) +
+    if (!cq || r.state !== "PUBLISHED" || r.cqScore == null) return back + App.pageHead(t("xm.cqResultT"), esc(I18N.field(e))) +
       '<div class="card p pad-l"><div class="row" style="gap:14px"><span class="tile amber">' + ic("clock") + '</span><div class="grow"><h3>' + t("xm.notMarked") + '</h3><p class="small mt-s">' +
       t(r.state === "MCQ_GRADED" ? "xm.cqNotDone" : r.state === "AWAITING_APPROVAL" ? "xm.cqApproval" : "xm.cqSunday") + '</p></div></div></div>';
     const avgArr = e.cqScores || [], avg = avgArr.length ? avgArr.reduce((a, b) => a + b, 0) / avgArr.length : null;
     const parts = r.cqParts || [];
-    return back + App.pageHead(t("xm.cqResultT"), esc(e.title) + (r.markedBy ? ' · ' + fill(t("xm.markedBy"), { name: r.markedBy }) : '')) +
+    return back + App.pageHead(t("xm.cqResultT"), esc(I18N.field(e)) + (r.markedBy ? ' · ' + fill(t("xm.markedBy"), { name: r.markedBy }) : '')) +
       '<div class="grid" style="grid-template-columns:1.4fr 1fr;align-items:start"><div class="stack">' +
       '<div class="card p pad-l"><div class="between wrap" style="gap:10px"><div><div class="small muted">' + t("xm.yourMarks") + '</div>' +
         '<div style="font-size:36px;font-weight:800;line-height:1;color:var(--b2)">' + num(r.cqScore) + '<span class="muted" style="font-size:20px"> / ' + num(r.cqTotal) + '</span></div></div>' +
@@ -508,7 +508,7 @@
     if (s.status === "pending") { s.status = "in_progress"; if (r && r.state === "CQ_PENDING") r.state = "CQ_IN_PROGRESS"; App.dbSave(); }
     const e = examOf(s.examId) || {}, cq = CQ(e.cqId) || DB.cqQuestions[0], pages = pagesOf(s), pg = pages[Math.min(ev.page, pages.length - 1)];
     const marks = s.marks || s.draft || [];
-    return backBtn("evaluation", t("t.eval")) + App.pageHead(fill(t("ev.marking"), { name: nameOf(s.studentId) }), esc(e.title || "") + ' · ' + fmtDT(s.submittedAt) +
+    return backBtn("evaluation", t("t.eval")) + App.pageHead(fill(t("ev.marking"), { name: nameOf(s.studentId) }), esc(I18N.field(e)) + ' · ' + fmtDT(s.submittedAt) +
         (s.practice ? ' · ' + t("xm.practiceRun") : '')) +
       '<div class="grid" style="grid-template-columns:1.3fr 1fr;align-items:start">' +
       '<div class="card p"><div style="overflow:hidden;border-radius:var(--r);background:var(--surface-3);display:grid;place-items:center;min-height:320px">' +

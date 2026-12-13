@@ -201,7 +201,7 @@
         studyCard("purple", App.art("weeklyExam"), t("pl.boardT"), t("pl.boardS"), "qbank/boards") +
         studyCard("green", App.art("notesPractice"), t("pl.revisionT"), t("pl.revisionS"), "qbank/revision") +
       '</div>' +
-      '<aside class="pl-notice"><span><b>NB:</b> ' + t("pl.rankNote") + '</span></aside>' +
+      '<aside class="pl-notice"><span><b>' + t("pl.note") + '</b> ' + t("pl.rankNote") + '</span></aside>' +
       '</div>';
   };
 
@@ -227,7 +227,7 @@
     const tiles = chs.map(ch => {
       const n = all.filter(x => x.chapterId === ch.id).length, open = App.cl && App.cl.chOpen(ch);
       const action = open && n ? "App.go('qbank/chapter/" + ch.id + "')" : "App.toast(window.t('" + (open ? "pr.noQs" : "c.comingSoon") + "'))";
-      return plTile(open ? "grid" : "lock", esc(ch.title),
+      return plTile(open ? "grid" : "lock", esc(I18N.field(ch)),
         fill(t("pl.chapterLabel"), { n: ch.n }) + " · " + num(ch.lessons) + " " + t("s.lessons"),
         action, '<span class="badge ' + (open && n ? "blue" : "gray") + '">' + fill(t("pl.nQ"), { n }) + '</span>', !(open && n));
     }).join("");
@@ -487,7 +487,7 @@
     }).join("");
     const chs = App.chaptersOf(cid).slice().sort((a, b) => a.n - b.n);
     const cov = chs.map(ch => { const set = poolAll(cid).filter(x => x.chapterId === ch.id); const n = set.filter(x => att[x.id]).length;
-      return '<div class="card p"><div class="between"><strong>' + esc(ch.title) + '</strong><span class="small muted">' + fill(t("pl.answeredOf"), { a: n, t: set.length }) + '</span></div>' +
+      return '<div class="card p"><div class="between"><strong>' + esc(I18N.field(ch)) + '</strong><span class="small muted">' + fill(t("pl.answeredOf"), { a: n, t: set.length }) + '</span></div>' +
         '<div class="progress mt-s"><i style="width:' + (set.length ? Math.round(n / set.length * 100) : 0) + '%"></i></div></div>'; }).join("");
     const hist = (DB.practiceAttempts || []).filter(a => a.userId === u).slice(0, 8);
     const history = hist.length ? '<div class="list">' + hist.map(a =>
