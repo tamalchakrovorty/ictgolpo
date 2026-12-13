@@ -82,10 +82,66 @@
 
   /* ---------------------- Store ---------------------- */
   const NS = "ictgolpo.";
+  // Keep failed writes readable in this tab. A failed delete masks the stale disk copy.
+  const pending = new Map();
+  function updateDeviceStatus() {
+    const banner = document.getElementById("device-status");
+    if (!banner) return;
+    const message = pending.size ? t("x.storage") : navigator.onLine ? "" : t("x.offline");
+    banner.hidden = !message;
+    banner.querySelector("span").textContent = message;
+    const retry = banner.querySelector("button");
+    retry.hidden = !pending.size;
+    retry.textContent = t("cl.tryAgain");
+  }
+  function persist(key, value) {
+    try {
+      if (value === undefined) localStorage.removeItem(NS + key);
+      else localStorage.setItem(NS + key, JSON.stringify(value));
+      if (pending.delete(key)) updateDeviceStatus();
+      return true;
+    } catch {
+      pending.set(key, value);
+      updateDeviceStatus();
+      return false;
+    }
+  }
   App.store = {
-    get(k, d) { try { const v = localStorage.getItem(NS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} },
-    del(k) { try { localStorage.removeItem(NS + k); } catch (e) {} }
+    get(k, d) {
+      if (pending.has(k)) return pending.get(k) ?? d;
+      try { const v = localStorage.getItem(NS + k); return v == null ? d : JSON.parse(v); } catch { return d; }
+    },
+    set: persist,
+    del(k) { return persist(k, undefined); }
+  };
+  App.personalKey = key => "user:" + App.state.user.id + ":" + key;
+  App.attempt = function (name) {
+    return {
+      run: () => App.state.user ? App.store.get(App.personalKey(name), null) : null,
+      setRun: value => value ? App.store.set(App.personalKey(name), value) : App.store.del(App.personalKey(name))
+    };
+  };
+  App.draft = function (field, scope, extra) {
+    if (!field || !App.state.user) return;
+    const key = App.personalKey("draft:" + scope);
+    const saved = App.store.get(key, null);
+    const status = document.createElement("small");
+    status.className = "draft-status";
+    status.setAttribute("role", "status");
+    field.after(status);
+    if (saved) {
+      field.value = saved.text;
+      status.textContent = t(pending.has(key) ? "x.storage" : "x.draft");
+    }
+    field.saveDraft = () => {
+      const data = { text: field.value, ...extra?.() };
+      const empty = !data.text && !data.title;
+      const ok = empty ? App.store.del(key) : App.store.set(key, data);
+      status.textContent = !ok ? t("x.storage") : empty ? "" : t("x.draft");
+    };
+    field.addEventListener("input", field.saveDraft);
+    field.clearDraft = () => App.store.del(key);
+    return saved;
   };
   /* sessionStorage twin (cleared when the tab closes) */
   App.sess = {
@@ -139,7 +195,7 @@
   };
   App.forumSave = function () {
     App.forumNormalize();
-    App.store.set(FORUM_KEY, { v: FORUM_VERSION, threads: DB.threads, replies: DB.threadReplies });
+    return App.store.set(FORUM_KEY, { v: FORUM_VERSION, threads: DB.threads, replies: DB.threadReplies });
   };
   App.forumAgo = function (iso, fallback) {
     if (!iso) return fallback || "";
@@ -177,7 +233,7 @@
   App.dbSave = function () {
     const o = { v: DB_VERSION };
     DB_KEYS.forEach(k => { o[k] = DB[k]; });
-    App.store.set(DB_KEY, o);
+    return App.store.set(DB_KEY, o);
   };
   App.unreadCount = function () {
     const u = App.state.user;
@@ -575,9 +631,10 @@
   function topbar(title) {
     const unread = App.unreadCount();
     return '<header class="topbar">' +
-      '<a class="brand topbar-brand" onclick="App.go(App.dashRoute())" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
+      '<a class="brand topbar-brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
+      '<button class="btn-icon rail-toggle" onclick="App.toggleRail(this)" aria-controls="workspace-nav" aria-expanded="' + !compactRail + '" aria-label="' + t("x.sidebar") + '">' + ic("menu") + '</button>' +
       '<button class="btn-icon menu-btn" id="menu-btn" onclick="App.toggleSidebar()" aria-label="' + t("md.open") + '" aria-expanded="false" aria-controls="m-drawer">' + ic("menu") + '</button>' +
-      '<div class="search-box hide" style="display:none"></div>' +
+      '<strong class="workspace-title">' + title + '</strong>' +
       '<div class="grow"></div>' +
       '<button class="btn-icon tb-pref" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang()==='bn'?'EN':'বাং') + '</span></button>' +
       '<button class="btn-icon tb-pref" title="' + t("x.theme") + '" onclick="App.toggleTheme()" aria-label="' + t("x.theme") + '">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
@@ -830,15 +887,23 @@
   /* closing on resize to desktop, and the body lock never outlives a render */
   window.addEventListener("resize", function () { if (window.innerWidth > 1024) App.closeDrawer(true); });
 
+  let compactRail = App.store.get("compactRail", false);
+  App.toggleRail = function (button) {
+    compactRail = !compactRail;
+    button.closest(".shell").classList.toggle("compact-rail", compactRail);
+    button.setAttribute("aria-expanded", String(!compactRail));
+    App.store.set("compactRail", compactRail);
+  };
   function sidebar(role, route) {
     const items = NAV[role] || [];
-    let html = '<aside class="sidebar"><div class="brand">' + brand() + '</div>';
+    let html = '<nav id="workspace-nav" class="sidebar" aria-label="' + t("md.tabs") + '"><a class="brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand() + '</a>';
     items.forEach(it => {
       if (it.g) { html += '<div class="nav-group">' + t("ng." + it.g, it.g) + '</div>'; return; }
       const on = App.navKey(route) === it.k;
-      html += '<button class="nav ' + (on ? 'on" aria-current="page' : '') + '" onclick="App.go(\'' + it.k + '\')">' + ic(it.icon) + '<span>' + t(it.l) + '</span></button>';
+      const label = t(it.l);
+      html += '<a class="nav' + (on ? ' on" aria-current="page' : '') + '" href="#/' + it.k + '" title="' + label + '" aria-label="' + label + '">' + ic(it.icon) + '<span>' + label + '</span></a>';
     });
-    html += '</aside>';
+    html += '</nav>';
     return html;
   }
 
@@ -872,8 +937,9 @@
   App.attrRoute = route => String(route).replace(/[^a-z0-9-]/gi, "");
   function appLayout(route, body) {
     const role = App.state.role;
-    return '<div class="shell" data-role="' + role + '" data-view="' + App.attrRoute(route) + '">' + sidebar(role, route) +
-      '<div class="main">' + topbar() + '<main class="content">' + body + '</main></div>' +
+    const current = NAV[role]?.find(it => it.k === App.navKey(route));
+    return '<div class="shell' + (compactRail ? ' compact-rail' : '') + '" data-role="' + role + '" data-view="' + App.attrRoute(route) + '">' + sidebar(role, route) +
+      '<div class="main">' + topbar(current ? t(current.l) : t("brand.short")) + '<main class="content">' + body + '</main></div>' +
       bottomNav(role, route) + drawer(role, route) + '</div>';
   }
 
@@ -1085,6 +1151,7 @@
     const top = samePage && root.querySelector(".shell:not([data-view=exam],[data-view=practice-run]) .content")?.scrollTop;
     renderedHash = location.hash;
     root.innerHTML = html;
+    updateDeviceStatus();
     const main = root.querySelector("main");
     if (main) {
       main.tabIndex = -1;
@@ -1191,6 +1258,19 @@
 
   /* ---------------------- Init ---------------------- */
   App.init = function () {
+    const banner = document.createElement("div");
+    banner.id = "device-status";
+    banner.hidden = true;
+    banner.innerHTML = '<span role="status"></span><button type="button" class="btn btn-outline btn-sm"></button>';
+    banner.querySelector("button").onclick = () => {
+      pending.forEach((value, key) => persist(key, value));
+      document.querySelectorAll(".draft-status").forEach(el => {
+        if (!pending.size && el.textContent) el.textContent = t("x.draft");
+      });
+    };
+    document.body.appendChild(banner);
+    window.addEventListener("offline", updateDeviceStatus);
+    window.addEventListener("online", updateDeviceStatus);
     document.documentElement.setAttribute("data-theme", App.state.theme);
     document.documentElement.setAttribute("lang", I18N.getLang());
     App.dbLoad();

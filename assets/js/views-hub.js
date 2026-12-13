@@ -210,7 +210,7 @@
     '<g class="orbit o1"><circle class="halo" cx="314" cy="-6" r="6"/><circle class="node" cx="314" cy="-6" r="2.6"/></g>' +
     '<g class="orbit o2"><circle class="halo" cx="372" cy="96" r="6"/><circle class="node" cx="372" cy="96" r="2.6"/></g>' +
     '</svg>';
-  function mobileDash(u, c, b, cids) {
+  function dashboardOverview(u, c, b, cids, desktopStats) {
     const intro = lastHash !== location.hash;
     const S = App.cl.stats(c.id), cur = App.lesson(S.cur);
     const ended = b.end && D(b.end).getTime() + 864e5 < Date.now();
@@ -226,18 +226,19 @@
     const hscDays = hsc ? Math.ceil((D(hsc[1]).getTime() - Date.now()) / 864e5) : null;
     /* hero numbers count in on arrival (XP up, rank down towards yours, days up); final value is in the HTML */
     const cnt = (to, from, pre, delay) => ' data-count="' + to + '" data-from="' + from + '" data-prefix="' + (pre || "") + '" data-delay="' + delay + '" data-dur="1300"';
-    const num3 = (v, k, route, anim, i) => '<div class="dsh-num" style="--i:' + i + '"' + (route ? ' role="link" tabindex="0" ' + go(route) : '') + '><b' + (anim || '') + '>' + v + '</b><span>' + k + '</span></div>';
+    const num3 = (v, k, route, anim, i) => (route ? '<a href="#/' + route + '"' : '<div') + ' class="dsh-num" style="--i:' + i + '"><b' + (anim || '') + '>' + v + '</b><span>' + k + '</span>' + (route ? '</a>' : '</div>');
     const board = App.lb ? App.lb.batchSize() : 0;
     const head = '<header class="dsh-band">' + bandArt +
       '<div class="dsh-id"><div class="dsh-id-txt"><h1>' + t("d.hello") + ', ' + esc(u.name.split(" ")[0]) + '</h1>' +
-        '<p class="dsh-sub">' + (live ? (bn() ? "পরবর্তী লাইভ ক্লাস · " : "Next live class · ") + fmtDay(live.date) + " · " + fmtTime(live.date) : esc(I18N.field(c))) + '</p></div>' +
+        '<p class="dsh-sub">' + (desktopStats ? esc(I18N.field(c)) + ' · ' + esc(I18N.field(b, "name")) : live ? (bn() ? "পরবর্তী লাইভ ক্লাস · " : "Next live class · ") + fmtDay(live.date) + " · " + fmtTime(live.date) : esc(I18N.field(c))) + '</p></div>' +
+      (desktopStats ? '<span class="dsh-date">' + new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }) + '</span></div>' + desktopStats :
       '<span class="dsh-streak' + (streak ? '' : ' off') + '" title="' + esc(streak ? fill(t("dh.streakLine"), { n: streak }) : t("dh.startStreak")) + '">' +
         '<i aria-hidden="true">🔥</i>' + fill(t("dsh.dayStreak"), { n: streak }) + '</span></div>' +
       '<div class="dsh-nums">' +
         num3(num(u.xp || 0), t("dsh.xp"), null, u.xp ? cnt(u.xp, 0, "", 250) : "", 0) +
         num3(mine ? "#" + num(mine.rank) : "—", t("dsh.rank"), "leaderboard", mine ? cnt(mine.rank, Math.max(mine.rank, board), "#", 400) : "", 1) +
         num3(hscDays != null ? num(hscDays) : "—", hsc ? fill(t("dsh.toHsc"), { y: hsc[0] }) : t("dsh.toHscNone"), null, hscDays ? cnt(hscDays, 0, "", 550) : "", 2) +
-      '</div></header>';
+      '</div>') + '</header>';
 
     /* 2 · continue strip */
     let where = "";
@@ -251,26 +252,24 @@
         (S.pct ? '<circle class="val" cx="26" cy="26" r="23" pathLength="100" style="--off:' + (100 - S.pct) + '"/>' : '') + '</svg>' +
         '<b data-count="' + S.pct + '" data-suffix="%">' + num(S.pct) + '%</b></span>' +
       '<span class="dsh-strip-txt"><small>' + (cur ? t("d.continue") : t("cl.openCourse")) + '</small><b>' + esc(I18N.field(cur || c)) + '</b>' +
-        '<span>' + (where || fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total })) + '</span></span>' +
+        '<span>' + (where || fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total })) + (desktopStats && where ? ' · ' + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) : '') + '</span></span>' +
       '<span class="dsh-play"><span>' + t("cl.continue") + '</span>' + ic("arrowRight") + '</span></button>';
 
     const endedNote = ended ? '<div class="notice warn dsh-note">' + ic("calendar") + ' <span><b>' + fill(t("dh.endedT"), { date: fmtDate(b.end) }) + '</b> ' +
-      '<a class="dsh-link" ' + go("courses") + '>' + t("dh.renew") + '</a></span></div>' : '';
+      '<a class="dsh-link" href="#/courses">'  + t("dh.renew") + '</a></span></div>' : '';
 
     /* 3 · shortcut row (bottom nav already has Courses / Practice / Exams / Q&A) */
-    const lbUp = mine && mine.prev != null && mine.prev > mine.rank ? mine.prev - mine.rank : 0;
-    const sc = (i, label, route, badge, tone) => '<button class="dsh-sc" ' + go(route) + '><span class="dsh-sc-ic">' + ic(i) +
-      (badge ? '<em class="dsh-badge ' + (tone || '') + '">' + badge + '</em>' : '') + '</span><span>' + label + '</span></button>';
     const navTile = (art, label, route, action, badge) => '<button type="button" class="dsh-sc" ' +
       (action || go(route)) + '><span class="dsh-sc-ic">' + App.art(art) +
       (badge ? '<em class="dsh-badge red">' + badge + '</em>' : '') + '</span><span>' + label + '</span></button>';
     const shortcuts = '<section class="main-menu"><h2>' + (bn() ? "প্রধান মেনু" : "Main menu") + '</h2><nav class="dsh-scs">' +
       navTile("courses",t("bn.courses"),"my-courses") +
-      navTile("recordedLesson",bn() ? "লেসন" : "Lessons","chapters/" + c.id) +
+      navTile("recordedLesson",bn() ? "পাঠ" : "Lessons","chapters/" + c.id) +
       navTile("qa",t("bn.qa"),"qa") + navTile("weeklyExam",t("bn.exams"),"weekly-exams") +
       navTile("liveClass",t("dsh.scLive"),"live",null,liveNow ? t("dsh.liveTag") : "") +
       navTile("questionBank",t("s.qbank"),"qbank") + navTile("results",t("dsh.scResults"),"results") +
-      navTile("more",t("md.title"),null,'onclick="App.openDrawer()"' ) + '</nav></section>';
+      (desktopStats ? navTile("notesPractice",t("s.practice"),"practice") : navTile("more",t("md.title"),null,'onclick="App.openDrawer()"')) + '</nav></section>';
+    if (desktopStats) return '<div class="dsh-top">' + head + strip + '</div>' + endedNote + shortcuts;
     const chapters = App.chaptersOf(c.id).filter(ch => ch.status === "published");
     const chapterRail = chapters.length ? '<section class="chapter-shelf"><div class="between"><h2>' +
       (bn() ? "তোমার অধ্যায়" : "Your chapters") + '</h2><button class="link" ' + go("chapters/" + c.id) + '>' + t("a.viewAll") +
@@ -356,7 +355,7 @@
     if (!u || u.role !== "STUDENT" || !ens.length || !App.cl) return origDash.apply(this, arguments);   /* not enrolled / payment pending states */
     const en = ens[0], c = App.course(en.courseId) || {}, b = DB.batches.find(x => x.id === en.batchId) || {};
     const cids = ens.map(e => e.courseId);
-    if (window.matchMedia(DASH_MQ).matches) return mobileDash(u, c, b, cids);
+    if (window.matchMedia(DASH_MQ).matches) return dashboardOverview(u, c, b, cids);
     const S = App.cl.stats(c.id), cur = App.lesson(S.cur);
     const ended = b.end && D(b.end).getTime() + 864e5 < Date.now();
     const exam = nextExam(cids), live = upcomingLive(cids)[0];
@@ -370,17 +369,6 @@
     const mis = App.learn ? App.learn.mistakes(u.id, c.id) : [];
     const hsc = hscTarget(u), ht = heat(u.id);
 
-    const head = App.pageHead(t("d.hello") + ", " + esc(u.name.split(" ")[0]) + " 👋", new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }));
-    const hero = '<div class="glass on-grad pad-l dash-hero" style="background:var(--scrim),radial-gradient(circle at 92% 0,rgba(255,255,255,.20),transparent 45%),var(--grad);color:#fff;margin-bottom:18px;position:relative;overflow:hidden">' +
-      '<span class="badge" style="background:rgba(255,255,255,.22);color:#fff">' + esc(I18N.field(b, "name")) + '</span>' +
-      '<h2 class="dh-title">' + esc(I18N.field(c)) + '</h2>' +
-      '<p class="dh-sub">' + (u.streak ? fill(t("dh.streakLine"), { n: u.streak }) : t("dh.startStreak")) + '</p>' +
-      '<div class="dh-prog-wrap"><div class="between small" style="color:#fff"><span>' + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) + '</span><b>' + num(S.pct) + '%</b></div>' +
-      '<div class="progress dh-prog"><i style="width:' + S.pct + '%"></i></div></div>' +
-      '<button class="btn dh-btn" onclick="App.go(\'' + (cur ? "lesson/" + cur.id : "chapters/" + c.id) + '\')">' + (cur ? t("d.continue") + ' · ' + esc(I18N.field(cur)) : t("cl.openCourse")) + ' ' + ic("arrowRight") + '</button>' +
-      '<span class="hero-trophy" aria-hidden="true">' + ic("trophy") + '</span></div>';
-    const endedNote = ended ? '<div class="notice warn mb">' + ic("calendar") + ' <span><b>' + fill(t("dh.endedT"), { date: fmtDate(b.end) }) + '</b> ' + t("dh.endedS") +
-      ' <a style="color:var(--b2);font-weight:700;cursor:pointer" href="#/courses">' + t("dh.renew") + '</a></span></div>' : '';
     const stats = '<div class="stat-grid">' +
       App.stat(t("d.streak"), num(u.streak || 0) + " 🔥", fill(t("dh.best"), { n: best }), "up") +
       App.stat(t("d.xp"), num(u.xp || 0), fill(t("dh.weekXp"), { n: weekXp(u.id) }), "up") +
@@ -405,19 +393,19 @@
     else {
       const e = App.exam(last.examId) || {}, ok = last.state === "PUBLISHED";
       const d = ok && last.prevRank && last.rank ? last.prevRank - last.rank : null;
-      lastBox = '<div class="card p clickable hover" onclick="App.go(\'result/' + last.id + '\')"><div class="between"><h3>' + t("dh.lastResult") + '</h3>' +
+      lastBox = '<a class="card p clickable hover" href="#/result/' + last.id + '"><div class="between"><h3>' + t("dh.lastResult") + '</h3>' +
         (ok ? '<span class="badge green">' + t("xm.stPublished") + '</span>' : '<span class="badge amber">' + t("xm.stAwaiting") + '</span>') + '</div>' +
         '<div class="small muted mt-s">' + esc(I18N.field(e)) + '</div>' +
         '<div class="row mt-s" style="gap:18px;align-items:flex-end"><div><div style="font-size:30px;font-weight:800;line-height:1;color:var(--b2)">' + num(ok ? last.total : last.mcqScore) +
           '<span class="muted" style="font-size:16px"> / ' + num(ok ? last.maxTotal : last.mcqTotal) + '</span></div><div class="tiny muted">' + t(ok ? "xm.yourScore" : "xm.mcqScore") + '</div></div>' +
         (ok && last.rank ? '<div><b style="font-size:20px">#' + num(last.rank) + '</b> <span class="small muted">/ ' + num(last.takers) + '</span>' +
           (d != null ? ' <span class="badge ' + (d > 0 ? "green" : d < 0 ? "red" : "gray") + '">' + (d > 0 ? "▲ " + num(d) : d < 0 ? "▼ " + num(-d) : "—") + '</span>' : '') + '<div class="tiny muted">' + t("xm.batchRank") + '</div></div>' : '') +
-        '</div>' + (!ok ? '<div class="small muted mt-s">' + t("xm.cqSunday") + '</div>' : '') + '</div>';
+        '</div>' + (!ok ? '<div class="small muted mt-s">' + t("xm.cqSunday") + '</div>' : '') + '</a>';
     }
     /* weak topics */
     const weakBox = '<div class="card p"><h3>' + t("dh.weak") + '</h3>' + (weak.length ? weak.map(s => {
         const l = App.lesson(s.lid);
-        return '<div class="between small mt"><a style="cursor:pointer;color:inherit" onclick="App.go(\'lesson/' + l.id + '\')">' + esc(I18N.field(l)) + '</a><b>' + num(s.pct) + '%</b></div>' +
+        return '<div class="between small mt"><a href="#/lesson/' + l.id + '">' + esc(I18N.field(l)) + '</a><b>' + num(s.pct) + '%</b></div>' +
           '<div class="progress thin mt-s"><i class="' + (s.pct < 50 ? "coral" : "amber") + '" style="width:' + s.pct + '%"></i></div>';
       }).join("") : '<p class="small mt-s">' + t("dh.noWeak") + '</p>') +
       '<div class="row wrap mt" style="gap:8px">' + (mis.length ? '<button class="btn btn-primary btn-sm" onclick="App.pr.start(\'mistakes\')">' + ic("refresh") + fill(t("dh.reviseMistakes"), { n: Math.min(20, mis.length) }) + '</button>' : '') +
@@ -451,13 +439,9 @@
         : '<p class="small muted mt">' + t("dh.noTrend") + '</p>') + '</div>';
     const heatBox = '<div class="card p"><div class="between"><h3>' + t("d.heat") + '</h3><span class="small muted">' + fill(t("dh.activeDays"), { n: ht.active }) + '</span></div><div class="heat mt">' + ht.h + '</div>' +
       '<div class="row small muted mt-s"><span>' + t("dh.less") + '</span><i style="width:11px;height:11px;border-radius:3px;background:var(--surface-3);display:inline-block"></i><i style="width:11px;height:11px;border-radius:3px;background:var(--b2);display:inline-block"></i><span>' + t("dh.more") + '</span></div></div>';
-    const quick = (i, label, route) => '<div class="card p hover" style="cursor:pointer;text-align:center" onclick="App.go(\'' + route + '\')"><span class="tile" style="margin:0 auto">' + ic(i) + '</span><div class="small" style="font-weight:700;margin-top:8px">' + label + '</div></div>';
-
-    return '<div class="dash-page">' + head + endedNote + hero + stats +
+    return '<div class="dash-page dsh desk-dash">' + dashboardOverview(u, c, b, cids, stats) +
       '<div class="grid grid-2 mt dash-next">' + examBox + liveBox + '</div>' +
       '<div class="grid grid-2 mt">' + lastBox + weakBox + '</div>' +
-      '<div class="quick-actions"><div class="section-head"><h2>' + t("d.quick") + '</h2></div><div class="grid grid-4">' +
-        quick("checkCircle", t("s.practice"), "practice") + quick("clipboard", t("s.qbank"), "qbank") + quick("message", t("f.askQuestion"), "qa") + quick("target", t("s.score"), "score") + '</div></div>' +
       '<div class="grid grid-2 mt">' + lbBox + chBox + '</div>' +
       '<div class="grid grid-2 mt dash-charts">' + trendBox + heatBox + '</div>' +
       (hscBox ? '<div class="grid grid-2 mt">' + hscBox + '<div class="card p"><h3>' + t("s.notifications") + '</h3><p class="small mt-s">' + fill(t("dh.unread"), { n: App.unreadCount() }) + '</p><button class="btn btn-outline btn-sm" onclick="App.go(\'notifications\')">' + ic("bell") + t("a.view") + '</button></div></div>' : '') +

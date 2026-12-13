@@ -104,3 +104,40 @@ old pale gradients with tile/info tokens and light blue text links with
 Run `node scripts/check-i18n.mjs` or `node build-single.mjs` for key and
 placeholder checks. Hardcoded text and computed lookups also need manual
 review in both languages during page migration.
+
+## Workspace across devices (Phase 4)
+
+One identity, three arrangements. Illustrations, sky-blue bands, card surfaces
+and typography stay the same; only the layout changes.
+
+- **Icons have one job each.** Illustrations (`App.art`) belong to content:
+  dashboard shortcuts, study actions and course covers. Navigation chrome uses
+  the single outline icon set (`ic()`), including the desktop sidebar. Do not mix
+  illustrations and line icons inside one navigation group.
+- **Wavy hero:** one band implementation everywhere. It is never a card —
+  no border, radius or shadow. On desktop the band bleeds to the workspace edges
+  even when the sidebar is collapsed (`--band-bleed`).
+- **Sidebar:** ≥1025px. Collapsible to an 84px icon rail; the choice persists in
+  `compactRail`. The topbar shows the current page title, and the rail toggle
+  carries `aria-expanded`. Below 1025px the sidebar is not rendered; the dock owns
+  navigation.
+- **Dashboard:** the greeting band, progress strip and illustrated shortcut row
+  are shared by every width. ≥1025px adds the four figures inside the band and
+  eight shortcuts in one row; lower widths keep the 4×2 grid and the drawer tile.
+- **Practice and exam destinations:** three study cards stay stacked on phones,
+  become three columns on desktop. Weekly Exams keeps exactly two cards.
+- **Dense pages:** data tables stay in `.table-wrap`, prose stays near 60–75ch,
+  and grids fill the workspace instead of staying at mobile card widths.
+
+## Reliability states
+
+- **Drafts:** question, reply and lesson-question drafts are stored per student
+  (`App.personalKey`) and restored on reload. Show `.draft-status` under the field
+  and clear the draft only after a successful post.
+- **Attempts:** practice and exam runs are stored per student under
+  `practiceRun` / `examRun`. Never resume another account's attempt on a shared
+  device. Offer Resume on the Practice hub.
+- **Storage failures:** `App.store.set` returns a boolean. When a write fails,
+  keep the value readable in memory, show `#device-status` with a retry action,
+  and never claim that work was saved.
+- **Offline:** reuse the same banner via `navigator.onLine`; do not block reading.

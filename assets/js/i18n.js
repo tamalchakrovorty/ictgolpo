@@ -5,6 +5,10 @@
 (function () {
   const en = {
     "x.skipContent": "Skip to main content",
+    "x.sidebar": "Toggle sidebar",
+    "x.storage": "Changes couldn’t be saved on this device. Keep this tab open and check browser storage.",
+    "x.draft": "Draft saved on this device",
+    "x.offline": "Offline · Changes on this device won’t sync",
     "cl.pdfPending": "Notes for this lesson are being written. Watch the video and try the practice questions.",
     "st.scheduled": "Scheduled", "pub.viewCourse": "View course", "pub.batch": "Featured batch",
     "pub.catalog": "Choose the batch that fits your schedule.",
@@ -1206,6 +1210,10 @@
 
   const bn = {
     "x.skipContent": "মূল বিষয়বস্তুতে যান",
+    "x.sidebar": "সাইডবার ছোট বা বড় করুন",
+    "x.storage": "এই ডিভাইসে পরিবর্তন সংরক্ষণ করা যায়নি। ট্যাবটি খোলা রেখে ব্রাউজারের স্টোরেজ পরীক্ষা করুন।",
+    "x.draft": "এই ডিভাইসে খসড়া সংরক্ষিত হয়েছে",
+    "x.offline": "ইন্টারনেট সংযোগ নেই · এই ডিভাইসের পরিবর্তন সিঙ্ক হবে না",
     "cl.pdfPending": "এই পাঠের নোট তৈরি হচ্ছে। ভিডিওটি দেখুন এবং প্রশ্নগুলো অনুশীলন করুন।",
     "st.scheduled": "নির্ধারিত", "pub.viewCourse": "কোর্স দেখুন", "pub.batch": "নির্বাচিত ব্যাচ",
     "pub.catalog": "আপনার সময় অনুযায়ী ব্যাচ বেছে নিন।",

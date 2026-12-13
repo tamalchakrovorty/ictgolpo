@@ -42,9 +42,8 @@
   const kindLabel = r => r.demo ? t("s.demo") : r.practice ? t("xm.practiceRun") : t("xm.weekly");
 
   /* ---------- in-progress attempt (kept on the device so a dropped connection can resume) ---------- */
-  const RUN = "examRun";
-  const run = () => App.store.get(RUN, null);
-  const setRun = r => { if (r) App.store.set(RUN, r); else App.store.del(RUN); };
+  /* attempts are scoped to the signed-in student, so a shared device never resumes someone else's exam */
+  const attempt = App.attempt("examRun"), run = attempt.run, setRun = attempt.setRun;
 
   /* ---------- publishing a result: total, rank against the batch, movement since the last exam ---------- */
   function publish(r, actor) {

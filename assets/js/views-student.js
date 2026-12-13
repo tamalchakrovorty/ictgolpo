@@ -691,6 +691,7 @@
       (th.locked ? '<div class="qa-locked mt">' + ic("lock") + ' ' + t("f.lockedNotice") + (staff ? ' ' + t("f.staffCanReply") : '') + '</div>' : '') +
       ((!th.locked || staff) ? '<div class="card p mt qa-composer"><div class="qa-replyto-chip" id="qa-replyto" hidden>' + t("f.replyTo") + ' <b id="qa-replyto-name"></b>' +
           '<button type="button" onclick="App.qa.cancelReply()" aria-label="' + t("a.cancel") + '">' + ic("close") + '</button></div>' +
+          '<label class="label" for="qa-reply">' + t("f.replyBtn") + '</label>' +
           '<textarea class="textarea" id="qa-reply" placeholder="' + t("f.reply") + '"></textarea>' +
           '<div class="row mt-s"><button class="btn btn-primary" onclick="App.qa.reply(\'' + th.id + '\')">' + ic("send") + t("f.replyBtn") + '</button></div></div>' : '') + '</div>';
   };
@@ -709,9 +710,9 @@
       : '<option value="">' + t("f.noChapters") + '</option>';
     const lessonOpts = opt("", t("f.wholeChapter"), lid === "") + lessons.map(l => opt(l.id, I18N.field(l), l.id === lid)).join("");
     return '<div class="grid grid-2" style="gap:12px">' +
-      '<div class="field"><label class="label">' + t("f.courseLbl") + '</label><select class="select" id="nk-course" onchange="App.qa.courseChanged()">' + courseOpts + '</select></div>' +
-      '<div class="field"><label class="label">' + t("f.chapterLbl") + '</label><select class="select" id="nk-chapter" onchange="App.qa.chapterChanged()">' + chapterOpts + '</select></div></div>' +
-      '<div class="field"><label class="label">' + t("f.lessonLbl") + ' <span class="muted" style="font-weight:600">(' + t("f.optional") + ')</span></label>' +
+      '<div class="field"><label class="label" for="nk-course">' + t("f.courseLbl") + '</label><select class="select" id="nk-course" onchange="App.qa.courseChanged()">' + courseOpts + '</select></div>' +
+      '<div class="field"><label class="label" for="nk-chapter">' + t("f.chapterLbl") + '</label><select class="select" id="nk-chapter" onchange="App.qa.chapterChanged()">' + chapterOpts + '</select></div></div>' +
+      '<div class="field"><label class="label" for="nk-lesson">' + t("f.lessonLbl") + ' <span class="muted" style="font-weight:600">(' + t("f.optional") + ')</span></label>' +
       '<select class="select" id="nk-lesson"' + (lessons.length ? "" : " disabled") + '>' + lessonOpts + '</select></div>';
   }
 
@@ -931,10 +932,25 @@
         title: t("f.askQuestion"),
         body: '<div class="field"><label class="label">' + t("f.titleLbl") + '</label><input class="input" id="nk-title" placeholder="' + qaEsc(t("f.titlePh")) + '"></div>' +
           '<div id="qa-scope">' + qaScopeFields(cid, chapterId || null, null) + '</div>' +
-          '<div class="field"><label class="label">' + t("f.detailsLbl") + '</label><textarea class="textarea" id="nk-body" placeholder="' + qaEsc(t("f.detailsPh")) + '"></textarea></div>' +
+          '<div class="field"><label class="label" for="nk-body">' + t("f.detailsLbl") + '</label><textarea class="textarea" id="nk-body" placeholder="' + qaEsc(t("f.detailsPh")) + '"></textarea></div>' +
           '<div class="upload">' + ic("upload") + '<div class="small mt-s">' + t("f.attach") + '</div></div>',
         footer: '<button class="btn btn-outline" onclick="App.closeModal()">' + t("a.cancel") + '</button>' +
           '<button class="btn btn-primary" onclick="App.qa.postQ()">' + t("f.post") + '</button>'
+      });
+      const key = App.personalKey("draft:qask"), draft = App.store.get(key, null);
+      if (draft) {
+        document.getElementById("nk-title").value = draft.title || "";
+        document.getElementById("nk-body").value = draft.text || "";
+      }
+      const box = document.querySelector(".modal"), note = document.createElement("small");
+      note.className = "draft-status"; note.setAttribute("role", "status");
+      if (draft) note.textContent = t("x.draft");
+      box.querySelector(".modal-body").append(note);
+      box.addEventListener("input", function () {
+        const e = box.querySelector(".field-feedback"); if (e) e.remove();
+        const title = document.getElementById("nk-title").value.trim(), text = document.getElementById("nk-body").value;
+        const ok = title || text ? App.store.set(key, { title, text, cid }) : App.store.del(key);
+        note.textContent = !ok ? t("x.storage") : title || text ? t("x.draft") : "";
       });
     },
     courseChanged() {
@@ -951,9 +967,9 @@
       const val = id => (document.getElementById(id) || {}).value || "";
       const title = val("nk-title").trim();
       const courseId = val("nk-course"), chapterId = val("nk-chapter"), lessonId = val("nk-lesson") || null;
-      if (!title) { App.toast(t("f.needTitle")); return; }
-      if (!courseId) { App.toast(t("f.needCourse")); return; }
-      if (!chapterId) { App.toast(t("f.needChapter")); return; }
+      if (!title) return App.fieldError("nk-title", "f.needTitle");
+      if (!courseId) return App.fieldError("nk-course", "f.needCourse");
+      if (!chapterId) return App.fieldError("nk-chapter", "f.needChapter");
       const u = me();
       DB.threads.unshift({
         id: "th" + Date.now(), courseId, chapterId, lessonId, title, body: val("nk-body"),
@@ -963,13 +979,13 @@
       });
       qaCourse = courseId; qaTab = "mine"; qaChapter = null; qaSort = "newest";
       try { App.store.set("qaCourse", courseId); } catch (e) {}
+      App.store.del(App.personalKey("draft:qask"));
       App.forumSave();
       App.closeModal(); App.toast(t("f.posted")); App.go("qa/c/" + courseId);
     },
     reply(tid) {
-      const el = document.getElementById("qa-reply");
-      const text = el ? el.value.trim() : "";
-      if (!text) { App.toast(t("f.replyEmpty")); return; }
+      const el = document.getElementById("qa-reply"), text = el ? el.value.trim() : "";
+      if (!text) return App.fieldError("qa-reply", "f.replyEmpty");
       const th = App.thread(tid); if (!th) return;
       const u = me(), staff = isStaffRole(u.role);
       if (th.locked && !staff) { App.toast(t("f.lockedNotice")); return; }
@@ -982,6 +998,7 @@
       th.replies = qaReplyCount(tid);
       if (staff && !th.solvedReplyId) th.status = "answered";
       qaReplyTo = null;
+      App.store.del(App.personalKey("draft:reply:" + tid));
       App.forumSave();
       App.toast(t("f.replyPosted"));
       App.render();
@@ -1075,6 +1092,11 @@
     }
   }
   App.afterRender(syncChapterRings);
+  /* reply drafts stay on this student's device until they post or clear them */
+  App.afterRender(function () {
+    const field = document.getElementById("qa-reply"), th = /^#\/qa-thread\/(.+)/.exec(location.hash);
+    if (field && th) App.draft(field, "reply:" + th[1], () => ({ threadId: th[1] }));
+  });
   let _chRingRaf = 0;
   window.addEventListener("resize", function () {
     if (_chRingRaf) cancelAnimationFrame(_chRingRaf);

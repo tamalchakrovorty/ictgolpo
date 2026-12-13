@@ -323,6 +323,10 @@
   /* premium skin hooks (mobile CSS only): .crs wrapper, .crs-intro on arrival (not on in-page re-renders) */
   let crsLast = null;
   App.afterRender(function () { crsLast = location.hash; });
+  App.afterRender(function () {
+    const field = document.getElementById("lq-text"), m = /^#\/lesson\/(.+)/.exec(location.hash);
+    if (field && m) App.draft(field, "lesson:" + m[1], () => ({ lessonId: m[1] }));
+  });
   const crs = html => '<div class="crs' + (crsLast !== location.hash ? ' crs-intro' : '') + '">' + html + '</div>';
   function chHead(ch, ls, st, open) {
     const lk = !chOpen(ch), done = ls.filter(l => st[l.id] === "done").length, all = done === ls.length && ls.length;
@@ -771,6 +775,7 @@
       DB.threads.unshift({ id: "th" + Date.now(), courseId: l.courseId, chapterId: l.chapterId, lessonId: l.id, title, body: text === title ? "" : text,
         author: u.name, authorId: u.id, createdAt: nowIso(), time: t("f.justNow"), replies: 0, upvotes: 0, votedBy: [], reportedBy: [],
         pinned: false, locked: false, solvedReplyId: null, solved: false, status: "waiting", reported: false });
+      App.store.del(App.personalKey("draft:lesson:" + l.id));
       App.forumSave();
       const tch = teacherOf(l.courseId);
       if (tch) { App.notify(tch.id, "forum", "nt.lqT", "nt.lqB", { name: u.name, lesson: l.title }, "forum-inbox"); App.dbSave(); }

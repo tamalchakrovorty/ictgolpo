@@ -127,9 +127,7 @@
   App.learn = { answersOf, mistakes, topicStats, weakTopics, overall, openQs, lessonOpen, pcourse };
 
   /* ======================= practice runner ======================= */
-  const RUN = "pracRun";
-  const run = () => App.store.get(RUN, null);
-  const setRun = r => { if (r) App.store.set(RUN, r); else App.store.del(RUN); };
+  const attempt = App.attempt("practiceRun"), run = attempt.run, setRun = attempt.setRun;
   /* ============================================================
    * Practice Lab (integrated) — question bank browse → read/practice
    * ============================================================ */
@@ -193,8 +191,11 @@
 
   V.practice = function (p) {
     if ((p || [])[0] === "progress") return progressView();
+    const r = run(), resume = r && !r.done ? '<button type="button" class="pl-resume" onclick="App.go(\'practice-run\')">' + ic("play") +
+      '<span><b>' + t("pl.continueH") + '</b><small>' + fill(t("pl.continueSub"), { i: num(r.i + 1), n: num(r.qids.length) }) + '</small></span>' + ic("arrowRight") + '</button>' : '';
     return '<div class="pl-page">' +
       '<section class="pl-hero"><div class="pl-hero-copy"><h1>' + t("pl.title") + '</h1><p>' + t("pl.sub") + '</p></div></section>' +
+      resume +
       '<h2 class="pl-section-title">' + t("pl.studyH") + '</h2>' +
       '<div class="pl-study-list">' +
         studyCard("blue", App.art("questionBank"), t("pl.bankT"), t("pl.bankS"), "qbank") +
@@ -212,7 +213,7 @@
     if (p[0] === "boards") return boardBrowse();
     if (p[0] === "revision") return revisionBrowse();
     if (p[0] === "syllabus") return questionList(p, { base: {}, back: "qbank", title: t("pl.fullSyllabus"), sub: t("pl.fullSyllabusS") });
-    if (p[0] === "chapter") { const ch = App.chapter(p[1]); return questionList(p, { base: { chapter: p[1] }, back: "qbank", title: ch ? I18N.field(ch) : t("pl.bankT"), sub: ch ? (t("pl.chapterLabel") + ": " + num(ch.n)) : "" }); }
+    if (p[0] === "chapter") { const ch = App.chapter(p[1]); return questionList(p, { base: { chapter: p[1] }, back: "qbank", title: ch ? I18N.field(ch) : t("pl.bankT"), sub: ch ? fill(t("pl.chapterLabel"), { n: ch.n }) : "" }); }
     if (p[0] === "board") return questionList(p, { base: { board: p[1] }, back: "qbank/boards", title: (t("bd." + p[1]) || p[1]), sub: t("pl.boardT") });
     if (p[0] === "status") { const map = { mistakes: "pl.mistakes", bookmarked: "pl.bookmarks", unattempted: "pl.unattempted" }; return questionList(p, { base: { status: p[1] }, back: "qbank/revision", title: t(map[p[1]] || "pl.bankT"), sub: t("pl.revisionS") }); }
     return bankBrowse();
@@ -286,7 +287,7 @@
     const seg = (items, cur, fn) => '<div class="pl-seg" role="group">' + items.map(x =>
       '<button type="button" class="' + (cur === x[0] ? "on" : "") + '" aria-pressed="' + (cur === x[0]) + '" onclick="' + fn + '(\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div>';
     const tags = [];
-    if (ctx.base.chapter) tags.push(esc(I18N.field(App.chapter(ctx.base.chapter))));
+    if (ctx.base.chapter) tags.push(I18N.field(App.chapter(ctx.base.chapter)));
     if (ctx.base.board) tags.push(t("bd." + ctx.base.board));
     if (ctx.base.status) tags.push(t(ctx.base.status === "bookmarked" ? "pl.bookmarks" : "pl." + ctx.base.status));
     pl.topics.forEach(x => tags.push(x));

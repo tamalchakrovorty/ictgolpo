@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-13T15:27:09Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-13T16:12:28Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3657,7 +3657,8 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 .pub-wrap.home-page{padding-top:0;max-width:var(--workspace)}
 .home-page .hero{margin-inline:-20px;border:0;border-radius:0;box-shadow:none;isolation:isolate;
   background:none;color:var(--band-text);padding:clamp(24px,4vw,56px) clamp(20px,4vw,52px) clamp(50px,6vw,80px)}
-.home-page .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--band);
+.home-page .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--band)}
+.home-page .hero::before,.dsh .dsh-band{
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V94Q85 100 68 96T32 96T0 94Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .home-page .hero::after{content:"";position:absolute;z-index:-1;top:-14rem;right:-10rem;width:32rem;aspect-ratio:1;border:1px solid #ffffff42;border-radius:50%;box-shadow:0 0 0 48px #ffffff0d}
 .home-page .hero-copy :is(h1,p,.badge,.hero-count-label,.unit b,.unit i){color:inherit;text-shadow:none;letter-spacing:var(--tracking)}
@@ -3764,6 +3765,104 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   .shell:not([data-role=STUDENT]) .card.p{padding:14px}
   .shell:not([data-role=STUDENT]) .stat{padding:12px}
   .staff-tool{padding:14px;gap:10px}
+}
+
+/* Shared workspace: the dock owns navigation through tablet width. */
+.topbar .rail-toggle,.workspace-title{display:none}
+.dsh .dsh-band{border:0;border-radius:0;box-shadow:none;background:var(--band);color:var(--band-text)}
+.dsh-band :is(.dsh-id h1,.dsh-sub,.dsh-num span,.dsh-streak){color:inherit;text-shadow:none}
+.dsh-band .dsh-num b{text-shadow:none}
+.dsh-band .dsh-num span,.dsh-band .dsh-sub{white-space:normal;overflow-wrap:anywhere}
+.dsh-band .dsh-num+.dsh-num{border-color:currentColor;border-color:color-mix(in srgb,currentColor 24%,transparent)}
+.dsh .dsh-strip{background:linear-gradient(115deg,#203e6e,#2267a4)}
+.dsh .dsh-strip-txt :is(span,small){color:#e1f2ff}
+.dsh .dsh-play{background:#f3f9ff;color:#174878;box-shadow:none}
+.dsh .dsh-play span{color:inherit}
+.dsh .dsh-sc:hover{outline:2px solid var(--action);outline-offset:1px}
+@media(min-width:961px) and (max-width:1024px){
+  .topbar .topbar-brand{display:flex}
+  .topbar .menu-btn{order:9}
+}
+@media(min-width:1025px){
+  .topbar .rail-toggle{display:grid;place-items:center}
+  .workspace-title{display:block;font-size:var(--text-card);color:var(--ink-2)}
+  .sidebar{gap:2px;scrollbar-width:thin;scroll-padding-block:12px}
+  .sidebar .nav-group{font-size:var(--text-meta);opacity:1}
+  .sidebar .nav{gap:10px;padding:8px 12px;font-size:var(--text-secondary);font-weight:650;flex-shrink:0}
+  .sidebar .nav svg{width:20px;height:20px;color:var(--action);stroke-width:1.9}
+  .sidebar .nav.on{background:var(--tile-fill);color:var(--action);box-shadow:inset 3px 0 var(--action)}
+  .mc-page .crs-slider{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;overflow:visible}
+  .mc-page .crs-slider .crs-slide{flex:none;width:auto}
+  .mc-page .crs-dots{display:none}
+  .compact-rail{--sidebar-w:84px}
+  .compact-rail .sidebar :is(.nav span,.brand>span:last-child,.nav-group){display:none}
+  .compact-rail .sidebar :is(.brand,.nav){justify-content:center}
+  .compact-rail .nav-group+.nav{margin-top:10px}
+  .desk-dash{gap:var(--space-5);overflow-wrap:anywhere}
+  .desk-dash .dsh-band{margin:-22px -22px 0;padding:26px 32px 64px}
+  .desk-dash .dsh-id h1{font-size:var(--text-hero);line-height:var(--heading-leading)}
+  .desk-dash .dsh-sub,.desk-dash .dsh-date{font-size:var(--text-body);font-weight:600}
+  .desk-dash .dsh-date{flex:none}
+  .desk-dash .stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+  .desk-dash .stat-grid .stat+.stat{border-color:#ffffff70}
+  .desk-dash .stat :is(.k,.v,.d){color:inherit;opacity:1}
+  .desk-dash .stat :is(.k,.d){font-size:var(--text-meta);font-weight:600}
+  .desk-dash .stat .v{font-size:var(--text-page)}
+  .desk-dash .dsh-strip{margin:-44px 0 0;width:100%;padding:18px 24px;gap:18px;grid-template-columns:64px minmax(0,1fr) auto}
+  .desk-dash .dsh-ring{width:64px;height:64px}
+  .desk-dash .dsh-ring b,.desk-dash .dsh-strip-txt span{font-size:var(--text-secondary)}
+  .desk-dash .dsh-strip-txt small{font-size:var(--text-meta)}
+  .desk-dash .dsh-strip-txt b{font-size:var(--text-section)}
+  .desk-dash .dsh-play{min-height:var(--touch);padding:0 18px;gap:8px}
+  .desk-dash .dsh-play span{display:inline;font-size:var(--text-button)}
+  .desk-dash .dsh-scs{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+  .desk-dash .dsh-sc{min-height:104px;gap:8px;padding:12px 4px;border-radius:var(--r)}
+  .desk-dash .dsh-sc-ic{width:48px;height:48px}
+  .desk-dash .dsh-sc>span:last-child{font-size:var(--text-meta);white-space:normal}
+  .desk-dash>.grid{margin:0;gap:var(--space-5);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .desk-dash>.grid>.card{padding:var(--space-5);min-width:0;background:var(--info-fill);border:1px solid var(--info-line);box-shadow:none}
+  .desk-dash .between{flex-wrap:wrap;gap:8px}
+  .desk-dash .dash-next .btn{min-height:var(--touch)}
+  .pl-page{min-height:0;justify-content:flex-start;gap:var(--space-4)}
+  .pl-page .pl-study-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+  .pl-page .pl-study{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;align-items:start;padding:clamp(16px,1.6vw,26px);gap:18px}
+  .pl-page .pl-study-ar{grid-column:2;grid-row:1;align-self:center}
+  .pl-page .pl-study-t{grid-column:1/-1;gap:8px;overflow-wrap:anywhere}
+  .pl-page .pl-study-t b{font-size:var(--text-section)}
+  .pl-page .pl-study-t>span{line-height:var(--leading)}
+  .pl-page .pl-section-title,.pl-page .pl-notice{margin:0}
+}
+
+/* Shared workspace: calm, consistent surfaces across devices. */
+.main-menu{min-width:0}
+.dsh-date{font-size:var(--text-meta);font-weight:600;color:inherit;opacity:.86}
+#device-status{position:fixed;z-index:125;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;max-width:calc(100% - 32px);
+  padding:10px 12px 10px 16px;border-radius:var(--r);background:var(--surface);color:var(--ink);
+  border:1px solid var(--line-2);box-shadow:var(--shadow-lg);font-size:var(--text-secondary);font-weight:600;text-wrap:balance}
+#device-status:not([hidden])~ :is(.toast-wrap){bottom:calc(96px + var(--nav-h))}
+#device-status button{flex:none}
+.draft-status{display:block;margin:4px 0 0;min-height:1.2em;font-size:var(--text-meta);font-weight:650;color:var(--muted)}
+.draft-status:empty{display:none}
+.pl-resume{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;text-align:left;color:var(--ink);
+  background:var(--tile-fill);border:2px solid var(--action);border-radius:var(--r-md);cursor:pointer;margin-bottom:var(--space-3)}
+.pl-resume>span{display:grid;gap:2px;flex:1;min-width:0}
+.pl-resume b{font-size:var(--text-card)}
+.pl-resume small{font-size:var(--text-meta);color:var(--muted)}
+.pl-resume svg{flex:none;width:20px;height:20px;color:var(--action)}
+.pl-resume:hover{transform:translateY(-1px)}
+@media(min-width:1025px){#device-status{bottom:24px}}
+@media(max-width:1024px){#device-status{bottom:calc(var(--nav-h) + var(--nav-gap) + 12px)}}
+a.card{display:block;color:inherit}
+@media(min-width:1025px){
+  .topbar{gap:14px}
+  .workspace-title{flex:none;max-width:38ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* Desktop héro bands reach the workspace edges even when the sidebar is collapsed. */
+@media(min-width:1025px){
+  .shell{--band-bleed:min(-22px,calc(-1 * max(0px,(100vw - var(--sidebar-w) - var(--workspace)) / 2)))}
+  .desk-dash .dsh-band{margin-left:var(--band-bleed);margin-right:var(--band-bleed)}
+  .shell :is(.pl-center-head::before,.pl-center-head.mc-band::before,.pl-page .pl-hero::before){left:var(--band-bleed);right:var(--band-bleed)}
 }
 
 </style>
@@ -4101,6 +4200,10 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 (function () {
   const en = {
     "x.skipContent": "Skip to main content",
+    "x.sidebar": "Toggle sidebar",
+    "x.storage": "Changes couldn’t be saved on this device. Keep this tab open and check browser storage.",
+    "x.draft": "Draft saved on this device",
+    "x.offline": "Offline · Changes on this device won’t sync",
     "cl.pdfPending": "Notes for this lesson are being written. Watch the video and try the practice questions.",
     "st.scheduled": "Scheduled", "pub.viewCourse": "View course", "pub.batch": "Featured batch",
     "pub.catalog": "Choose the batch that fits your schedule.",
@@ -5302,6 +5405,10 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 
   const bn = {
     "x.skipContent": "মূল বিষয়বস্তুতে যান",
+    "x.sidebar": "সাইডবার ছোট বা বড় করুন",
+    "x.storage": "এই ডিভাইসে পরিবর্তন সংরক্ষণ করা যায়নি। ট্যাবটি খোলা রেখে ব্রাউজারের স্টোরেজ পরীক্ষা করুন।",
+    "x.draft": "এই ডিভাইসে খসড়া সংরক্ষিত হয়েছে",
+    "x.offline": "ইন্টারনেট সংযোগ নেই · এই ডিভাইসের পরিবর্তন সিঙ্ক হবে না",
     "cl.pdfPending": "এই পাঠের নোট তৈরি হচ্ছে। ভিডিওটি দেখুন এবং প্রশ্নগুলো অনুশীলন করুন।",
     "st.scheduled": "নির্ধারিত", "pub.viewCourse": "কোর্স দেখুন", "pub.batch": "নির্বাচিত ব্যাচ",
     "pub.catalog": "আপনার সময় অনুযায়ী ব্যাচ বেছে নিন।",
@@ -6887,10 +6994,66 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 
   /* ---------------------- Store ---------------------- */
   const NS = "ictgolpo.";
+  // Keep failed writes readable in this tab. A failed delete masks the stale disk copy.
+  const pending = new Map();
+  function updateDeviceStatus() {
+    const banner = document.getElementById("device-status");
+    if (!banner) return;
+    const message = pending.size ? t("x.storage") : navigator.onLine ? "" : t("x.offline");
+    banner.hidden = !message;
+    banner.querySelector("span").textContent = message;
+    const retry = banner.querySelector("button");
+    retry.hidden = !pending.size;
+    retry.textContent = t("cl.tryAgain");
+  }
+  function persist(key, value) {
+    try {
+      if (value === undefined) localStorage.removeItem(NS + key);
+      else localStorage.setItem(NS + key, JSON.stringify(value));
+      if (pending.delete(key)) updateDeviceStatus();
+      return true;
+    } catch {
+      pending.set(key, value);
+      updateDeviceStatus();
+      return false;
+    }
+  }
   App.store = {
-    get(k, d) { try { const v = localStorage.getItem(NS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch (e) {} },
-    del(k) { try { localStorage.removeItem(NS + k); } catch (e) {} }
+    get(k, d) {
+      if (pending.has(k)) return pending.get(k) ?? d;
+      try { const v = localStorage.getItem(NS + k); return v == null ? d : JSON.parse(v); } catch { return d; }
+    },
+    set: persist,
+    del(k) { return persist(k, undefined); }
+  };
+  App.personalKey = key => "user:" + App.state.user.id + ":" + key;
+  App.attempt = function (name) {
+    return {
+      run: () => App.state.user ? App.store.get(App.personalKey(name), null) : null,
+      setRun: value => value ? App.store.set(App.personalKey(name), value) : App.store.del(App.personalKey(name))
+    };
+  };
+  App.draft = function (field, scope, extra) {
+    if (!field || !App.state.user) return;
+    const key = App.personalKey("draft:" + scope);
+    const saved = App.store.get(key, null);
+    const status = document.createElement("small");
+    status.className = "draft-status";
+    status.setAttribute("role", "status");
+    field.after(status);
+    if (saved) {
+      field.value = saved.text;
+      status.textContent = t(pending.has(key) ? "x.storage" : "x.draft");
+    }
+    field.saveDraft = () => {
+      const data = { text: field.value, ...extra?.() };
+      const empty = !data.text && !data.title;
+      const ok = empty ? App.store.del(key) : App.store.set(key, data);
+      status.textContent = !ok ? t("x.storage") : empty ? "" : t("x.draft");
+    };
+    field.addEventListener("input", field.saveDraft);
+    field.clearDraft = () => App.store.del(key);
+    return saved;
   };
   /* sessionStorage twin (cleared when the tab closes) */
   App.sess = {
@@ -6944,7 +7107,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   };
   App.forumSave = function () {
     App.forumNormalize();
-    App.store.set(FORUM_KEY, { v: FORUM_VERSION, threads: DB.threads, replies: DB.threadReplies });
+    return App.store.set(FORUM_KEY, { v: FORUM_VERSION, threads: DB.threads, replies: DB.threadReplies });
   };
   App.forumAgo = function (iso, fallback) {
     if (!iso) return fallback || "";
@@ -6982,7 +7145,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   App.dbSave = function () {
     const o = { v: DB_VERSION };
     DB_KEYS.forEach(k => { o[k] = DB[k]; });
-    App.store.set(DB_KEY, o);
+    return App.store.set(DB_KEY, o);
   };
   App.unreadCount = function () {
     const u = App.state.user;
@@ -7380,9 +7543,10 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   function topbar(title) {
     const unread = App.unreadCount();
     return '<header class="topbar">' +
-      '<a class="brand topbar-brand" onclick="App.go(App.dashRoute())" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
+      '<a class="brand topbar-brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
+      '<button class="btn-icon rail-toggle" onclick="App.toggleRail(this)" aria-controls="workspace-nav" aria-expanded="' + !compactRail + '" aria-label="' + t("x.sidebar") + '">' + ic("menu") + '</button>' +
       '<button class="btn-icon menu-btn" id="menu-btn" onclick="App.toggleSidebar()" aria-label="' + t("md.open") + '" aria-expanded="false" aria-controls="m-drawer">' + ic("menu") + '</button>' +
-      '<div class="search-box hide" style="display:none"></div>' +
+      '<strong class="workspace-title">' + title + '</strong>' +
       '<div class="grow"></div>' +
       '<button class="btn-icon tb-pref" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang()==='bn'?'EN':'বাং') + '</span></button>' +
       '<button class="btn-icon tb-pref" title="' + t("x.theme") + '" onclick="App.toggleTheme()" aria-label="' + t("x.theme") + '">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
@@ -7635,15 +7799,23 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   /* closing on resize to desktop, and the body lock never outlives a render */
   window.addEventListener("resize", function () { if (window.innerWidth > 1024) App.closeDrawer(true); });
 
+  let compactRail = App.store.get("compactRail", false);
+  App.toggleRail = function (button) {
+    compactRail = !compactRail;
+    button.closest(".shell").classList.toggle("compact-rail", compactRail);
+    button.setAttribute("aria-expanded", String(!compactRail));
+    App.store.set("compactRail", compactRail);
+  };
   function sidebar(role, route) {
     const items = NAV[role] || [];
-    let html = '<aside class="sidebar"><div class="brand">' + brand() + '</div>';
+    let html = '<nav id="workspace-nav" class="sidebar" aria-label="' + t("md.tabs") + '"><a class="brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand() + '</a>';
     items.forEach(it => {
       if (it.g) { html += '<div class="nav-group">' + t("ng." + it.g, it.g) + '</div>'; return; }
       const on = App.navKey(route) === it.k;
-      html += '<button class="nav ' + (on ? 'on" aria-current="page' : '') + '" onclick="App.go(\'' + it.k + '\')">' + ic(it.icon) + '<span>' + t(it.l) + '</span></button>';
+      const label = t(it.l);
+      html += '<a class="nav' + (on ? ' on" aria-current="page' : '') + '" href="#/' + it.k + '" title="' + label + '" aria-label="' + label + '">' + ic(it.icon) + '<span>' + label + '</span></a>';
     });
-    html += '</aside>';
+    html += '</nav>';
     return html;
   }
 
@@ -7677,8 +7849,9 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   App.attrRoute = route => String(route).replace(/[^a-z0-9-]/gi, "");
   function appLayout(route, body) {
     const role = App.state.role;
-    return '<div class="shell" data-role="' + role + '" data-view="' + App.attrRoute(route) + '">' + sidebar(role, route) +
-      '<div class="main">' + topbar() + '<main class="content">' + body + '</main></div>' +
+    const current = NAV[role]?.find(it => it.k === App.navKey(route));
+    return '<div class="shell' + (compactRail ? ' compact-rail' : '') + '" data-role="' + role + '" data-view="' + App.attrRoute(route) + '">' + sidebar(role, route) +
+      '<div class="main">' + topbar(current ? t(current.l) : t("brand.short")) + '<main class="content">' + body + '</main></div>' +
       bottomNav(role, route) + drawer(role, route) + '</div>';
   }
 
@@ -7890,6 +8063,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     const top = samePage && root.querySelector(".shell:not([data-view=exam],[data-view=practice-run]) .content")?.scrollTop;
     renderedHash = location.hash;
     root.innerHTML = html;
+    updateDeviceStatus();
     const main = root.querySelector("main");
     if (main) {
       main.tabIndex = -1;
@@ -7996,6 +8170,19 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 
   /* ---------------------- Init ---------------------- */
   App.init = function () {
+    const banner = document.createElement("div");
+    banner.id = "device-status";
+    banner.hidden = true;
+    banner.innerHTML = '<span role="status"></span><button type="button" class="btn btn-outline btn-sm"></button>';
+    banner.querySelector("button").onclick = () => {
+      pending.forEach((value, key) => persist(key, value));
+      document.querySelectorAll(".draft-status").forEach(el => {
+        if (!pending.size && el.textContent) el.textContent = t("x.draft");
+      });
+    };
+    document.body.appendChild(banner);
+    window.addEventListener("offline", updateDeviceStatus);
+    window.addEventListener("online", updateDeviceStatus);
     document.documentElement.setAttribute("data-theme", App.state.theme);
     document.documentElement.setAttribute("lang", I18N.getLang());
     App.dbLoad();
@@ -9045,6 +9232,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
       (th.locked ? '<div class="qa-locked mt">' + ic("lock") + ' ' + t("f.lockedNotice") + (staff ? ' ' + t("f.staffCanReply") : '') + '</div>' : '') +
       ((!th.locked || staff) ? '<div class="card p mt qa-composer"><div class="qa-replyto-chip" id="qa-replyto" hidden>' + t("f.replyTo") + ' <b id="qa-replyto-name"></b>' +
           '<button type="button" onclick="App.qa.cancelReply()" aria-label="' + t("a.cancel") + '">' + ic("close") + '</button></div>' +
+          '<label class="label" for="qa-reply">' + t("f.replyBtn") + '</label>' +
           '<textarea class="textarea" id="qa-reply" placeholder="' + t("f.reply") + '"></textarea>' +
           '<div class="row mt-s"><button class="btn btn-primary" onclick="App.qa.reply(\'' + th.id + '\')">' + ic("send") + t("f.replyBtn") + '</button></div></div>' : '') + '</div>';
   };
@@ -9063,9 +9251,9 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
       : '<option value="">' + t("f.noChapters") + '</option>';
     const lessonOpts = opt("", t("f.wholeChapter"), lid === "") + lessons.map(l => opt(l.id, I18N.field(l), l.id === lid)).join("");
     return '<div class="grid grid-2" style="gap:12px">' +
-      '<div class="field"><label class="label">' + t("f.courseLbl") + '</label><select class="select" id="nk-course" onchange="App.qa.courseChanged()">' + courseOpts + '</select></div>' +
-      '<div class="field"><label class="label">' + t("f.chapterLbl") + '</label><select class="select" id="nk-chapter" onchange="App.qa.chapterChanged()">' + chapterOpts + '</select></div></div>' +
-      '<div class="field"><label class="label">' + t("f.lessonLbl") + ' <span class="muted" style="font-weight:600">(' + t("f.optional") + ')</span></label>' +
+      '<div class="field"><label class="label" for="nk-course">' + t("f.courseLbl") + '</label><select class="select" id="nk-course" onchange="App.qa.courseChanged()">' + courseOpts + '</select></div>' +
+      '<div class="field"><label class="label" for="nk-chapter">' + t("f.chapterLbl") + '</label><select class="select" id="nk-chapter" onchange="App.qa.chapterChanged()">' + chapterOpts + '</select></div></div>' +
+      '<div class="field"><label class="label" for="nk-lesson">' + t("f.lessonLbl") + ' <span class="muted" style="font-weight:600">(' + t("f.optional") + ')</span></label>' +
       '<select class="select" id="nk-lesson"' + (lessons.length ? "" : " disabled") + '>' + lessonOpts + '</select></div>';
   }
 
@@ -9285,10 +9473,25 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
         title: t("f.askQuestion"),
         body: '<div class="field"><label class="label">' + t("f.titleLbl") + '</label><input class="input" id="nk-title" placeholder="' + qaEsc(t("f.titlePh")) + '"></div>' +
           '<div id="qa-scope">' + qaScopeFields(cid, chapterId || null, null) + '</div>' +
-          '<div class="field"><label class="label">' + t("f.detailsLbl") + '</label><textarea class="textarea" id="nk-body" placeholder="' + qaEsc(t("f.detailsPh")) + '"></textarea></div>' +
+          '<div class="field"><label class="label" for="nk-body">' + t("f.detailsLbl") + '</label><textarea class="textarea" id="nk-body" placeholder="' + qaEsc(t("f.detailsPh")) + '"></textarea></div>' +
           '<div class="upload">' + ic("upload") + '<div class="small mt-s">' + t("f.attach") + '</div></div>',
         footer: '<button class="btn btn-outline" onclick="App.closeModal()">' + t("a.cancel") + '</button>' +
           '<button class="btn btn-primary" onclick="App.qa.postQ()">' + t("f.post") + '</button>'
+      });
+      const key = App.personalKey("draft:qask"), draft = App.store.get(key, null);
+      if (draft) {
+        document.getElementById("nk-title").value = draft.title || "";
+        document.getElementById("nk-body").value = draft.text || "";
+      }
+      const box = document.querySelector(".modal"), note = document.createElement("small");
+      note.className = "draft-status"; note.setAttribute("role", "status");
+      if (draft) note.textContent = t("x.draft");
+      box.querySelector(".modal-body").append(note);
+      box.addEventListener("input", function () {
+        const e = box.querySelector(".field-feedback"); if (e) e.remove();
+        const title = document.getElementById("nk-title").value.trim(), text = document.getElementById("nk-body").value;
+        const ok = title || text ? App.store.set(key, { title, text, cid }) : App.store.del(key);
+        note.textContent = !ok ? t("x.storage") : title || text ? t("x.draft") : "";
       });
     },
     courseChanged() {
@@ -9305,9 +9508,9 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
       const val = id => (document.getElementById(id) || {}).value || "";
       const title = val("nk-title").trim();
       const courseId = val("nk-course"), chapterId = val("nk-chapter"), lessonId = val("nk-lesson") || null;
-      if (!title) { App.toast(t("f.needTitle")); return; }
-      if (!courseId) { App.toast(t("f.needCourse")); return; }
-      if (!chapterId) { App.toast(t("f.needChapter")); return; }
+      if (!title) return App.fieldError("nk-title", "f.needTitle");
+      if (!courseId) return App.fieldError("nk-course", "f.needCourse");
+      if (!chapterId) return App.fieldError("nk-chapter", "f.needChapter");
       const u = me();
       DB.threads.unshift({
         id: "th" + Date.now(), courseId, chapterId, lessonId, title, body: val("nk-body"),
@@ -9317,13 +9520,13 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
       });
       qaCourse = courseId; qaTab = "mine"; qaChapter = null; qaSort = "newest";
       try { App.store.set("qaCourse", courseId); } catch (e) {}
+      App.store.del(App.personalKey("draft:qask"));
       App.forumSave();
       App.closeModal(); App.toast(t("f.posted")); App.go("qa/c/" + courseId);
     },
     reply(tid) {
-      const el = document.getElementById("qa-reply");
-      const text = el ? el.value.trim() : "";
-      if (!text) { App.toast(t("f.replyEmpty")); return; }
+      const el = document.getElementById("qa-reply"), text = el ? el.value.trim() : "";
+      if (!text) return App.fieldError("qa-reply", "f.replyEmpty");
       const th = App.thread(tid); if (!th) return;
       const u = me(), staff = isStaffRole(u.role);
       if (th.locked && !staff) { App.toast(t("f.lockedNotice")); return; }
@@ -9336,6 +9539,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
       th.replies = qaReplyCount(tid);
       if (staff && !th.solvedReplyId) th.status = "answered";
       qaReplyTo = null;
+      App.store.del(App.personalKey("draft:reply:" + tid));
       App.forumSave();
       App.toast(t("f.replyPosted"));
       App.render();
@@ -9429,6 +9633,11 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     }
   }
   App.afterRender(syncChapterRings);
+  /* reply drafts stay on this student's device until they post or clear them */
+  App.afterRender(function () {
+    const field = document.getElementById("qa-reply"), th = /^#\/qa-thread\/(.+)/.exec(location.hash);
+    if (field && th) App.draft(field, "reply:" + th[1], () => ({ threadId: th[1] }));
+  });
   let _chRingRaf = 0;
   window.addEventListener("resize", function () {
     if (_chRingRaf) cancelAnimationFrame(_chRingRaf);
@@ -10598,9 +10807,8 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   const kindLabel = r => r.demo ? t("s.demo") : r.practice ? t("xm.practiceRun") : t("xm.weekly");
 
   /* ---------- in-progress attempt (kept on the device so a dropped connection can resume) ---------- */
-  const RUN = "examRun";
-  const run = () => App.store.get(RUN, null);
-  const setRun = r => { if (r) App.store.set(RUN, r); else App.store.del(RUN); };
+  /* attempts are scoped to the signed-in student, so a shared device never resumes someone else's exam */
+  const attempt = App.attempt("examRun"), run = attempt.run, setRun = attempt.setRun;
 
   /* ---------- publishing a result: total, rank against the batch, movement since the last exam ---------- */
   function publish(r, actor) {
@@ -11481,6 +11689,10 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   /* premium skin hooks (mobile CSS only): .crs wrapper, .crs-intro on arrival (not on in-page re-renders) */
   let crsLast = null;
   App.afterRender(function () { crsLast = location.hash; });
+  App.afterRender(function () {
+    const field = document.getElementById("lq-text"), m = /^#\/lesson\/(.+)/.exec(location.hash);
+    if (field && m) App.draft(field, "lesson:" + m[1], () => ({ lessonId: m[1] }));
+  });
   const crs = html => '<div class="crs' + (crsLast !== location.hash ? ' crs-intro' : '') + '">' + html + '</div>';
   function chHead(ch, ls, st, open) {
     const lk = !chOpen(ch), done = ls.filter(l => st[l.id] === "done").length, all = done === ls.length && ls.length;
@@ -11929,6 +12141,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
       DB.threads.unshift({ id: "th" + Date.now(), courseId: l.courseId, chapterId: l.chapterId, lessonId: l.id, title, body: text === title ? "" : text,
         author: u.name, authorId: u.id, createdAt: nowIso(), time: t("f.justNow"), replies: 0, upvotes: 0, votedBy: [], reportedBy: [],
         pinned: false, locked: false, solvedReplyId: null, solved: false, status: "waiting", reported: false });
+      App.store.del(App.personalKey("draft:lesson:" + l.id));
       App.forumSave();
       const tch = teacherOf(l.courseId);
       if (tch) { App.notify(tch.id, "forum", "nt.lqT", "nt.lqB", { name: u.name, lesson: l.title }, "forum-inbox"); App.dbSave(); }
@@ -12272,9 +12485,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   App.learn = { answersOf, mistakes, topicStats, weakTopics, overall, openQs, lessonOpen, pcourse };
 
   /* ======================= practice runner ======================= */
-  const RUN = "pracRun";
-  const run = () => App.store.get(RUN, null);
-  const setRun = r => { if (r) App.store.set(RUN, r); else App.store.del(RUN); };
+  const attempt = App.attempt("practiceRun"), run = attempt.run, setRun = attempt.setRun;
   /* ============================================================
    * Practice Lab (integrated) — question bank browse → read/practice
    * ============================================================ */
@@ -12338,8 +12549,11 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 
   V.practice = function (p) {
     if ((p || [])[0] === "progress") return progressView();
+    const r = run(), resume = r && !r.done ? '<button type="button" class="pl-resume" onclick="App.go(\'practice-run\')">' + ic("play") +
+      '<span><b>' + t("pl.continueH") + '</b><small>' + fill(t("pl.continueSub"), { i: num(r.i + 1), n: num(r.qids.length) }) + '</small></span>' + ic("arrowRight") + '</button>' : '';
     return '<div class="pl-page">' +
       '<section class="pl-hero"><div class="pl-hero-copy"><h1>' + t("pl.title") + '</h1><p>' + t("pl.sub") + '</p></div></section>' +
+      resume +
       '<h2 class="pl-section-title">' + t("pl.studyH") + '</h2>' +
       '<div class="pl-study-list">' +
         studyCard("blue", App.art("questionBank"), t("pl.bankT"), t("pl.bankS"), "qbank") +
@@ -12357,7 +12571,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     if (p[0] === "boards") return boardBrowse();
     if (p[0] === "revision") return revisionBrowse();
     if (p[0] === "syllabus") return questionList(p, { base: {}, back: "qbank", title: t("pl.fullSyllabus"), sub: t("pl.fullSyllabusS") });
-    if (p[0] === "chapter") { const ch = App.chapter(p[1]); return questionList(p, { base: { chapter: p[1] }, back: "qbank", title: ch ? I18N.field(ch) : t("pl.bankT"), sub: ch ? (t("pl.chapterLabel") + ": " + num(ch.n)) : "" }); }
+    if (p[0] === "chapter") { const ch = App.chapter(p[1]); return questionList(p, { base: { chapter: p[1] }, back: "qbank", title: ch ? I18N.field(ch) : t("pl.bankT"), sub: ch ? fill(t("pl.chapterLabel"), { n: ch.n }) : "" }); }
     if (p[0] === "board") return questionList(p, { base: { board: p[1] }, back: "qbank/boards", title: (t("bd." + p[1]) || p[1]), sub: t("pl.boardT") });
     if (p[0] === "status") { const map = { mistakes: "pl.mistakes", bookmarked: "pl.bookmarks", unattempted: "pl.unattempted" }; return questionList(p, { base: { status: p[1] }, back: "qbank/revision", title: t(map[p[1]] || "pl.bankT"), sub: t("pl.revisionS") }); }
     return bankBrowse();
@@ -12431,7 +12645,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     const seg = (items, cur, fn) => '<div class="pl-seg" role="group">' + items.map(x =>
       '<button type="button" class="' + (cur === x[0] ? "on" : "") + '" aria-pressed="' + (cur === x[0]) + '" onclick="' + fn + '(\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div>';
     const tags = [];
-    if (ctx.base.chapter) tags.push(esc(I18N.field(App.chapter(ctx.base.chapter))));
+    if (ctx.base.chapter) tags.push(I18N.field(App.chapter(ctx.base.chapter)));
     if (ctx.base.board) tags.push(t("bd." + ctx.base.board));
     if (ctx.base.status) tags.push(t(ctx.base.status === "bookmarked" ? "pl.bookmarks" : "pl." + ctx.base.status));
     pl.topics.forEach(x => tags.push(x));
@@ -12886,7 +13100,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     '<g class="orbit o1"><circle class="halo" cx="314" cy="-6" r="6"/><circle class="node" cx="314" cy="-6" r="2.6"/></g>' +
     '<g class="orbit o2"><circle class="halo" cx="372" cy="96" r="6"/><circle class="node" cx="372" cy="96" r="2.6"/></g>' +
     '</svg>';
-  function mobileDash(u, c, b, cids) {
+  function dashboardOverview(u, c, b, cids, desktopStats) {
     const intro = lastHash !== location.hash;
     const S = App.cl.stats(c.id), cur = App.lesson(S.cur);
     const ended = b.end && D(b.end).getTime() + 864e5 < Date.now();
@@ -12902,18 +13116,19 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     const hscDays = hsc ? Math.ceil((D(hsc[1]).getTime() - Date.now()) / 864e5) : null;
     /* hero numbers count in on arrival (XP up, rank down towards yours, days up); final value is in the HTML */
     const cnt = (to, from, pre, delay) => ' data-count="' + to + '" data-from="' + from + '" data-prefix="' + (pre || "") + '" data-delay="' + delay + '" data-dur="1300"';
-    const num3 = (v, k, route, anim, i) => '<div class="dsh-num" style="--i:' + i + '"' + (route ? ' role="link" tabindex="0" ' + go(route) : '') + '><b' + (anim || '') + '>' + v + '</b><span>' + k + '</span></div>';
+    const num3 = (v, k, route, anim, i) => (route ? '<a href="#/' + route + '"' : '<div') + ' class="dsh-num" style="--i:' + i + '"><b' + (anim || '') + '>' + v + '</b><span>' + k + '</span>' + (route ? '</a>' : '</div>');
     const board = App.lb ? App.lb.batchSize() : 0;
     const head = '<header class="dsh-band">' + bandArt +
       '<div class="dsh-id"><div class="dsh-id-txt"><h1>' + t("d.hello") + ', ' + esc(u.name.split(" ")[0]) + '</h1>' +
-        '<p class="dsh-sub">' + (live ? (bn() ? "পরবর্তী লাইভ ক্লাস · " : "Next live class · ") + fmtDay(live.date) + " · " + fmtTime(live.date) : esc(I18N.field(c))) + '</p></div>' +
+        '<p class="dsh-sub">' + (desktopStats ? esc(I18N.field(c)) + ' · ' + esc(I18N.field(b, "name")) : live ? (bn() ? "পরবর্তী লাইভ ক্লাস · " : "Next live class · ") + fmtDay(live.date) + " · " + fmtTime(live.date) : esc(I18N.field(c))) + '</p></div>' +
+      (desktopStats ? '<span class="dsh-date">' + new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }) + '</span></div>' + desktopStats :
       '<span class="dsh-streak' + (streak ? '' : ' off') + '" title="' + esc(streak ? fill(t("dh.streakLine"), { n: streak }) : t("dh.startStreak")) + '">' +
         '<i aria-hidden="true">🔥</i>' + fill(t("dsh.dayStreak"), { n: streak }) + '</span></div>' +
       '<div class="dsh-nums">' +
         num3(num(u.xp || 0), t("dsh.xp"), null, u.xp ? cnt(u.xp, 0, "", 250) : "", 0) +
         num3(mine ? "#" + num(mine.rank) : "—", t("dsh.rank"), "leaderboard", mine ? cnt(mine.rank, Math.max(mine.rank, board), "#", 400) : "", 1) +
         num3(hscDays != null ? num(hscDays) : "—", hsc ? fill(t("dsh.toHsc"), { y: hsc[0] }) : t("dsh.toHscNone"), null, hscDays ? cnt(hscDays, 0, "", 550) : "", 2) +
-      '</div></header>';
+      '</div>') + '</header>';
 
     /* 2 · continue strip */
     let where = "";
@@ -12927,26 +13142,24 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
         (S.pct ? '<circle class="val" cx="26" cy="26" r="23" pathLength="100" style="--off:' + (100 - S.pct) + '"/>' : '') + '</svg>' +
         '<b data-count="' + S.pct + '" data-suffix="%">' + num(S.pct) + '%</b></span>' +
       '<span class="dsh-strip-txt"><small>' + (cur ? t("d.continue") : t("cl.openCourse")) + '</small><b>' + esc(I18N.field(cur || c)) + '</b>' +
-        '<span>' + (where || fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total })) + '</span></span>' +
+        '<span>' + (where || fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total })) + (desktopStats && where ? ' · ' + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) : '') + '</span></span>' +
       '<span class="dsh-play"><span>' + t("cl.continue") + '</span>' + ic("arrowRight") + '</span></button>';
 
     const endedNote = ended ? '<div class="notice warn dsh-note">' + ic("calendar") + ' <span><b>' + fill(t("dh.endedT"), { date: fmtDate(b.end) }) + '</b> ' +
-      '<a class="dsh-link" ' + go("courses") + '>' + t("dh.renew") + '</a></span></div>' : '';
+      '<a class="dsh-link" href="#/courses">'  + t("dh.renew") + '</a></span></div>' : '';
 
     /* 3 · shortcut row (bottom nav already has Courses / Practice / Exams / Q&A) */
-    const lbUp = mine && mine.prev != null && mine.prev > mine.rank ? mine.prev - mine.rank : 0;
-    const sc = (i, label, route, badge, tone) => '<button class="dsh-sc" ' + go(route) + '><span class="dsh-sc-ic">' + ic(i) +
-      (badge ? '<em class="dsh-badge ' + (tone || '') + '">' + badge + '</em>' : '') + '</span><span>' + label + '</span></button>';
     const navTile = (art, label, route, action, badge) => '<button type="button" class="dsh-sc" ' +
       (action || go(route)) + '><span class="dsh-sc-ic">' + App.art(art) +
       (badge ? '<em class="dsh-badge red">' + badge + '</em>' : '') + '</span><span>' + label + '</span></button>';
     const shortcuts = '<section class="main-menu"><h2>' + (bn() ? "প্রধান মেনু" : "Main menu") + '</h2><nav class="dsh-scs">' +
       navTile("courses",t("bn.courses"),"my-courses") +
-      navTile("recordedLesson",bn() ? "লেসন" : "Lessons","chapters/" + c.id) +
+      navTile("recordedLesson",bn() ? "পাঠ" : "Lessons","chapters/" + c.id) +
       navTile("qa",t("bn.qa"),"qa") + navTile("weeklyExam",t("bn.exams"),"weekly-exams") +
       navTile("liveClass",t("dsh.scLive"),"live",null,liveNow ? t("dsh.liveTag") : "") +
       navTile("questionBank",t("s.qbank"),"qbank") + navTile("results",t("dsh.scResults"),"results") +
-      navTile("more",t("md.title"),null,'onclick="App.openDrawer()"' ) + '</nav></section>';
+      (desktopStats ? navTile("notesPractice",t("s.practice"),"practice") : navTile("more",t("md.title"),null,'onclick="App.openDrawer()"')) + '</nav></section>';
+    if (desktopStats) return '<div class="dsh-top">' + head + strip + '</div>' + endedNote + shortcuts;
     const chapters = App.chaptersOf(c.id).filter(ch => ch.status === "published");
     const chapterRail = chapters.length ? '<section class="chapter-shelf"><div class="between"><h2>' +
       (bn() ? "তোমার অধ্যায়" : "Your chapters") + '</h2><button class="link" ' + go("chapters/" + c.id) + '>' + t("a.viewAll") +
@@ -13032,7 +13245,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     if (!u || u.role !== "STUDENT" || !ens.length || !App.cl) return origDash.apply(this, arguments);   /* not enrolled / payment pending states */
     const en = ens[0], c = App.course(en.courseId) || {}, b = DB.batches.find(x => x.id === en.batchId) || {};
     const cids = ens.map(e => e.courseId);
-    if (window.matchMedia(DASH_MQ).matches) return mobileDash(u, c, b, cids);
+    if (window.matchMedia(DASH_MQ).matches) return dashboardOverview(u, c, b, cids);
     const S = App.cl.stats(c.id), cur = App.lesson(S.cur);
     const ended = b.end && D(b.end).getTime() + 864e5 < Date.now();
     const exam = nextExam(cids), live = upcomingLive(cids)[0];
@@ -13046,17 +13259,6 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     const mis = App.learn ? App.learn.mistakes(u.id, c.id) : [];
     const hsc = hscTarget(u), ht = heat(u.id);
 
-    const head = App.pageHead(t("d.hello") + ", " + esc(u.name.split(" ")[0]) + " 👋", new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }));
-    const hero = '<div class="glass on-grad pad-l dash-hero" style="background:var(--scrim),radial-gradient(circle at 92% 0,rgba(255,255,255,.20),transparent 45%),var(--grad);color:#fff;margin-bottom:18px;position:relative;overflow:hidden">' +
-      '<span class="badge" style="background:rgba(255,255,255,.22);color:#fff">' + esc(I18N.field(b, "name")) + '</span>' +
-      '<h2 class="dh-title">' + esc(I18N.field(c)) + '</h2>' +
-      '<p class="dh-sub">' + (u.streak ? fill(t("dh.streakLine"), { n: u.streak }) : t("dh.startStreak")) + '</p>' +
-      '<div class="dh-prog-wrap"><div class="between small" style="color:#fff"><span>' + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) + '</span><b>' + num(S.pct) + '%</b></div>' +
-      '<div class="progress dh-prog"><i style="width:' + S.pct + '%"></i></div></div>' +
-      '<button class="btn dh-btn" onclick="App.go(\'' + (cur ? "lesson/" + cur.id : "chapters/" + c.id) + '\')">' + (cur ? t("d.continue") + ' · ' + esc(I18N.field(cur)) : t("cl.openCourse")) + ' ' + ic("arrowRight") + '</button>' +
-      '<span class="hero-trophy" aria-hidden="true">' + ic("trophy") + '</span></div>';
-    const endedNote = ended ? '<div class="notice warn mb">' + ic("calendar") + ' <span><b>' + fill(t("dh.endedT"), { date: fmtDate(b.end) }) + '</b> ' + t("dh.endedS") +
-      ' <a style="color:var(--b2);font-weight:700;cursor:pointer" href="#/courses">' + t("dh.renew") + '</a></span></div>' : '';
     const stats = '<div class="stat-grid">' +
       App.stat(t("d.streak"), num(u.streak || 0) + " 🔥", fill(t("dh.best"), { n: best }), "up") +
       App.stat(t("d.xp"), num(u.xp || 0), fill(t("dh.weekXp"), { n: weekXp(u.id) }), "up") +
@@ -13081,19 +13283,19 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     else {
       const e = App.exam(last.examId) || {}, ok = last.state === "PUBLISHED";
       const d = ok && last.prevRank && last.rank ? last.prevRank - last.rank : null;
-      lastBox = '<div class="card p clickable hover" onclick="App.go(\'result/' + last.id + '\')"><div class="between"><h3>' + t("dh.lastResult") + '</h3>' +
+      lastBox = '<a class="card p clickable hover" href="#/result/' + last.id + '"><div class="between"><h3>' + t("dh.lastResult") + '</h3>' +
         (ok ? '<span class="badge green">' + t("xm.stPublished") + '</span>' : '<span class="badge amber">' + t("xm.stAwaiting") + '</span>') + '</div>' +
         '<div class="small muted mt-s">' + esc(I18N.field(e)) + '</div>' +
         '<div class="row mt-s" style="gap:18px;align-items:flex-end"><div><div style="font-size:30px;font-weight:800;line-height:1;color:var(--b2)">' + num(ok ? last.total : last.mcqScore) +
           '<span class="muted" style="font-size:16px"> / ' + num(ok ? last.maxTotal : last.mcqTotal) + '</span></div><div class="tiny muted">' + t(ok ? "xm.yourScore" : "xm.mcqScore") + '</div></div>' +
         (ok && last.rank ? '<div><b style="font-size:20px">#' + num(last.rank) + '</b> <span class="small muted">/ ' + num(last.takers) + '</span>' +
           (d != null ? ' <span class="badge ' + (d > 0 ? "green" : d < 0 ? "red" : "gray") + '">' + (d > 0 ? "▲ " + num(d) : d < 0 ? "▼ " + num(-d) : "—") + '</span>' : '') + '<div class="tiny muted">' + t("xm.batchRank") + '</div></div>' : '') +
-        '</div>' + (!ok ? '<div class="small muted mt-s">' + t("xm.cqSunday") + '</div>' : '') + '</div>';
+        '</div>' + (!ok ? '<div class="small muted mt-s">' + t("xm.cqSunday") + '</div>' : '') + '</a>';
     }
     /* weak topics */
     const weakBox = '<div class="card p"><h3>' + t("dh.weak") + '</h3>' + (weak.length ? weak.map(s => {
         const l = App.lesson(s.lid);
-        return '<div class="between small mt"><a style="cursor:pointer;color:inherit" onclick="App.go(\'lesson/' + l.id + '\')">' + esc(I18N.field(l)) + '</a><b>' + num(s.pct) + '%</b></div>' +
+        return '<div class="between small mt"><a href="#/lesson/' + l.id + '">' + esc(I18N.field(l)) + '</a><b>' + num(s.pct) + '%</b></div>' +
           '<div class="progress thin mt-s"><i class="' + (s.pct < 50 ? "coral" : "amber") + '" style="width:' + s.pct + '%"></i></div>';
       }).join("") : '<p class="small mt-s">' + t("dh.noWeak") + '</p>') +
       '<div class="row wrap mt" style="gap:8px">' + (mis.length ? '<button class="btn btn-primary btn-sm" onclick="App.pr.start(\'mistakes\')">' + ic("refresh") + fill(t("dh.reviseMistakes"), { n: Math.min(20, mis.length) }) + '</button>' : '') +
@@ -13127,13 +13329,9 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
         : '<p class="small muted mt">' + t("dh.noTrend") + '</p>') + '</div>';
     const heatBox = '<div class="card p"><div class="between"><h3>' + t("d.heat") + '</h3><span class="small muted">' + fill(t("dh.activeDays"), { n: ht.active }) + '</span></div><div class="heat mt">' + ht.h + '</div>' +
       '<div class="row small muted mt-s"><span>' + t("dh.less") + '</span><i style="width:11px;height:11px;border-radius:3px;background:var(--surface-3);display:inline-block"></i><i style="width:11px;height:11px;border-radius:3px;background:var(--b2);display:inline-block"></i><span>' + t("dh.more") + '</span></div></div>';
-    const quick = (i, label, route) => '<div class="card p hover" style="cursor:pointer;text-align:center" onclick="App.go(\'' + route + '\')"><span class="tile" style="margin:0 auto">' + ic(i) + '</span><div class="small" style="font-weight:700;margin-top:8px">' + label + '</div></div>';
-
-    return '<div class="dash-page">' + head + endedNote + hero + stats +
+    return '<div class="dash-page dsh desk-dash">' + dashboardOverview(u, c, b, cids, stats) +
       '<div class="grid grid-2 mt dash-next">' + examBox + liveBox + '</div>' +
       '<div class="grid grid-2 mt">' + lastBox + weakBox + '</div>' +
-      '<div class="quick-actions"><div class="section-head"><h2>' + t("d.quick") + '</h2></div><div class="grid grid-4">' +
-        quick("checkCircle", t("s.practice"), "practice") + quick("clipboard", t("s.qbank"), "qbank") + quick("message", t("f.askQuestion"), "qa") + quick("target", t("s.score"), "score") + '</div></div>' +
       '<div class="grid grid-2 mt">' + lbBox + chBox + '</div>' +
       '<div class="grid grid-2 mt dash-charts">' + trendBox + heatBox + '</div>' +
       (hscBox ? '<div class="grid grid-2 mt">' + hscBox + '<div class="card p"><h3>' + t("s.notifications") + '</h3><p class="small mt-s">' + fill(t("dh.unread"), { n: App.unreadCount() }) + '</p><button class="btn btn-outline btn-sm" onclick="App.go(\'notifications\')">' + ic("bell") + t("a.view") + '</button></div></div>' : '') +
