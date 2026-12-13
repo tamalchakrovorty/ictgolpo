@@ -72,7 +72,7 @@
   })();
 
   /* ======================= learning-state helpers (App.learn) ======================= */
-  const Q = id => DB.questions.find(q => q.id === id);
+  const Q = id => I18N.question(DB.questions.find(q => q.id === id));
   const lessonOpen = l => !!l && l.status === "published" && !!App.cl && App.cl.chOpen(App.chapter(l.chapterId));
   const coursesForStudent = () => {
     const en = App.myEnrollments().map(e => e.courseId);
@@ -133,7 +133,7 @@
   /* ============================================================
    * Practice Lab (integrated) — question bank browse → read/practice
    * ============================================================ */
-  const QC = id => (DB.cqQuestions || []).find(c => c.id === id);
+  const QC = id => I18N.question((DB.cqQuestions || []).find(c => c.id === id));
   const anyQ = id => Q(id) || QC(id);
   const isCq = x => !!(x && (x.parts || x.type === "CQ" || x.type === "cq"));
   const typeOf = x => isCq(x) ? "cq" : "mcq";
@@ -141,7 +141,7 @@
   const mcqPool = cid => DB.questions.filter(q => q.type === "MCQ" && inCourse(q, cid) && lessonOpen(App.lesson(q.lessonId)));
   const cqPool = cid => (DB.cqQuestions || []).filter(c => inCourse(c, cid) && cqOpen(c));
   const poolAll = cid => mcqPool(cid).concat(cqPool(cid));
-  const topicNames = x => { const l = App.lesson(x.lessonId); return l ? l.title : ""; };
+  const topicNames = x => { const l = App.lesson(x.lessonId); return I18N.field(l); };
   const diffBadge = q => isCq(q) ? '' : '<span class="badge ' + ({ easy: "green", medium: "amber", hard: "red" }[q.difficulty] || "gray") + '">' + t("cl.d_" + (q.difficulty || "easy")) + '</span>';
   const srcBadge = x => x.src === "board" ? '<span class="badge blue">' + t("bd." + x.boardName) + ' ' + num(x.board) + '</span>' : '<span class="badge purple">' + t("pl.srcGolpo") + '</span>';
   const boardQs = (cid, b, y) => openQs(cid).filter(q => q.src === "board" && (!b || q.boardName === b) && (!y || q.board === y));
@@ -212,7 +212,7 @@
     if (p[0] === "boards") return boardBrowse();
     if (p[0] === "revision") return revisionBrowse();
     if (p[0] === "syllabus") return questionList(p, { base: {}, back: "qbank", title: t("pl.fullSyllabus"), sub: t("pl.fullSyllabusS") });
-    if (p[0] === "chapter") { const ch = App.chapter(p[1]); return questionList(p, { base: { chapter: p[1] }, back: "qbank", title: ch ? (ch.title) : t("pl.bankT"), sub: ch ? (t("pl.chapterLabel") + ": " + num(ch.n)) : "" }); }
+    if (p[0] === "chapter") { const ch = App.chapter(p[1]); return questionList(p, { base: { chapter: p[1] }, back: "qbank", title: ch ? I18N.field(ch) : t("pl.bankT"), sub: ch ? (t("pl.chapterLabel") + ": " + num(ch.n)) : "" }); }
     if (p[0] === "board") return questionList(p, { base: { board: p[1] }, back: "qbank/boards", title: (t("bd." + p[1]) || p[1]), sub: t("pl.boardT") });
     if (p[0] === "status") { const map = { mistakes: "pl.mistakes", bookmarked: "pl.bookmarks", unattempted: "pl.unattempted" }; return questionList(p, { base: { status: p[1] }, back: "qbank/revision", title: t(map[p[1]] || "pl.bankT"), sub: t("pl.revisionS") }); }
     return bankBrowse();
@@ -286,7 +286,7 @@
     const seg = (items, cur, fn) => '<div class="pl-seg" role="group">' + items.map(x =>
       '<button type="button" class="' + (cur === x[0] ? "on" : "") + '" aria-pressed="' + (cur === x[0]) + '" onclick="' + fn + '(\'' + x[0] + '\')">' + x[1] + '</button>').join("") + '</div>';
     const tags = [];
-    if (ctx.base.chapter) tags.push(esc((App.chapter(ctx.base.chapter) || {}).title || ""));
+    if (ctx.base.chapter) tags.push(esc(I18N.field(App.chapter(ctx.base.chapter))));
     if (ctx.base.board) tags.push(t("bd." + ctx.base.board));
     if (ctx.base.status) tags.push(t(ctx.base.status === "bookmarked" ? "pl.bookmarks" : "pl." + ctx.base.status));
     pl.topics.forEach(x => tags.push(x));
@@ -328,7 +328,8 @@
       '<button class="btn btn-soft btn-sm" onclick="App.pl.toggleFilter()">' + t("pl.applyFilters") + '</button></div>';
   }
 
-  function questionCard(x) {
+  function questionCard(record) {
+    const x = I18N.question(record);
     const cq = isCq(x), read = plMode === "read";
     const saved = savedSet()[x.id], readIt = isRead(x.id), ls = App.lesson(x.lessonId);
     return '<article class="card p pl-card">' +
@@ -356,6 +357,15 @@
   }
 
   /* ======================= runner (MCQ + CQ) ======================= */
+  function runTitle(r) {
+    const [, arg, year] = (r.key || "").split(":");
+    if (r.kind === "topic" && arg) return t("pr.topicT").replace("{topic}", I18N.field(App.lesson(arg)));
+    if (r.kind === "board") return fill(t("pr.boardT"), {
+      board: arg ? t("bd." + arg) : t("pb.allBoards"), year: year ? num(year) : t("pb.allYears")
+    });
+    const key = { quick: "pr.quickT", mistakes: "pr.mistakesT", qbank: "pr.qbT", set: "pl.setT" }[r.kind];
+    return key ? t(key) : r.title;
+  }
   function start(qids, title, kind, key) {
     qids = qids.filter(anyQ).slice(0, MAX_SET);
     if (!qids.length) { App.toast(t("pr.noQs")); return; }
@@ -371,7 +381,7 @@
     const id = r.qids[r.i], mcq = Q(id), cq = mcq ? null : QC(id);
     if (!mcq && !cq) { r.i = Math.min(r.i + 1, r.qids.length - 1); setRun(r); return back; }
     const last = r.i === r.qids.length - 1, flagged = savedSet()[id];
-    return back + App.pageHead(esc(r.title), t("pr.notCount")) +
+    return back + App.pageHead(esc(runTitle(r)), t("pr.notCount")) +
       '<div class="between mb-s"><b>' + t("ex.question") + ' ' + num(r.i + 1) + ' / ' + num(r.qids.length) + '</b>' +
         '<button class="btn-icon' + (flagged ? " on" : "") + '" aria-pressed="' + flagged + '" aria-label="' + t("pl.saveAria") + '" onclick="App.pr.flag(\'' + id + '\')">' + ic("bookmark") + '</button></div>' +
       '<div class="progress mb"><i style="width:' + Math.round(r.i / r.qids.length * 100) + '%"></i></div>' +
@@ -383,7 +393,7 @@
   function mcqCard(r, q, last) {
     const a = r.ans[q.id], done = a != null, ls = App.lesson(q.lessonId);
     return '<div class="card p pad-l">' +
-      '<div class="between wrap" style="gap:8px"><span class="small muted">' + esc(ls ? ls.title : "") + '</span><span class="row" style="gap:6px">' + diffBadge(q) + srcBadge(q) + '</span></div>' +
+      '<div class="between wrap" style="gap:8px"><span class="small muted">' + esc(I18N.field(ls)) + '</span><span class="row" style="gap:6px">' + diffBadge(q) + srcBadge(q) + '</span></div>' +
       '<h2 class="mt-s">' + esc(q.text) + '</h2>' +
       '<div class="stack mt" role="group">' + q.options.map((o, j) => '<div class="opt' + (done ? " disabled" + (j === q.correct ? " right" : j === a ? " wrong" : "") : "") + '" role="button" tabindex="' + (done ? -1 : 0) + '"' +
         (done ? ' aria-disabled="true"' : ' onclick="App.pr.pick(' + j + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();App.pr.pick(' + j + ')}"') + '>' +
@@ -398,7 +408,7 @@
       (revealed ? '<div class="notice ok small mt-s"><b>' + t("pl.model") + '</b> ' + esc(pt.model) + '</div>' +
         '<label class="pl-score">' + t("pl.selfScore") + ' <select class="select" onchange="App.pr.score(' + i + ',this.value)">' +
         Array.from({ length: pt.marks + 1 }, (_, n) => '<option' + (scores[i] === n ? " selected" : "") + '>' + n + '</option>').join("") + '</select></label>' : '') + '</div>';
-    return '<div class="card p pad-l"><div class="between"><span class="badge blue">' + t("pl.plCq") + ' · ' + num(c.marks) + ' ' + t("p.marks") + '</span><span class="tiny muted">' + esc((App.chapter(c.chapterId) || {}).title || "") + '</span></div>' +
+    return '<div class="card p pad-l"><div class="between"><span class="badge blue">' + t("pl.plCq") + ' · ' + num(c.marks) + ' ' + t("p.marks") + '</span><span class="tiny muted">' + esc(I18N.field(App.chapter(c.chapterId))) + '</span></div>' +
       '<p class="mt" style="color:var(--ink-2);font-size:14.5px">' + esc(c.stem) + '</p>' +
       '<div class="stack mt">' + c.parts.map(part).join("") + '</div>' +
       (revealed
@@ -412,7 +422,7 @@
     const right = mcq.filter(q => r.ans[q.id] === q.correct).length;
     const wrong = mcq.filter(q => r.ans[q.id] != null && r.ans[q.id] !== q.correct);
     const pct = mcq.length ? Math.round(right / mcq.length * 100) : 0;
-    return App.pageHead(t("pr.doneT"), esc(r.title)) +
+    return App.pageHead(t("pr.doneT"), esc(runTitle(r))) +
       '<div class="card p pad-l"><div class="between wrap" style="gap:14px"><div><div class="small muted">' + t("p.score") + '</div>' +
         '<div style="font-size:38px;font-weight:800;line-height:1;color:var(--b2)">' + num(right) + '<span class="muted" style="font-size:20px"> / ' + num(mcq.length) + '</span></div>' +
         '<div class="small muted mt-s">' + fill(t("pr.pct"), { n: pct }) + ' · ' + fill(t("pr.xp"), { n: right * ((DB.settings.xp || {}).mcq || 0) }) + '</div></div>' +
@@ -424,7 +434,7 @@
         const ls = App.lesson(q.lessonId), a = r.ans[q.id];
         return '<div class="card p"><p style="font-weight:700">' + esc(q.text) + '</p><div class="small mt-s"><span class="badge red">' + t("p.wrong") + '</span> ' +
           esc(a != null ? q.options[a] : "—") + ' · <b>' + t("pr.answer") + ':</b> ' + esc(q.options[q.correct]) + '</div><div class="notice small mt-s">' + esc(q.explanation) +
-          (ls ? ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'lesson/' + ls.id + '\')">' + t("xm.lesson") + ': ' + esc(ls.title) + ' →</a>' : '') + '</div></div>';
+          (ls ? ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'lesson/' + ls.id + '\')">' + t("xm.lesson") + ': ' + esc(I18N.field(ls)) + ' →</a>' : '') + '</div></div>';
       }).join("") + '</div>' : '<div class="notice ok mt">' + ic("checkCircle") + ' ' + t("xm.allRight") + '</div>');
   }
 
@@ -432,7 +442,7 @@
     start(kind, arg) {
       const cid = pcourse(), u = uid();
       if (kind === "quick") return start(shuffle(openQs(cid)).slice(0, 10).map(q => q.id), t("pr.quickT"), "quick");
-      if (kind === "topic") { const l = App.lesson(arg); return start(openQs(cid).filter(q => q.lessonId === arg).map(q => q.id), fill(t("pr.topicT"), { topic: l ? l.title : "" }), "topic", "topic:" + arg); }
+      if (kind === "topic") { const l = App.lesson(arg); return start(openQs(cid).filter(q => q.lessonId === arg).map(q => q.id), fill(t("pr.topicT"), { topic: I18N.field(l) }), "topic", "topic:" + arg); }
       if (kind === "mistakes") return start(mistakes(u, cid), t("pr.mistakesT"), "mistakes");
       if (kind === "board") { const b = (document.getElementById("pb-board") || {}).value || "", y = (document.getElementById("pb-year") || {}).value || ""; return start(boardQs(cid, b, y).map(q => q.id), fill(t("pr.boardT"), { board: b ? t("bd." + b) : t("pb.allBoards"), year: y ? num(y) : t("pb.allYears") }), "board", "board:" + b + ":" + y); }
       if (kind === "ids") return start(String(arg || "").split(",").filter(Boolean), t("pr.qbT"), "qbank");
@@ -491,7 +501,7 @@
         '<div class="progress mt-s"><i style="width:' + (set.length ? Math.round(n / set.length * 100) : 0) + '%"></i></div></div>'; }).join("");
     const hist = (DB.practiceAttempts || []).filter(a => a.userId === u).slice(0, 8);
     const history = hist.length ? '<div class="list">' + hist.map(a =>
-      '<div class="li"><span class="tile sm">' + ic("checkCircle") + '</span><div class="grow"><div class="li-t">' + esc(a.title) + '</div>' +
+      '<div class="li"><span class="tile sm">' + ic("checkCircle") + '</span><div class="grow"><div class="li-t">' + esc(runTitle(a)) + '</div>' +
       '<div class="li-s">' + App.forumAgo(a.at) + ' · ' + fill(t("pl.rightOf"), { r: a.right, n: a.total }) + '</div></div></div>').join("") + '</div>'
       : '<p class="small muted">' + t("pl.noHistory") + '</p>';
     return backBtn("practice", t("p.backPractice")) + App.pageHead(t("pl.progressT"), t("pl.progressSub")) +

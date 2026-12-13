@@ -26,7 +26,7 @@
   }
   const backBtn = (route, label) => '<button class="btn btn-ghost btn-sm" onclick="App.go(\'' + route + '\')">' + ic("arrowLeft") + label + '</button>';
   const link = (route, label) => '<a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="event.preventDefault();App.go(\'' + route + '\')">' + label + '</a>';
-  const courseTitle = p => (App.course(p.courseId) || {}).title || "";
+  const courseTitle = p => I18N.field(App.course(p.courseId));
   const userOf = id => DB.users.find(u => u.id === id) || { name: id, email: "" };
   const staffName = () => (me() || {}).name || "Staff";
 
@@ -49,7 +49,16 @@
     DB.auditLog.unshift({ id: "a" + Date.now() + Math.floor(Math.random() * 1000), actor: actor || staffName(), action, target,
       time: new Date().toISOString().slice(0, 16).replace("T", " "), reason: reason || "—" });
   };
-  const ntText = (n, f) => n[f + "Key"] ? fill(t(n[f + "Key"]), n.vars) : esc(n[f] || "");
+  function ntText(n, f) {
+    if (!n[f + "Key"]) return esc(I18N.field(n, f));
+    const vars = { ...n.vars };
+    for (const [key, records] of Object.entries({ course: DB.courses, lesson: DB.lessons, exam: DB.exams, title: DB.liveClasses, q: DB.threads })) {
+      if (!vars[key]) continue;
+      const record = records.find(r => [I18N.en, I18N.bn].some(dict => dict["content." + r.id + ".title"] === vars[key]));
+      if (record) vars[key] = I18N.field(record);
+    }
+    return fill(t(n[f + "Key"]), vars);
+  }
 
   /* ======================= enrollment helpers ======================= */
   function bump(bid, d) { const b = DB.batches.find(x => x.id === bid); if (b) b.enrolled = Math.max(0, Math.min(b.seats, b.enrolled + d)); }
@@ -124,8 +133,8 @@
   V.checkout = function (p) {
     const c = App.course(p[0]) || DB.courses[0], u = me();
     if (co.cid !== c.id) co = { cid: c.id, bid: null, coupon: null, agree: false };
-    const back = backBtn("course/" + c.id, esc(c.title));
-    const head = App.pageHead(t("co.title") + " · " + esc(c.title), t("co.sub"));
+    const back = backBtn("course/" + c.id, esc(I18N.field(c)));
+    const head = App.pageHead(t("co.title") + " · " + esc(I18N.field(c)), t("co.sub"));
     const stateCard = (tone, icon, title, sub, btns) => back + head + '<div class="card p pad-l" style="max-width:760px"><div class="row" style="gap:14px;align-items:flex-start">' +
       '<span class="tile ' + tone + '">' + ic(icon) + '</span><div class="grow"><h3>' + title + '</h3><p class="small mt-s">' + sub + '</p></div></div>' +
       '<div class="row wrap mt" style="gap:10px">' + btns + '</div></div>';
@@ -148,7 +157,7 @@
       const left = Math.max(0, x.seats - x.enrolled), full = left === 0, on = x.id === co.bid;
       return '<button type="button" class="radio-card' + (on ? " on" : "") + (full ? " off" : "") + '" style="text-align:left;font:inherit;color:inherit;width:100%"' +
         (full ? ' disabled' : ' onclick="App.co.batch(\'' + x.id + '\')"') + ' aria-pressed="' + on + '">' +
-        '<div class="between"><b>' + esc(x.name) + '</b>' + (full ? '<span class="badge gray">' + t("co.full") + '</span>'
+        '<div class="between"><b>' + esc(I18N.field(x, "name")) + '</b>' + (full ? '<span class="badge gray">' + t("co.full") + '</span>'
           : '<span class="badge ' + (x.status === "running" ? "blue" : "green") + '">' + t(x.status === "running" ? "b.running" : "st.open") + '</span>') + '</div>' +
         '<div class="small muted mt-s">' + when(x.start, true) + ' → ' + when(x.end, true) + '</div>' +
         '<div class="between small mt-s"><span>' + fill(t("co.seatsLeftN"), { n: left }) + '</span><b>' + tk(x.price) + '</b></div></button>';
@@ -164,8 +173,8 @@
         '<div class="list mt">' + ["co.n1", "co.n2", "co.n3"].map((k, i) => '<div class="li"><span class="tile sm">' + num(i + 1) + '</span><div class="li-t">' + t(k) + '</div></div>').join("") + '</div></div>' +
       '</div>';
     const summary = '<div class="card p pad-l"><h3>' + t("co.summary") + '</h3>' +
-      '<div class="between small mt"><span class="muted">' + t("c.course") + '</span><b style="text-align:right;max-width:62%">' + esc(c.title) + '</b></div>' +
-      '<div class="between small mt-s"><span class="muted">' + t("c.batch") + '</span><b style="text-align:right;max-width:62%">' + (b ? esc(b.name) : "—") + '</b></div>' +
+      '<div class="between small mt"><span class="muted">' + t("c.course") + '</span><b style="text-align:right;max-width:62%">' + esc(I18N.field(c)) + '</b></div>' +
+      '<div class="between small mt-s"><span class="muted">' + t("c.batch") + '</span><b style="text-align:right;max-width:62%">' + (b ? esc(I18N.field(b, "name")) : "—") + '</b></div>' +
       '<div class="between small mt-s"><span class="muted">' + t("co.fee") + '</span><b>' + tk(price) + '</b></div>' +
       (disc ? '<div class="between small mt-s"><span class="muted">' + t("co.discount") + ' · ' + esc(co.coupon) + '</span><b style="color:var(--green)">−' + tk(disc) + '</b></div>' : '') +
       '<div class="divider"></div><div class="between"><b>' + t("co.total") + '</b><b style="font-size:22px">' + tk(total) + '</b></div>' +
@@ -178,7 +187,7 @@
       '<div class="notice err small mt-s" id="co-agree-err" role="alert" hidden>' + t("co.needAgree") + '</div>' +
       '<button class="btn btn-primary btn-block btn-lg mt"' + (b ? "" : " disabled") + ' onclick="App.co.pay(\'' + c.id + '\')">' + ic("lock") + ' ' + t("co.pay") + ' ' + tk(total) + '</button>' +
       '<p class="tiny muted center mt-s">' + t("co.demoNote") + '</p></div>';
-    return back + head + '<div class="grid" style="grid-template-columns:1.4fr 1fr;align-items:start">' + left + '<div class="co-side">' + summary + '</div></div>';
+    return back + head + '<div class="grid checkout-grid">' + left + '<div class="co-side">' + summary + '</div></div>';
   };
   App.co = {
     batch(id) { co.bid = id; App.render(); },
@@ -293,7 +302,7 @@
     const tone = { success: "green", failed: "red", pending: "amber", init: "slate" }[kind];
     const icn = { success: "check", failed: "x", pending: "clock", init: "card" }[kind];
     const title = t({ success: "pay.okT", failed: "pay.failT", pending: "pay.pendT", init: "pay.initT" }[kind]);
-    const sub = kind === "success" ? fill(t("pay.okSub"), { course: c.title }) : kind === "pending" ? t("pay.pendSub")
+    const sub = kind === "success" ? fill(t("pay.okSub"), { course: I18N.field(c) }) : kind === "pending" ? t("pay.pendSub")
       : kind === "init" ? t("pay.initSub") : failText(pay) + " " + t("pay.failSub");
     let btns = "";
     if (kind === "success") btns = (st !== "REFUNDED" ? '<button class="btn btn-primary" onclick="App.go(\'chapters/' + pay.courseId + '\')">' + t("co.goCourse") + ' ' + ic("arrowRight") + '</button>' : '') +
@@ -309,7 +318,7 @@
       '<span class="tile ' + tone + ' lg">' + ic(icn) + '</span><div class="grow"><div class="between wrap" style="gap:8px"><h1 class="page-title">' + title + '</h1>' + P.badge(pay) + '</div>' +
       '<p class="mt-s">' + sub + '</p></div></div><div class="divider"></div>' +
       factRows([[t("e.amount"), tk(pay.amount)], [t("e.method"), P.methodName(pay.method)], [t("e.trx"), pay.trxId || "—", 1], [t("pay.order"), pay.orderNo || pay.id, 1],
-        [t("c.course"), c.title || ""], [t("c.batch"), b.name || "—"], [t("pay.date"), when(pay.verifiedAt || pay.submittedAt)]]) +
+        [t("c.course"), I18N.field(c) || ""], [t("c.batch"), I18N.field(b, "name") || "—"], [t("pay.date"), when(pay.verifiedAt || pay.submittedAt)]]) +
       (kind === "pending" ? '<div class="notice warn mt small">' + t("pay.pend24") + '</div>' : '') +
       '<div class="row wrap mt" style="gap:10px">' + btns + '</div></div></div>';
   };
@@ -326,7 +335,7 @@
   /* ======================= receipt ======================= */
   function receiptRows(p) {
     const c = App.course(p.courseId) || {}, b = DB.batches.find(x => x.id === p.batchId) || {};
-    return [[t("pay.order"), p.orderNo || p.id, 1], [t("c.course"), c.title || ""], [t("c.batch"), b.name || "—"], [t("co.fee"), tk(p.listPrice || p.amount)]]
+    return [[t("pay.order"), p.orderNo || p.id, 1], [t("c.course"), I18N.field(c) || ""], [t("c.batch"), I18N.field(b, "name") || "—"], [t("co.fee"), tk(p.listPrice || p.amount)]]
       .concat(p.discount ? [[t("co.discount") + (p.coupon ? " · " + p.coupon : ""), "−" + tk(p.discount)]] : [])
       .concat([[t("pay.total"), tk(p.amount)], [t("e.method"), P.methodName(p.method)], [t("e.trx"), p.trxId || "—", 1],
         [t("pay.date"), when(p.verifiedAt || p.submittedAt)], [t("pay.status"), P.statusLabel(p)]]);
@@ -387,7 +396,7 @@
     if (p.status === "INITIATED") acts += btn("btn-primary", "App.go('gateway/" + p.id + "')", t("pay.continue"), "arrowRight") + btn("btn-ghost", "App.pay.abandon('" + p.id + "')", t("pay.abandon"), "x");
     const fact = (k, v, mono) => '<div class="between"><span class="muted">' + k + '</span><b' + (mono ? ' class="mono"' : '') + ' style="text-align:right">' + esc(v) + '</b></div>';
     return '<div class="card p"><div class="between" style="align-items:flex-start;gap:12px"><div class="row" style="gap:12px;align-items:flex-start;min-width:0">' +
-      P.methodIcon(p.method) + '<div style="min-width:0"><div class="li-t">' + esc(c.title) + '</div><div class="li-s">' + esc(b.name || "") + '</div></div></div>' + P.badge(p) + '</div>' +
+      P.methodIcon(p.method) + '<div style="min-width:0"><div class="li-t">' + esc(I18N.field(c)) + '</div><div class="li-s">' + esc(I18N.field(b, "name")) + '</div></div></div>' + P.badge(p) + '</div>' +
       '<div class="grid grid-2 mt small" style="gap:6px 18px">' + fact(t("e.amount"), tk(p.amount)) + fact(t("e.method"), P.methodName(p.method)) +
         fact(t("e.trx"), p.trxId || "—", 1) + fact(t("pay.order"), p.orderNo || p.id, 1) + fact(t("pay.date"), when(p.submittedAt)) +
         (p.discount ? fact(t("co.discount"), "−" + tk(p.discount)) : '') + '</div>' +
@@ -454,7 +463,7 @@
   function payFacts(p) {
     const b = DB.batches.find(x => x.id === p.batchId) || {};
     return '<div class="grid grid-2 mt small" style="gap:6px 18px">' +
-      [[t("c.course"), courseTitle(p)], [t("c.batch"), b.name || "—"], [t("e.method"), P.methodName(p.method)], [t("e.amount"), tk(p.amount)],
+      [[t("c.course"), courseTitle(p)], [t("c.batch"), I18N.field(b, "name") || "—"], [t("e.method"), P.methodName(p.method)], [t("e.amount"), tk(p.amount)],
         [t("e.trx"), p.trxId || "—"], [t("pay.date"), when(p.submittedAt)]].map(r =>
         '<div class="between"><span class="muted">' + r[0] + '</span><b style="text-align:right">' + esc(r[1]) + '</b></div>').join("") + '</div>';
   }
@@ -478,13 +487,13 @@
       '<div class="grid grid-2 mt" style="gap:12px"><div class="field"><label class="label" for="ga-user">' + t("q.student") + '</label><select class="select" id="ga-user">' +
         students.map(u => '<option value="' + esc(u.id) + '">' + esc(u.name) + ' · ' + esc(u.email) + '</option>').join("") + '</select></div>' +
       '<div class="field"><label class="label" for="ga-batch">' + t("c.batch") + '</label><select class="select" id="ga-batch">' +
-        DB.batches.map(b => '<option value="' + b.id + '">' + esc(((App.course(b.courseId) || {}).code || "") + ' · ' + b.name) + '</option>').join("") + '</select></div></div>' +
+        DB.batches.map(b => '<option value="' + b.id + '">' + esc(((App.course(b.courseId) || {}).code || "") + ' · ' + I18N.field(b, "name")) + '</option>').join("") + '</select></div></div>' +
       '<div class="field"><label class="label" for="ga-reason">' + t("q.reasonInternal") + '</label><input class="input" id="ga-reason" placeholder="' + esc(t("q.grantPh")) + '"></div>' +
       '<button class="btn btn-primary" onclick="App.q.grant()">' + ic("plus") + t("q.grant") + '</button></div>' +
       '<div class="section-head"><h2>' + t("q.access") + '</h2></div>' +
       (rows.length ? '<div class="table-wrap"><table class="data"><thead><tr><th>' + t("q.student") + '</th><th>' + t("c.course") + '</th><th>' + t("c.batch") + '</th><th>' + t("q.source") +
-        '</th><th>' + t("pay.status") + '</th><th></th></tr></thead><tbody>' + rows.map(e => '<tr><td><b>' + esc(userOf(e.studentId).name) + '</b></td><td>' + esc((App.course(e.courseId) || {}).title || "") +
-        '</td><td>' + esc((DB.batches.find(b => b.id === e.batchId) || {}).name || "—") + '</td><td>' + t(e.source === "manual" ? "q.srcManual" : "q.srcPayment") + '</td><td>' + stBadge(e) + '</td><td>' +
+        '</th><th>' + t("pay.status") + '</th><th></th></tr></thead><tbody>' + rows.map(e => '<tr><td><b>' + esc(userOf(e.studentId).name) + '</b></td><td>' + esc(I18N.field(App.course(e.courseId))) +
+        '</td><td>' + esc(I18N.field(DB.batches.find(b => b.id === e.batchId), "name") || "—") + '</td><td>' + t(e.source === "manual" ? "q.srcManual" : "q.srcPayment") + '</td><td>' + stBadge(e) + '</td><td>' +
         ((e.status || "active") === "active" ? '<button class="btn btn-outline btn-sm" onclick="App.q.remove(\'' + e.id + '\')">' + t("q.remove") + '</button>'
           : '<button class="btn btn-soft btn-sm" onclick="App.q.restore(\'' + e.id + '\')">' + t("q.restore") + '</button>') + '</td></tr>').join("") + '</tbody></table></div>'
         : App.empty(t("q.noEnroll")));
@@ -572,7 +581,7 @@
       if (!uid || !b) return;
       if (!why) { App.toast(t("q.needReason")); const el = document.getElementById("ga-reason"); if (el) el.focus(); return; }
       if (activeEnrollment(uid, b.courseId)) { App.toast(t("q.already")); return; }
-      const name = userOf(uid).name, course = (App.course(b.courseId) || {}).title || "";
+      const name = userOf(uid).name, course = I18N.field(App.course(b.courseId));
       App.confirm(fill(t("q.grantQ"), { name, course }), function () {
         grantAccess(uid, b.courseId, b.id, "manual");
         App.audit("ACCESS_GRANTED", name + " → " + course + " · " + b.name, why);
@@ -582,7 +591,7 @@
     },
     remove(eid) {
       const e = DB.enrollments.find(x => x.id === eid); if (!e) return;
-      const name = userOf(e.studentId).name, course = (App.course(e.courseId) || {}).title || "";
+      const name = userOf(e.studentId).name, course = I18N.field(App.course(e.courseId));
       reasonModal(t("q.remove"), fill(t("q.removeQ"), { name, course }), t("q.remove"), function (r) {
         revokeAccess(e.studentId, e.courseId, "removed");
         App.audit("ACCESS_REMOVED", name + " → " + course, r);
@@ -592,7 +601,7 @@
     },
     restore(eid) {
       const e = DB.enrollments.find(x => x.id === eid); if (!e) return;
-      const name = userOf(e.studentId).name, course = (App.course(e.courseId) || {}).title || "";
+      const name = userOf(e.studentId).name, course = I18N.field(App.course(e.courseId));
       App.confirm(fill(t("q.restoreQ"), { name, course }), function () {
         grantAccess(e.studentId, e.courseId, e.batchId, "manual");
         App.audit("ACCESS_GRANTED", name + " → " + course, t("q.restored"));
@@ -608,22 +617,19 @@
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   const phoneOk = v => /^01[3-9]\d{8}$/.test(v);
   const mask = s => s.indexOf("@") > -1 ? s.split("@")[0].slice(0, 2) + "•••@" + s.split("@")[1] : s.slice(0, 3) + "•••••" + s.slice(-3);
-  function authCard(title, sub, body, kick) {
-    return '<div class="card pad-l mt-l" style="padding:28px 24px">' + (kick ? '<div class="eyebrow">' + kick + '</div>' : '') +
-      '<h1 style="font-size:24px' + (kick ? ';margin-top:6px' : '') + '">' + title + '</h1><p>' + sub + '</p>' + body + '</div>';
-  }
+  const authCard = App.authCard;
   const field = (id, label, attrs, hint) => '<div class="field"><label class="label" for="' + id + '">' + label + '</label><input class="input" id="' + id + '" ' + (attrs || "") + '>' +
     (hint ? '<div class="tiny muted mt-s">' + hint + '</div>' : '') + '</div>';
   function bad(id, key) { App.toast(t(key)); const el = document.getElementById(id); if (el) el.focus(); return false; }
 
   V.signup = function () {
-    const opt = arr => arr.map(x => '<option>' + esc(x) + '</option>').join("");
+    const opt = arr => arr.map(x => '<option value="' + esc(x) + '">' + esc(arr === DB.boards ? t("bd." + x) : arr === DB.schools ? x : num(x)) + '</option>').join("");
     return authCard(t("auth.signup"), t("su.sub"),
       field("su-name", t("auth.name"), 'autocomplete="name"') +
       field("su-email", t("auth.email"), 'type="email" autocomplete="email" placeholder="you@example.com"') +
       field("su-phone", t("auth.phone"), 'inputmode="tel" autocomplete="tel-national" placeholder="01XXXXXXXXX" maxlength="11"') +
       '<div class="grid grid-2"><div class="field"><label class="label" for="su-board">' + t("su.board") + '</label><select class="select" id="su-board">' + opt(DB.boards) + '</select></div>' +
-      '<div class="field"><label class="label" for="su-year">' + t("su.year") + '</label><select class="select" id="su-year"><option>2026</option><option>2027</option><option>2028</option></select></div></div>' +
+      '<div class="field"><label class="label" for="su-year">' + t("su.year") + '</label><select class="select" id="su-year">' + opt(["2026", "2027", "2028"]) + ' </select></div></div>' +
       '<div class="field"><label class="label" for="su-school">' + t("su.school") + '</label><select class="select" id="su-school">' + opt(DB.schools) + '</select></div>' +
       field("su-pass", t("auth.password"), 'type="password" autocomplete="new-password"', t("su.passHint")) +
       '<label class="check"><input type="checkbox" id="su-agree"><span>' + t("co.agreeA") + ' ' + link("terms", t("ft.terms")) + ' ' + t("co.and") + ' ' + link("privacy", t("ft.privacy")) + t("co.agreeB") + '</span></label>' +
@@ -789,7 +795,7 @@
     const icon = { lesson: "book", exam: "calendar", forum: "message", live: "video", payment: "card", result: "chart", account: "user" };
     const row = n => '<div class="li clickable" style="' + (n.read ? "" : "border-color:var(--b2)") + '" role="link" tabindex="0" onclick="App.nt.open(\'' + n.id + '\')" onkeydown="if(event.key===\'Enter\')App.nt.open(\'' + n.id + '\')">' +
       '<span class="tile ' + (n.read ? "slate" : "") + '">' + ic(icon[n.type] || "bell") + '</span>' +
-      '<div class="grow"><div class="li-t">' + ntText(n, "title") + '</div><div class="li-s">' + ntText(n, "body") + '</div><div class="tiny muted mt-s">' + App.forumAgo(n.createdAt, n.time) + '</div></div>' +
+      '<div class="grow"><div class="li-t">' + ntText(n, "title") + '</div><div class="li-s">' + ntText(n, "body") + '</div><div class="tiny muted mt-s">' + App.forumAgo(n.createdAt, I18N.field(n, "time")) + '</div></div>' +
       (!n.read ? '<span class="badge blue">' + t("nt.new") + '</span>' : "") + (n.link ? '<span class="opt-arrow">' + ic("chevronRight") + '</span>' : '') + '</div>';
     const group = (label, arr) => arr.length ? '<div class="section-head"><h2>' + label + '</h2></div><div class="list">' + arr.map(row).join("") + '</div>' : '';
     return App.pageHead(t("s.notifications"), unread ? fill(t("nt.unreadN"), { n: unread }) : t("nt.allRead"),

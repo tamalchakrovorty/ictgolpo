@@ -62,7 +62,7 @@
     const lbPref = p.leaderboard || "full";
     const card = '<div class="card p pad-l"><div class="row" style="gap:14px"><span class="avatar blue" style="width:64px;height:64px;font-size:26px">' + esc(u.name[0]) + '</span>' +
       '<div class="grow" style="min-width:0"><h3>' + esc(u.name) + '</h3><div class="small muted">' + esc(u.email) + (u.phone ? ' · ' + esc(u.phone) : '') + '</div>' +
-      (isStudent() && p.school ? '<div class="small">' + esc(p.school) + (p.hscYear ? ' · HSC ' + num(p.hscYear) : '') + '</div>' : '<span class="badge blue">' + esc(u.role.replace("_", " ")) + '</span>') + '</div>' +
+      (isStudent() && p.school ? '<div class="small">' + esc(p.school) + (p.hscYear ? ' · HSC ' + num(p.hscYear) : '') + '</div>' : '<span class="badge blue">' + esc(t("role." + u.role)) + '</span>') + '</div>' +
       '<button class="btn btn-outline btn-sm" onclick="App.go(\'settings/profile\')">' + ic("edit") + t("a.edit") + '</button></div>' + statsHtml + '</div>';
     const lang = I18N.getLang() === "bn" ? t("x.bangla") : t("x.english");
     return App.pageHead(t("st.settings"), t("st.sub")) + '<div style="max-width:820px">' + card +
@@ -98,7 +98,7 @@
   };
   const PAGES = {
     profile(u) {
-      const p = u.profile || {}, opt = (arr, cur) => arr.map(x => '<option' + (x === cur ? " selected" : "") + '>' + esc(x) + '</option>').join("");
+      const p = u.profile || {}, opt = (arr, cur) => arr.map(x => '<option value="' + esc(x) + '"' + (x === cur ? " selected" : "") + '>' + esc(arr === DB.boards ? t("bd." + x) : arr === DB.schools ? x : num(x)) + '</option>').join("");
       return App.pageHead(t("st.editProfile"), t("st.editProfileS")) + '<div class="card p pad-l">' +
         field("pf-name", t("auth.name"), u.name, 'autocomplete="name"') +
         field("pf-email", t("auth.email"), u.email, 'type="email" autocomplete="email"') +
@@ -199,7 +199,7 @@
     const s = DB.settings;
     const chan = (icon, title, sub, href) => '<a class="li clickable" style="text-decoration:none;color:inherit" href="' + href + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '><span class="tile sm teal">' + ic(icon) + '</span><div class="grow"><div class="li-t">' + title + '</div><div class="li-s">' + esc(sub) + '</div></div><span class="opt-arrow">' + ic("chevronRight") + '</span></a>';
     return App.pageHead(t("s.support"), t("hp.sub")) +
-      '<div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start" id="help-lay"><div>' +
+      '<div class="grid split-view" id="help-lay"><div>' +
       '<div class="card p pad-l"><div class="field" style="margin:0"><label class="label" for="hp-q">' + t("hp.search") + '</label><input class="input" id="hp-q" type="search" placeholder="' + esc(t("hp.searchPh")) + '" oninput="App.acct.faq(this.value)"></div>' +
         '<div class="row wrap mt" style="gap:6px" role="group" aria-label="' + esc(t("hp.cats")) + '">' + ["all"].concat(FAQ_CATS).map(c => '<button class="chip' + (helpCat === c ? " on" : "") + '" aria-pressed="' + (helpCat === c) + '" onclick="App.acct.cat(\'' + c + '\')">' + t("hp.c_" + c) + '</button>').join("") + '</div>' +
         '<div class="stack mt" id="faq-list">' + faqs.map(f => '<details class="card p faq-item" data-cat="' + f.c + '" data-s="' + esc((f.q + " " + f.a).toLowerCase()) + '"' + (helpCat === "all" || helpCat === f.c ? "" : " hidden") + '>' +
@@ -222,7 +222,7 @@
         chan("message", t("hp.wa"), s.supportWhatsApp, "https://wa.me/" + String(s.supportWhatsApp).replace(/\D/g, "")) +
         chan("mail", t("hp.email"), s.supportEmail, "mailto:" + s.supportEmail) +
         chan("globe", t("hp.fb"), s.supportFacebook, "https://" + s.supportFacebook) + '</div>' +
-        '<div class="small muted mt">' + ic("clock") + ' ' + esc(s.supportHours) + '</div></div>' +
+        '<div class="small muted mt">' + ic("clock") + ' ' + esc(I18N.hours(s.supportHours)) + '</div></div>' +
       '<div class="card p mt"><h3>' + t("hp.quick") + '</h3><div class="list mt-s">' +
         row("card", t("hp.qPay"), t("hp.qPayS"), "App.go('payments')") +
         row("chart", t("hp.qRes"), t("hp.qResS"), "App.go('results')") +

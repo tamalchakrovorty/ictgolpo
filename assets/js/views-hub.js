@@ -372,7 +372,7 @@
 
     const head = App.pageHead(t("d.hello") + ", " + esc(u.name.split(" ")[0]) + " 👋", new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }));
     const hero = '<div class="glass on-grad pad-l dash-hero" style="background:var(--scrim),radial-gradient(circle at 92% 0,rgba(255,255,255,.20),transparent 45%),var(--grad);color:#fff;margin-bottom:18px;position:relative;overflow:hidden">' +
-      '<span class="badge" style="background:rgba(255,255,255,.22);color:#fff">' + esc(b.name || "") + '</span>' +
+      '<span class="badge" style="background:rgba(255,255,255,.22);color:#fff">' + esc(I18N.field(b, "name")) + '</span>' +
       '<h2 class="dh-title">' + esc(I18N.field(c)) + '</h2>' +
       '<p class="dh-sub">' + (u.streak ? fill(t("dh.streakLine"), { n: u.streak }) : t("dh.startStreak")) + '</p>' +
       '<div class="dh-prog-wrap"><div class="between small" style="color:#fff"><span>' + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) + '</span><b>' + num(S.pct) + '%</b></div>' +
@@ -512,16 +512,16 @@
     let hero = "";
     if (first) {
       const opens = joinOpensAt(first), canJoin = Date.now() >= opens, on = reminded(first), ch = App.chapter(first.chapter);
-      hero = '<div class="card p pad-l mb on-grad" style="background:var(--scrim),radial-gradient(circle at 90% 0,rgba(255,255,255,.2),transparent 45%),var(--grad);color:#fff;border:0;box-shadow:0 18px 40px rgba(35,66,150,.32)">' +
-        '<span class="badge" style="background:rgba(255,255,255,.22);color:#fff">' + t(canJoin ? "lv.liveNow" : "lv.upNext") + '</span>' +
-        '<h2 style="color:#fff;margin-top:10px">' + esc(first.title) + '</h2>' +
-        '<p style="color:rgba(255,255,255,.9)">' + fmtDay(first.date) + ' · ' + fmtTime(first.date) + ' · ' + num(first.duration) + ' ' + t("cl.min") + ' · ' + esc(first.instructor) + (ch ? ' · ' + t("cl.ch") + ' ' + num(ch.n) : '') + '</p>' +
-        '<div class="row wrap" style="gap:10px">' +
-          (canJoin ? '<button class="btn" style="background:#fff;color:#3563E9" onclick="App.live.join(\'' + first.id + '\')">' + t("lv.join") + ' ' + ic("arrowRight") + '</button>'
-            : '<button class="btn" style="background:rgba(255,255,255,.85);color:#3563E9" aria-disabled="true" onclick="App.live.join(\'' + first.id + '\')">' + ic("lock") + fill(t("lv.joinOpens"), { time: fmtDay(first.date) + ', ' + fmtTime(new Date(opens).toISOString()) }) + '</button>') +
-          '<button class="btn btn-outline" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)" aria-pressed="' + on + '" onclick="App.live.remind(\'' + first.id + '\')">' + ic(on ? "check" : "bell") + t(on ? "cl.remindOn" : "cl.remind") + '</button>' +
-          '<button class="btn btn-outline" style="background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)" onclick="App.live.doubt(\'' + first.id + '\')">' + ic("message") + t("lv.doubt") + '</button></div>' +
-        '<p class="small mt" style="color:rgba(255,255,255,.85)">' + t("lv.joinNote") + '</p></div>';
+      hero = '<div class="card p pad-l mb live-next">' +
+        '<span class="badge">' + t(canJoin ? "lv.liveNow" : "lv.upNext") + '</span>' +
+        '<h2>' + esc(I18N.field(first)) + '</h2>' +
+        '<p>' + fmtDay(first.date) + ' · ' + fmtTime(first.date) + ' · ' + num(first.duration) + ' ' + t("cl.min") + ' · ' + esc(first.instructor) + (ch ? ' · ' + t("cl.ch") + ' ' + num(ch.n) : '') + '</p>' +
+        '<div class="row wrap mt">' +
+          (canJoin ? '<button class="btn btn-primary" onclick="App.live.join(\'' + first.id + '\')">' + t("lv.join") + ' ' + ic("arrowRight") + '</button>'
+            : '<button class="btn btn-primary" aria-disabled="true" onclick="App.live.join(\'' + first.id + '\')">' + ic("lock") + fill(t("lv.joinOpens"), { time: fmtDay(first.date) + ', ' + fmtTime(new Date(opens).toISOString()) }) + '</button>') +
+          '<button class="btn btn-outline" aria-pressed="' + on + '" onclick="App.live.remind(\'' + first.id + '\')">' + ic(on ? "check" : "bell") + t(on ? "cl.remindOn" : "cl.remind") + '</button>' +
+          '<button class="btn btn-outline" onclick="App.live.doubt(\'' + first.id + '\')">' + ic("message") + t("lv.doubt") + '</button></div>' +
+        '<p class="small mt">' + t("lv.joinNote") + '</p></div>';
     } else hero = '<div class="card p pad-l mb">' + App.empty(t("cl.noLive")) + '</div>';
     const coming = up.slice(1);
     return head + hero +

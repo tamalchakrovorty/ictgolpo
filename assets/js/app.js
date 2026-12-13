@@ -364,10 +364,10 @@
         if (el) el.textContent = nn(("0" + vals[k]).slice(-2));
       });
       if (label) label.textContent = t(closed ? "b.closed" : "b.enrollCloses");
-      if (closed) App.stopCountdown();
+      if (closed) { App.stopCountdown(); App.render(); }
     }
-    paint();
     App._hdTimer = setInterval(paint, 1000);
+    paint();
   };
 
   /* ---------------------- Course page sticky CTA (mobile) ---------------------- */
@@ -549,7 +549,7 @@
       '<span class="hide" style="display:none"></span></button>' +
       '<div class="dropdown" id="userdd">' +
       '<div style="padding:8px 12px"><b style="font-size:13.5px">' + (u ? u.name : "") + '</b><div class="tiny muted">' + (u ? u.email : "") + '</div>' +
-      '<span class="badge blue" style="margin-top:6px">' + (u ? u.role.replace("_", " ") : "") + '</span></div><div class="divider" style="margin:6px 0"></div>' +
+      '<span class="badge blue" style="margin-top:6px">' + (u ? t("role." + u.role) : "") + '</span></div><div class="divider" style="margin:6px 0"></div>' +
       '<button onclick="App.openSettings()">' + ic("user") + t("nav.profile") + '</button>' +
       '<button onclick="App.go(\'notifications\')">' + ic("bell") + t("s.notifications") + '</button>' +
       '<div class="divider" style="margin:6px 0"></div>' +
@@ -619,7 +619,7 @@
     return backdrop +
       '<aside class="m-drawer" id="m-drawer" role="dialog" aria-modal="true" aria-label="' + t("md.title") + '" aria-hidden="true">' +
         '<div class="md-head"><button class="md-user" onclick="App.closeDrawer(true);App.go(\'profile\')" aria-label="' + t("nav.profile") + '">' +
-          '<span class="avatar">' + (u.name || "?")[0] + '</span><span class="md-who"><b>' + u.name + '</b><small>' + u.email + '</small><small class="md-sub">' + u.role.replace("_", " ") + '</small></span></button>' +
+          '<span class="avatar">' + (u.name || "?")[0] + '</span><span class="md-who"><b>' + u.name + '</b><small>' + u.email + '</small><small class="md-sub">' + t("role." + u.role) + '</small></span></button>' +
           closeBtn + '</div>' +
         '<nav class="md-list" aria-label="' + t("md.title") + '">' + list + '</nav>' +
         '<div class="md-foot">' + prefs +
@@ -631,7 +631,7 @@
   const SETTINGS_ROUTES = ["profile", "settings", "notification-settings"];
   function studentDrawer(u, route, key, counts, n, prefs, logout, closeBtn) {
     const en = App.myEnrollments()[0], b = en && DB.batches.find(x => x.id === en.batchId), c = en && App.course(en.courseId);
-    const sub = c ? (c.code || c.title) + (b ? " · " + b.name : "") : t("md.noCourse");
+    const sub = c ? (c.code || c.title) + (b ? " · " + I18N.field(b, "name") : "") : t("md.noCourse");
     const hash = String(location.hash || "").replace(/^#\/?/, "");
     /* ☰ always opens the main menu; the Settings panel opens only when asked for (Settings row, header,
        avatar → Profile, "← Settings" on settings pages). On a settings page the Settings row is highlighted. */
@@ -946,7 +946,7 @@
       '<div class="foot-brandcol">' +
       '<a class="foot-brand" onclick="App.go(\'home\')">' + brand() + '</a>' +
       '<div class="foot-chips">' +
-      (s.supportHours ? '<span class="foot-chip">' + ic("clock") + s.supportHours + '</span>' : '') +
+      (s.supportHours ? '<span class="foot-chip">' + ic("clock") + I18N.hours(s.supportHours) + '</span>' : '') +
       '</div></div>' +
       col(t("ft.explore"), [["home", "nav.home"], ["courses", "nav.courses"]]) +
       col(t("ft.support"), [["faq", "nav.faq"], ["contact", "nav.contact"]]) +
@@ -963,15 +963,15 @@
   }
 
   function authLayout(route, body) {
-    return '<div style="min-height:100dvh;display:flex;flex-direction:column">' +
-      '<div class="row" style="padding:20px 26px;justify-content:space-between">' +
+    return '<div class="auth-shell">' +
+      '<div class="row auth-bar">' +
       '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="App.go(\'home\')">' + brand(true) + '</a>' +
       '<div class="row" style="gap:8px">' +
       '<button class="btn-icon" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')">' + ic("translate") + '</button>' +
       '<button class="btn-icon" title="' + t("x.theme") + '" onclick="App.toggleTheme()">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
       '</div></div>' +
-      '<div class="grow" style="display:grid;place-items:center;padding:10px 26px 46px">' +
-      '<div style="width:min(430px,100%)">' + body + '</div></div></div>';
+      '<div class="grow auth-body">' +
+      '<div class="auth-panel">' + body + '</div></div></div>';
   }
 
   /* ---------------------- Render ---------------------- */

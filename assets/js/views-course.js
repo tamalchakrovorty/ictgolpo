@@ -184,8 +184,8 @@
   }
   const ordered = cid => courseLessons(cid).filter(lessonOpen);
   const enrolledIn = cid => App.myEnrollments().some(e => e.courseId === cid);
-  const lessonQs = l => DB.questions.filter(q => q.lessonId === l.id && q.type === "MCQ").slice(0, 5);
-  const lessonCq = l => DB.cqQuestions.find(c => c.lessonId === l.id);
+  const lessonQs = l => DB.questions.filter(q => q.lessonId === l.id && q.type === "MCQ").slice(0, 5).map(I18N.question);
+  const lessonCq = l => I18N.question(DB.cqQuestions.find(c => c.lessonId === l.id));
   const threadsOf = l => DB.threads.filter(th => th.lessonId === l.id).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
   const teacherOf = cid => { const c = App.course(cid) || {}; return DB.users.find(u => u.role === "TEACHER" && u.name === c.instructor) || DB.users.find(u => u.role === "TEACHER"); };
   const nextLive = cid => DB.liveClasses.filter(x => x.courseId === cid && x.status === "upcoming" && new Date(x.date).getTime() + (x.duration || 60) * 60e3 > Date.now())
@@ -251,12 +251,67 @@
       kids.push(pid + " 0 R");
     });
     objs[2] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pages.length + " >>";
+    return serializePdf(objs);
+  }
+  function serializePdf(objs) {
     let out = "%PDF-1.4\n"; const off = [];
     for (let i = 1; i < objs.length; i++) { off[i] = out.length; out += i + " 0 obj\n" + objs[i] + "\nendobj\n"; }
     const x = out.length;
     out += "xref\n0 " + objs.length + "\n0000000000 65535 f \n" + off.slice(1).map(o => ("000000000" + o).slice(-10) + " 00000 n \n").join("");
     out += "trailer\n<< /Size " + objs.length + " /Root 1 0 R >>\nstartxref\n" + x + "\n%%EOF";
     return out;
+  }
+
+  // PDF's standard Helvetica cannot shape Bengali conjuncts. Render with the
+  // browser's local Bengali font, one A4 page at a time, at 144 dpi.
+  async function bengaliPdf(lines) {
+    await Promise.all([400, 700].map(weight => document.fonts.load(weight + ' 16px "Noto Sans Bengali"', "প্রশ্ন")));
+    const canvas = document.createElement("canvas");
+    canvas.width = 1190;
+    canvas.height = 1684;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(2, 2);
+    const objects = [null, "<< /Type /Catalog /Pages 2 0 R >>", null], kids = [];
+    let y;
+    function clear() {
+      ctx.fillStyle = "white";
+      ctx.fillRect(0, 0, 595, 842);
+      ctx.fillStyle = "#172038";
+      y = 56;
+    }
+    function finish() {
+      ctx.save();
+      ctx.font = '10px "Noto Sans Bengali", sans-serif';
+      ctx.fillText("ICT GOLPO · " + num(kids.length + 1), 50, 810);
+      ctx.restore();
+      const jpeg = atob(canvas.toDataURL("image/jpeg", .94).split(",")[1]);
+      const id = objects.length, draw = "q 595 0 0 842 0 0 cm /PageImage Do Q";
+      kids.push(id + " 0 R");
+      objects.push(
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /PageImage ${id + 2} 0 R >> >> /Contents ${id + 1} 0 R >>`,
+        `<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`,
+        `<< /Type /XObject /Subtype /Image /Width 1190 /Height 1684 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n${jpeg}\nendstream`
+      );
+    }
+    clear();
+    for (const { text, size, bold, gap } of lines) {
+      ctx.font = `${bold ? 700 : 400} ${size}px "Noto Sans Bengali", sans-serif`;
+      y += gap || 0;
+      const write = line => {
+        if (y + size > 785) { finish(); clear(); }
+        ctx.fillText(line, 50, y, 495);
+        y += size * 1.65;
+      };
+      let line = "";
+      for (const word of text.split(/\s+/)) {
+        if (line && ctx.measureText(line + " " + word).width > 495) { write(line); line = ""; }
+        line += (line ? " " : "") + word;
+      }
+      if (line) write(line);
+    }
+    finish();
+    objects[2] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${kids.length} >>`;
+    return Uint8Array.from(serializePdf(objects), c => c.charCodeAt(0));
   }
 
   /* ======================= course page ======================= */
@@ -318,10 +373,10 @@
         (S.togo > 0 ? '<span class="badge gray">' + num(S.togo) + ' ' + t("cl.pToGo") + '</span>' : '') + '</div></div></div>' +
       (curL ? '<button class="cl-cont mt" onclick="App.go(\'lesson/' + curL.id + '\')"><span class="pl">' + I.play + '</span><span class="grow">' +
           '<small>' + (curP && curP.pos > 0 ? t("cl.continueWhere") : t("cl.nextLesson")) + ' · ' + t("cl.ch") + ' ' + num(curCh.n) + '.' + num(curL.n) + '</small>' +
-          '<b>' + esc(curL.title) + '</b>' + (curP && curP.pos > 0 ? '<small>' + fill(t("cl.minLeft"), { n: minLeft(curL, curP) }) + '</small>' : '') + '</span>' + ic("chevronRight") + '</button>'
+          '<b>' + esc(I18N.field(curL)) + '</b>' + (curP && curP.pos > 0 ? '<small>' + fill(t("cl.minLeft"), { n: minLeft(curL, curP) }) + '</small>' : '') + '</span>' + ic("chevronRight") + '</button>'
         : '<div class="notice ok mt">' + ic("checkCircle") + ' ' + t("cl.allDone") + '</div>') +
       (curCh ? '<button class="btn btn-outline btn-block btn-sm mt" onclick="App.cl.pdf(\'' + curCh.id + '\')">' + ic("download") + fill(t("cl.pdfCh"), { n: curCh.n }) + '</button>' : '') +
-      '<div class="small muted mt-s">' + (batch ? esc(batch.name) + ' · ' : '') + t("cl.accessNote") + '</div></div>';
+      '<div class="small muted mt-s">' + (batch ? esc(I18N.field(batch, "name")) + ' · ' : '') + t("cl.accessNote") + '</div></div>';
 
     const list = chs.map(ch => {
       const ls = lessonsOf(ch.id), rows = ls.filter(l => show(st[l.id]));
@@ -342,8 +397,8 @@
     return crs(backBtn("my-courses", t("s.myCourses")) +
       App.pageHead(esc(I18N.field(c)), App.isMobile()
         /* phones: no hero card — progress lives in the subtitle; Continue + notes are in the open chapter */
-        ? (batch ? esc(batch.name) + ' · ' : '') + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) + ' · <b class="cl-subpct">' + num(S.pct) + '%</b>'
-        : batch ? esc(batch.name) + ' · ' + fill(t("cl.chCount"), { n: chs.length }) : fill(t("cl.chCount"), { n: chs.length })) +
+        ? (batch ? esc(I18N.field(batch, "name")) + ' · ' : '') + fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) + ' · <b class="cl-subpct">' + num(S.pct) + '%</b>'
+        : batch ? esc(I18N.field(batch, "name")) + ' · ' + fill(t("cl.chCount"), { n: chs.length }) : fill(t("cl.chCount"), { n: chs.length })) +
       '<div class="cl-layout">' + (App.isMobile() ? '' : '<aside class="cl-side">' + side + '</aside>') + '<div>' +
       '<div class="row wrap" role="group" aria-label="' + esc(t("cl.show")) + '" style="gap:8px">' +
       [["all", "cl.fAll"], ["todo", "cl.fTodo"], ["done", "cl.fDone"]].map(x => '<button class="chip' + (clFilter === x[0] ? " on" : "") + '" aria-pressed="' + (clFilter === x[0]) + '" onclick="App.cl.filter(\'' + x[0] + '\')">' + t(x[1]) + ' · ' + num(cnt[x[0]]) + '</button>').join("") + '</div>' +
@@ -405,7 +460,7 @@
   function exploreSlider() {
     const list = DB.courses.filter(c => c.status === "published");
     const slide = (c, i) => { const mine = enrolledIn(c.id);
-      return '<div class="card crs-slide clickable" role="group" aria-roledescription="slide" aria-label="' + esc((i + 1) + " / " + list.length + " · " + c.title) + '" tabindex="0" ' +
+      return '<div class="card crs-slide clickable" role="group" aria-roledescription="slide" aria-label="' + esc((i + 1) + " / " + list.length + " · " + I18N.field(c)) + '" tabindex="0" ' +
         'onclick="App.go(\'' + (mine ? 'chapters/' : 'course/') + c.id + '\')" onkeydown="if(event.key===\'Enter\')this.click()">' +
         '<div class="crs-ban">' + App.art(c.id === "c1" ? "courses" : "lessons") + '' +
           '<span class="crs-ban-tag">' + esc(c.duration) + '</span></div>' +
@@ -528,7 +583,7 @@
       return '<div class="li clickable" style="align-items:flex-start;flex-direction:column;gap:6px" onclick="App.go(\'qa-thread/' + th.id + '\')">' +
         '<div class="between" style="width:100%"><span class="small muted"><b>' + (mine ? t("cl.you") : esc(th.author)) + '</b> · ' + esc(App.forumAgo(th.createdAt, th.time)) + '</span>' +
         '<span class="badge ' + (ans ? "green" : "amber") + '">' + t(ans ? "cl.answered" : "cl.waiting") + '</span></div>' +
-        '<div class="li-t">' + esc(th.title) + '</div>' +
+        '<div class="li-t">' + esc(I18N.field(th)) + '</div>' +
         (ans ? '<div class="notice ok small" style="width:100%"><b>' + fill(t("cl.tutorAns"), { name: ans.author }) + '</b><br>' + esc(ans.text) + '</div>'
           : '<div class="small muted">' + t("cl.waitingNote") + '</div>') + '</div>';
     }).join("") + '</div>' : '<p class="muted mt">' + t("cl.noQs") + '</p>';
@@ -599,7 +654,7 @@
           '<button class="btn-icon lesson-list-btn" onclick="App.student.toggleLessonDrawer()" aria-label="' + esc(t("s.lessonList")) + '" aria-expanded="false" aria-controls="lesson-drawer">' + ic("list") + '</button>' +
         '</div></div>' +
       '<h1 class="page-title mt-s">' + esc(I18N.field(l)) + '</h1>' +
-      '<div class="grid lesson-grid" style="grid-template-columns:1.6fr 1fr;align-items:start">' +
+      '<div class="grid lesson-grid split-view" style="--split:1.6fr">' +
       '<div>' + playerHtml(l, ch) +
         '<div class="between wrap mt" style="gap:10px"><span class="small muted">' + num(l.minutes) + ' ' + t("cl.minVideo") + ' · ' + t("cl.notes") + (qn ? ' · ' + num(qn) + ' MCQ' : '') + '</span>' +
         '<button class="btn btn-sm ' + (done ? "btn-primary" : "btn-outline") + '" id="done-btn" aria-pressed="' + done + '" onclick="App.cl.done(\'' + l.id + '\')">' + ic("check") + t(done ? "cl.stDone" : "cl.markDone") + '</button></div>' +
@@ -662,21 +717,26 @@
       clJust = clOpenSet[id] ? id : null;
       App.render();
     },
-    pdf(chid) {
+    async pdf(chid) {
       const ch = App.chapter(chid); if (!ch) return;
       const c = App.course(ch.courseId) || {};
-      const lines = [{ text: "ICT GOLPO", size: 10, bold: true }, { text: c.title || "", size: 10 },
-        { text: "Chapter " + ch.n + ": " + ch.title, size: 18, bold: true, gap: 14 }, { text: "Chapter notes", size: 12, gap: 2 }];
+      const bengali = bn();
+      const lines = [{ text: "ICT GOLPO", size: 10, bold: true }, { text: I18N.field(c), size: 10 },
+        { text: t("cl.chapter") + " " + num(ch.n) + ": " + I18N.field(ch), size: 18, bold: true, gap: 14 },
+        { text: t("cl.notes"), size: 12, gap: 2 }];
       lessonsOf(chid).forEach(l => {
-        lines.push({ text: "Lesson " + l.n + ". " + l.title + " (" + l.minutes + " min)", size: 13, bold: true, gap: 16 });
+        lines.push({ text: t("s.lesson") + " " + num(l.n) + ". " + I18N.field(l) + " (" + num(l.minutes) + " " + t("cl.min") + ")", size: 13, bold: true, gap: 16 });
         const n = NOTES[l.id];
-        if (n) n.en.split(/<\/(?:h3|p|div)>/).map(s => ascii(s)).filter(Boolean).forEach(s => lines.push({ text: s, size: 11, gap: 3 }));
-        else lines.push({ text: "Notes for this lesson are being written. Watch the video and try the practice questions.", size: 11, gap: 3 });
-        DB.questions.filter(q => q.lessonId === l.id).slice(0, 2).forEach((q, i) => {
-          lines.push({ text: "Practice " + (i + 1) + ": " + q.text + "  Answer: " + q.options[q.correct] + ". " + q.explanation, size: 10, gap: 3 });
+        if (n) {
+          const content = document.createElement("div");
+          content.innerHTML = n[bengali ? "bn" : "en"];
+          for (const block of content.children) lines.push({ text: block.textContent, size: 11, gap: 3 });
+        } else lines.push({ text: t("cl.pdfPending"), size: 11, gap: 3 });
+        DB.questions.filter(q => q.lessonId === l.id).slice(0, 2).map(I18N.question).forEach((q, i) => {
+          lines.push({ text: t("cl.practice") + " " + num(i + 1) + ": " + q.text + "  " + t("pr.answer") + ": " + q.options[q.correct] + ". " + q.explanation, size: 10, gap: 3 });
         });
       });
-      const blob = new Blob([makePdf(lines)], { type: "application/pdf" });
+      const blob = new Blob([bengali ? await bengaliPdf(lines) : makePdf(lines)], { type: "application/pdf" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = "ICT-GOLPO-Chapter-" + ch.n + "-notes.pdf";
       document.body.appendChild(a); a.click(); a.remove();
@@ -736,12 +796,12 @@
       const box = document.getElementById("rate-box"); if (box && l) box.outerHTML = rateHtml(l);
     },
     report(lid, qid) {
-      const q = qid && DB.questions.find(x => x.id === qid);
+      const q = qid && I18N.question(DB.questions.find(x => x.id === qid));
       const types = qid ? [["answer", "cl.rtAnswer"], ["question", "cl.rtQuestion"], ["typo", "cl.rtTypo"], ["other", "cl.rtOther"]]
         : [["notes", "cl.rtNotes"], ["video", "cl.rtVideo"], ["typo", "cl.rtTypo"], ["other", "cl.rtOther"]];
       App.modal({
         title: t("cl.reportT"), size: "sm",
-        body: '<p class="small muted">' + (q ? fill(t("cl.reportAboutQ"), { q: q.text }) : fill(t("cl.reportAboutL"), { l: (App.lesson(lid) || {}).title || "" })) + ' ' + t("cl.reportCheck") + '</p>' +
+        body: '<p class="small muted">' + (q ? fill(t("cl.reportAboutQ"), { q: q.text }) : fill(t("cl.reportAboutL"), { l: I18N.field(App.lesson(lid)) })) + ' ' + t("cl.reportCheck") + '</p>' +
           '<fieldset class="mt" style="border:0;padding:0;margin:0"><legend class="label">' + t("cl.reportType") + '</legend><div class="stack mt-s">' +
           types.map((x, i) => '<label class="row" style="gap:8px;cursor:pointer"><input type="radio" name="rp-type" value="' + x[0] + '"' + (i === 0 ? " checked" : "") + '> ' + t(x[1]) + '</label>').join("") + '</div></fieldset>' +
           '<div class="field mt"><label class="label" for="rp-text">' + t("cl.reportWhat") + '</label><textarea class="textarea" id="rp-text" rows="3" placeholder="' + esc(t("cl.reportPh")) + '"></textarea>' +
@@ -828,7 +888,7 @@
     const box = el("vp-next"); if (!box) return;
     if (nx && prefs().autonext) {
       VP.nextIn = 5;
-      const draw = () => { box.innerHTML = '<div><small>' + t("cl.nextL") + '</small><div class="li-t" style="color:#fff;font-size:16px;margin:4px 0 10px">' + esc(nx.title) + '</div>' +
+      const draw = () => { box.innerHTML = '<div><small>' + t("cl.nextL") + '</small><div class="li-t" style="color:#fff;font-size:16px;margin:4px 0 10px">' + esc(I18N.field(nx)) + '</div>' +
         '<div class="small" aria-live="polite">' + fill(t("vp.nextIn"), { n: VP.nextIn }) + '</div><div class="row mt-s" style="gap:8px;justify-content:center">' +
         '<button class="btn btn-primary btn-sm" onclick="App.vp.nextNow()">' + t("vp.playNow") + '</button><button class="btn btn-outline btn-sm" onclick="App.vp.cancelNext()">' + t("a.cancel") + '</button></div></div>'; };
       draw(); box.hidden = false;

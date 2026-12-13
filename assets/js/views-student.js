@@ -32,7 +32,7 @@
     return '<div class="card p hover clickable" onclick="App.go(\'course/' + c.id + '\')">' +
       '<div class="between"><span class="badge blue">' + c.duration + '</span>' +
       '<span class="small" style="color:var(--amber);font-weight:800">★ ' + c.rating + '</span></div>' +
-      '<h3 class="mt">' + c.title + '</h3><p class="small">' + c.tagline + '</p>' +
+      '<h3 class="mt">' + I18N.field(c) + '</h3><p class="small">' + I18N.field(c, "tagline") + '</p>' +
       '<div class="between mt"><b>৳' + num(c.price) + '</b>' +
       '<span class="small muted">' + num(c.students) + '+ ' + t("c.students") + '</span></div></div>';
   }
@@ -82,7 +82,7 @@
           flowStep("next", t("d.stepAccess"), t("d.stepAccessS")) +
         '</div></div>' +
         '<div class="card p"><h3>' + t("d.payDetails") + '</h3>' +
-          '<div class="between small mt"><span class="muted">' + t("c.course") + '</span><b style="text-align:right;max-width:60%">' + (c.title || "") + '</b></div>' +
+          '<div class="between small mt"><span class="muted">' + t("c.course") + '</span><b style="text-align:right;max-width:60%">' + (I18N.field(c) || "") + '</b></div>' +
           '<div class="between small mt-s"><span class="muted">' + t("e.method") + '</span><b>' + App.pay.methodName(pay.method) + '</b></div>' +
           '<div class="between small mt-s"><span class="muted">' + t("e.amount") + '</span><b>৳' + num(pay.amount) + '</b></div>' +
           '<div class="between small mt-s"><span class="muted">' + t("e.trx") + '</span><b>' + pay.trxId + '</b></div>' +
@@ -191,14 +191,14 @@
     const esc = value => String(value || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     const selected = list.find(c => c.id === cur);
     const group = (courses, label) => courses.length ? '<div class="cf-group"><div class="cf-group-label">' + esc(label) + '</div>' +
-      courses.map(c => '<button type="button" class="cf-option" data-course-id="' + esc(c.id) + '" data-search="' + esc(c.title + ' ' + (c.code || '')) + '" aria-pressed="' + (c.id === cur) + '" onclick="App.student.pickCourse(this.dataset.courseId)">' +
+      courses.map(c => '<button type="button" class="cf-option" data-course-id="' + esc(c.id) + '" data-search="' + esc(c.title + ' ' + I18N.field(c) + ' ' + (c.code || '')) + '" aria-pressed="' + (c.id === cur) + '" onclick="App.student.pickCourse(this.dataset.courseId)">' +
         '<span>' + esc(I18N.field(c)) + '</span>' + (c.id === cur ? ic("check") : '') + '</button>').join("") + '</div>' : '';
     return '<div class="course-filter">' +
       '<span class="cf-ico" aria-hidden="true">' + ic("book") + '</span>' +
       '<span class="cf-label">' + t("p.course") + '</span>' +
       '<div class="cf-picker">' +
-      '<button type="button" id="pc-course" class="cf-trigger" aria-label="' + esc(t("p.course") + ': ' + (selected ? selected.title : t("p.course"))) + '" aria-expanded="false" aria-controls="pc-course-panel" onclick="App.student.toggleCourseFilter()" onkeydown="App.student.courseTriggerKey(event)">' +
-      '<span>' + esc(selected ? selected.title : t("p.course")) + '</span>' + ic("chevronDown") + '</button>' +
+      '<button type="button" id="pc-course" class="cf-trigger" aria-label="' + esc(t("p.course") + ': ' + (selected ? I18N.field(selected) : t("p.course"))) + '" aria-expanded="false" aria-controls="pc-course-panel" onclick="App.student.toggleCourseFilter()" onkeydown="App.student.courseTriggerKey(event)">' +
+      '<span>' + esc(selected ? I18N.field(selected) : t("p.course")) + '</span>' + ic("chevronDown") + '</button>' +
       '<div class="cf-panel" id="pc-course-panel" hidden>' +
       '<div class="cf-search">' + ic("search") + '<input id="pc-course-search" type="search" autocomplete="off" aria-label="' + esc(t("p.searchCourse")) + '" placeholder="' + esc(t("p.searchCourse")) + '" oninput="App.student.filterCourses(this.value)"></div>' +
       '<div class="cf-options">' + group(mine, t("p.myCourses")) + group(rest, t(mine.length ? "p.otherCourses" : "p.myCourses")) + '</div>' +
@@ -238,7 +238,7 @@
         return '<div class="li ' + (off ? "" : "clickable") + '" style="' + (off ? "opacity:.55" : "") + '" ' +
           (off ? "" : 'onclick="App.go(\'practice-set/' + section + '/' + m + '/' + ch.id + '\')"') + '>' +
           '<span class="tile ' + (off ? "slate" : "") + '">' + num(ch.n) + '</span>' +
-          '<div class="grow"><div class="li-t">' + ch.title + '</div><div class="li-s">' + num(ch.lessons) + ' ' + t("p.lessons") + '</div></div>' +
+          '<div class="grow"><div class="li-t">' + I18N.field(ch) + '</div><div class="li-s">' + num(ch.lessons) + ' ' + t("p.lessons") + '</div></div>' +
           '<span class="badge ' + (off ? "gray" : "blue") + '">' + qCount(n) + '</span>' +
           (off ? "" : '<span class="opt-arrow">' + ic("chevronRight") + '</span>') + '</div>';
       }).join("") + '</div>' : emptySet());
@@ -255,9 +255,9 @@
     const qs = pq.set;
     if (!qs.length) return backBar("practice") + emptySet();
     if (pq.i >= qs.length) pq.i = 0;
-    const q = qs[pq.i]; pq.answered = false;
+    const q = I18N.question(qs[pq.i]); pq.answered = false;
     return backBar("practice") +
-      App.pageHead(modeTitle(section, m), (App.chapter(chapter) || {}).title || t("p.subBook"), courseFilter(), "cf-host") +
+      App.pageHead(modeTitle(section, m), I18N.field(App.chapter(chapter)) || t("p.subBook"), courseFilter(), "cf-host") +
       '<div class="between mb-s"><b>' + t("ex.question") + ' ' + num(pq.i + 1) + ' / ' + num(qs.length) + '</b><span class="small muted">' + t("p.score") + ' ' + num(pq.score) + '</span></div>' +
       '<div class="progress mb"><i style="width:' + (pq.i / qs.length * 100) + '%"></i></div>' +
       '<div class="card p pad-l"><h2>' + q.text + '</h2>' +
@@ -281,17 +281,17 @@
   function cqRunner(section, m, chapter) {
     const set = pq.set;
     if (!set.length) return backBar("practice") + emptySet();
-    const head = App.pageHead(modeTitle(section, m), (App.chapter(chapter) || {}).title || t("p.subBook"), courseFilter(), "cf-host");
-    return backBar("practice") + head + set.map(cq => {
+    const head = App.pageHead(modeTitle(section, m), I18N.field(App.chapter(chapter)) || t("p.subBook"), courseFilter(), "cf-host");
+    return backBar("practice") + head + set.map(I18N.question).map(cq => {
       const ids = cq.parts.map(pt => cq.id + "-" + pt.k);
       return '<div class="card p pad-l mt">' +
         '<div class="between"><span class="badge blue">' + t("p.cqWord") + ' · ' + num(cq.marks) + ' ' + t("p.marks") + '</span>' +
-        '<span class="tiny muted">' + (App.chapter(cq.chapterId) || {}).title + '</span></div>' +
+        '<span class="tiny muted">' + I18N.field(App.chapter(cq.chapterId)) + '</span></div>' +
         '<p class="mt" style="color:var(--ink-2);font-size:14.5px">' + cq.stem + '</p>' +
         '<div class="stack mt">' + cq.parts.map(pt => '<div class="cq-part"><b>' + pt.k + '</b><div class="grow">' + pt.text +
           '<div class="tiny muted">' + num(pt.marks) + ' ' + t("p.marks") + '</div>' +
           '<div class="tiny mt-s muted" id="cq-' + cq.id + '-' + pt.k + '" hidden>' + pt.model + '</div></div></div>').join("") + '</div>' +
-        '<div class="row mt"><button class="btn btn-outline" onclick="App.student.toggleModels(' + JSON.stringify(ids) + ')">' + t("p.showModel") + '</button>' +
+        '<div class="row mt"><button class="btn btn-outline" onclick="App.student.toggleModels(' + JSON.stringify(ids).replace(/"/g, "&quot;") + ')">' + t("p.showModel") + '</button>' +
         '<button class="btn btn-primary" onclick="App.student.selfCheck(' + JSON.stringify(ids).replace(/"/g, "&quot;") + ')">' + t("p.selfCheck") + '</button></div></div>';
     }).join("");
   }
@@ -308,7 +308,7 @@
         ["easy", "medium", "hard"].map(d => chip(exDiff === d, t("cl.d_" + d), base.filter(q => q.difficulty === d && (!exBoard || q.src === "board")).length, "App.student.exFilter(\'d\',\'" + d + "\')")).join("") +
         chip(exBoard, t("qb.srcBoard"), base.filter(q => q.src === "board" && (!exDiff || q.difficulty === exDiff)).length, "App.student.exFilter(\'b\')") + '</div>' +
       (rows.length ? '<div class="table-wrap"><table class="data"><thead><tr><th>' + t("ex.question") + '</th><th>' + t("cl.chapter") + '</th><th>' + t("pr.difficulty") + '</th><th>' + t("su.board") + '</th></tr></thead><tbody>' +
-        rows.map(q => '<tr><td>' + esc(q.text) + '</td><td>' + esc((App.chapter(q.chapterId) || {}).title || "") + '</td><td><span class="badge ' + (q.difficulty === "easy" ? "green" : q.difficulty === "medium" ? "amber" : "red") + '">' + t("cl.d_" + q.difficulty) + '</span></td><td>' +
+        rows.map(I18N.question).map(q => '<tr><td>' + esc(q.text) + '</td><td>' + esc(I18N.field(App.chapter(q.chapterId))) + '</td><td><span class="badge ' + (q.difficulty === "easy" ? "green" : q.difficulty === "medium" ? "amber" : "red") + '">' + t("cl.d_" + q.difficulty) + '</span></td><td>' +
           (q.boardName ? t("bd." + q.boardName) + ' ' + num(q.board) : t("qb.srcGolpo")) + '</td></tr>').join("") +
         '</tbody></table></div>' +
         '<div class="row wrap mt" style="gap:8px"><button class="btn btn-primary btn-sm" onclick="App.pr.start(\'ids\',\'' + rows.slice(0, 20).map(q => q.id).join(",") + '\')">' + ic("target") + fill2(t("qb.practise"), Math.min(20, rows.length)) + '</button>' +
@@ -358,11 +358,11 @@
     const bar = (x, tone) => { const l = App.lesson(x.lid) || {}; return '<div class="between small mt"><a style="cursor:pointer;color:inherit" onclick="App.go(\'lesson/' + x.lid + '\')">' + esc(I18N.field(l)) + '</a><b>' + num(x.pct) + '%</b></div><div class="progress thin mt-s"><i class="' + tone + '" style="width:' + x.pct + '%"></i></div>'; };
     return App.pageHead(t("s.score"), t("sc.sub")) +
       '<div class="stat-grid">' + App.stat(t("sc.avg"), avg == null ? "—" : num(avg) + "%", delta == null ? t("sc.oneMore") : (delta >= 0 ? "+" : "") + num(delta) + "% " + t("sc.vsLast"), delta != null && delta >= 0 ? "up" : "") +
-        App.stat(t("sc.bestRank"), bestR ? "#" + num(bestR.rank) : "—", bestR ? esc(((App.exam(bestR.examId) || {}).title || "").split(" · ")[0]) : "") +
+        App.stat(t("sc.bestRank"), bestR ? "#" + num(bestR.rank) : "—", bestR ? esc((I18N.field(App.exam(bestR.examId))).split(" · ")[0]) : "") +
         App.stat(t("sc.taken"), num(DB.results.filter(r => r.studentId === u.id && !r.practice).length), fill2(t("sc.published"), pub.length)) +
         App.stat(t("p.accuracy"), ov.pct == null ? "—" : num(ov.pct) + "%", fill2(t("sc.answers"), ov.n), ov.pct != null && ov.pct >= 70 ? "up" : "") + '</div>' +
       '<div class="card p mt"><h3>' + t("d.weeklyTrend") + '</h3>' + (pub.length ? '<div class="bar-chart mt">' + pub.slice(-6).map((r, i) => { const v = Math.round(r.total / r.maxTotal * 100);
-        return '<div class="b"><small>' + num(v) + '</small><i style="height:' + Math.max(4, v) + '%"></i><small>' + esc(((App.exam(r.examId) || {}).title || "").split(" · ")[0].replace(/^Week\s*/i, "W")) + '</small></div>'; }).join("") + '</div>'
+        return '<div class="b"><small>' + num(v) + '</small><i style="height:' + Math.max(4, v) + '%"></i><small>' + esc((I18N.field(App.exam(r.examId))).split(" · ")[0].replace(/^Week\s*/i, "W")) + '</small></div>'; }).join("") + '</div>'
         : '<p class="small muted mt">' + t("dh.noTrend") + '</p>') + '</div>' +
       '<div class="grid grid-2 mt"><div class="card p"><h3>' + t("sc.strong") + '</h3>' + (strong.length ? strong.map(x => bar(x, "green")).join("") : '<p class="small muted mt-s">' + t("sc.noData") + '</p>') + '</div>' +
       '<div class="card p"><h3>' + t("sc.focus") + '</h3>' + (weak.length ? weak.map(x => bar(x, "amber")).join("") : '<p class="small muted mt-s">' + t("sc.noData") + '</p>') +
@@ -456,7 +456,7 @@
         '<div class="row"><span class="tile ' + QA_TONES[i % QA_TONES.length] + '">' + App.art("courses") + '</span>' +
         '<div class="grow"><b>' + qaEsc(I18N.field(c)) + '</b><div class="tiny muted">' + qaEsc(c.code || "") + (c.level ? ' · ' + qaEsc(c.level) : "") + '</div></div>' +
         (c.id === cur ? '<span class="badge blue">' + t("f.selected") + '</span>' : '') + '</div>' +
-        '<p class="qa-cat-desc">' + qaEsc(c.description || c.tagline || "") + '</p>' +
+        '<p class="qa-cat-desc">' + qaEsc(I18N.field(c, "description") || I18N.field(c, "tagline") || "") + '</p>' +
         '<div class="qa-cat-foot"><span>' + ic("message") + ' ' + num(s.questions) + ' ' + t(s.questions === 1 ? "f.questionOne" : "f.questions") + '</span>' +
         '<span>' + ic("send") + ' ' + num(s.replies) + ' ' + t(s.replies === 1 ? "f.replyOne" : "f.replyMany") + '</span>' +
         '<span class="qa-cat-arrow">' + ic("arrowRight") + '</span></div></div>';
@@ -473,20 +473,20 @@
   function qaSearchHit(th) {
     const ch = App.chapter(th.chapterId);
     return '<button type="button" class="qa-search-hit" onclick="App.qa.openThread(\'' + th.id + '\')">' +
-      '<b>' + qaEsc(th.title) + '</b><span>' + qaEsc((ch ? ch.title + " · " : "") + th.author + " · " + num(qaReplyCount(th.id)) + " " + t("f.replies")) + '</span></button>';
+      '<b>' + qaEsc(I18N.field(th)) + '</b><span>' + qaEsc((ch ? I18N.field(ch) + " · " : "") + th.author + " · " + num(qaReplyCount(th.id)) + " " + t("f.replies")) + '</span></button>';
   }
 
   function qaThreadRow(th) {
     const ch = App.chapter(th.chapterId), ls = th.lessonId ? App.lesson(th.lessonId) : null;
     const n = qaReplyCount(th.id), votes = th.upvotes || 0;
     const status = th.solvedReplyId ? ["f.solved", "green"] : th.status === "answered" ? ["f.answered", "green"] : ["f.waiting", "amber"];
-    const snippet = String(th.body || "").replace(/\s+/g, " ").trim();
+    const snippet = I18N.field(th, "body").replace(/\s+/g, " ").trim();
     return '<div class="li clickable qa-row" onclick="App.go(\'qa-thread/' + th.id + '\')">' +
-      '<span class="tile sm">' + ic("message") + '</span><div class="grow"><div class="li-t qa-row-title">' + qaEsc(th.title) +
+      '<span class="tile sm">' + ic("message") + '</span><div class="grow"><div class="li-t qa-row-title">' + qaEsc(I18N.field(th)) +
         (th.pinned ? ' <span class="badge blue">' + t("f.pinned") + '</span>' : '') +
         (th.locked ? ' <span class="badge gray">' + t("f.locked") + '</span>' : '') + '</div>' +
-      (ls ? '<div class="mt-s"><span class="badge blue" title="' + qaEsc(t("f.lessonTag")) + '">' + ic("play") + ' ' + qaEsc(t("s.lesson") + " " + num((App.chapter(ls.chapterId) || {}).n || "") + "." + num(ls.n) + " · " + ls.title) + '</span></div>' : '') +
-      '<div class="li-s">' + qaEsc((ch ? ch.title : "") + " · " + th.author + " · " + qaAgo(th)) + '</div>' +
+      (ls ? '<div class="mt-s"><span class="badge blue" title="' + qaEsc(t("f.lessonTag")) + '">' + ic("play") + ' ' + qaEsc(t("s.lesson") + " " + num((App.chapter(ls.chapterId) || {}).n || "") + "." + num(ls.n) + " · " + I18N.field(ls)) + '</span></div>' : '') +
+      '<div class="li-s">' + qaEsc((ch ? I18N.field(ch) : "") + " · " + th.author + " · " + qaAgo(th)) + '</div>' +
       (snippet ? '<div class="qa-snippet">' + qaEsc(snippet) + '</div>' : '') + '</div>' +
       '<div class="qa-row-side"><span class="badge ' + status[1] + '">' + t(status[0]) + '</span>' +
       '<div class="qa-row-stats"><span title="' + qaEsc(t("f.votes")) + '">' + ic("star") + ' ' + num(votes) + '</span>' +
@@ -519,7 +519,7 @@
     const chapters = App.chaptersOf(courseId), all = qaThreads(courseId);
     const countOf = cid => all.filter(th => th.chapterId === cid).length;
     const sel = qaChapter ? chapters.find(c => c.id === qaChapter) : null;
-    const label = sel ? (sel.n + ". " + sel.title) : t("f.allChapters");
+    const label = sel ? (num(sel.n) + ". " + I18N.field(sel)) : t("f.allChapters");
     const opt = (id, text, count, on) => '<button type="button" class="cf-option" data-id="' + qaEsc(id) + '" data-search="' + qaEsc(text) + '" aria-pressed="' + on + '" onclick="App.qa.pickChapter(this.dataset.id)">' +
       '<span>' + qaEsc(text) + '</span><span class="qa-chip-n">' + num(count) + '</span>' + (on ? ic("check") : '') + '</button>';
     return '<div class="qa-chapter-picker cf-picker">' +
@@ -528,7 +528,7 @@
       '<div class="cf-panel" id="qch-panel" hidden>' +
         '<div class="cf-search">' + ic("search") + '<input id="qch-search" type="search" autocomplete="off" aria-label="' + qaEsc(t("f.searchChapters")) + '" placeholder="' + qaEsc(t("f.searchChapters")) + '" oninput="App.qa.filterChapters(this.value)"></div>' +
         '<div class="cf-options"><div class="cf-group">' + opt("", t("f.allChapters"), all.length, !qaChapter) +
-          chapters.map(ch => opt(ch.id, ch.n + ". " + ch.title, countOf(ch.id), qaChapter === ch.id)).join("") + '</div></div>' +
+          chapters.map(ch => opt(ch.id, num(ch.n) + ". " + I18N.field(ch), countOf(ch.id), qaChapter === ch.id)).join("") + '</div></div>' +
         '<div class="cf-empty" role="status" hidden>' + t("f.noChaptersFound") + '</div>' +
       '</div></div>';
   }
@@ -565,10 +565,10 @@
     const scoped = qaChapter ? qaThreads(course.id).filter(th => th.chapterId === qaChapter) : qaThreads(course.id);
     const rows = qaFiltered(scoped);
     const askBtn = '<button class="btn btn-primary btn-sm" onclick="App.qa.ask(\'' + course.id + '\', ' + (qaChapter ? "'" + qaChapter + "'" : "null") + ')">' + ic("plus") + t("f.askQuestion") + '</button>';
-    const heading = qaChapter ? (App.chapter(qaChapter) || {}).title : t("f.allQuestions");
+    const heading = qaChapter ? I18N.field(App.chapter(qaChapter)) : t("f.allQuestions");
     return '<div class="qa-page">' +
       '<button class="btn btn-ghost btn-sm" onclick="App.go(\'qa\')">' + ic("arrowLeft") + t("f.backQa") + '</button>' +
-      '<div class="pl-center-head">' + App.pageHead(qaEsc(course.title), num(stats.questions) + ' ' + t(stats.questions === 1 ? "f.questionOne" : "f.questions") + ' · ' +
+      '<div class="pl-center-head">' + App.pageHead(qaEsc(I18N.field(course)), num(stats.questions) + ' ' + t(stats.questions === 1 ? "f.questionOne" : "f.questions") + ' · ' +
         num(stats.replies) + ' ' + t(stats.replies === 1 ? "f.replyOne" : "f.replyMany")) + '</div>' +
       '<div class="qa-ask-row">' + askBtn + '</div>' +
       '<div class="section-head"><h2>' + t("f.chapters") + '</h2></div>' +
@@ -626,7 +626,7 @@
           (accepted ? '<span class="badge green qa-accepted-tag">' + ic("check") + ' ' + t("f.accepted") + '</span>' : '') +
           '<span class="qa-reply-time">' + qaAgo(r) + '</span>' +
         '</div>' +
-        '<p class="qa-reply-text">' + qaEsc(r.text) + '</p>' +
+        '<p class="qa-reply-text">' + qaEsc(I18N.field(r, "text")) + '</p>' +
         '<div class="qa-reply-foot">' + qaVoteBtn("reply", r.id, r) +
           '<button type="button" class="qa-link' + (reported ? " reported" : "") + '" data-report="reply:' + r.id + '" onclick="App.qa.report(\'reply\',\'' + r.id + '\',this)">' + ic("flag") + (reported ? t("f.reportDone") : t("f.report")) + '</button>' +
           (canReply ? '<button type="button" class="qa-link" onclick="App.qa.replyTo(\'' + r.id + '\')">' + ic("arrowRight") + t("f.replyBtn") + '</button>' : '') +
@@ -667,8 +667,8 @@
     const status = th.solvedReplyId ? ["f.solved", "green"] : th.status === "answered" ? ["f.answered", "green"] : ["f.waiting", "amber"];
     return '<div class="qa-thread-page"><button class="btn btn-ghost btn-sm" onclick="App.go(\'' + back + '\')">' + ic("arrowLeft") + backLabel + '</button>' +
       '<div class="qa-crumb mt-s">' +
-        (course ? '<a class="qa-crumb-link" onclick="App.go(\'qa/c/' + cid + '\')">' + qaEsc(course.title) + '</a><span>›</span>' : '') +
-        '<span>' + qaEsc(ch ? ch.title : "") + '</span>' + (ls ? '<span>›</span><span>' + qaEsc(ls.title) + '</span>' : '') + '</div>' +
+        (course ? '<a class="qa-crumb-link" onclick="App.go(\'qa/c/' + cid + '\')">' + qaEsc(I18N.field(course)) + '</a><span>›</span>' : '') +
+        '<span>' + qaEsc(ch ? I18N.field(ch) : "") + '</span>' + (ls ? '<span>›</span><span>' + qaEsc(I18N.field(ls)) + '</span>' : '') + '</div>' +
       '<div class="card p pad-l mt-s qa-thread-card"><div class="between wrap qa-thread-top" style="gap:8px">' +
         '<span class="badge ' + status[1] + '">' + t(status[0]) + '</span>' +
         '<div class="row wrap qa-thread-actions" style="gap:6px">' +
@@ -677,8 +677,8 @@
           (staff ? '<button class="btn btn-outline btn-sm" onclick="App.qa.pin(\'' + th.id + '\')">' + ic("bookmark") + t(th.pinned ? "f.unpin" : "f.pin") + '</button>' +
             '<button class="btn btn-outline btn-sm" onclick="App.qa.lock(\'' + th.id + '\')">' + ic("lock") + t(th.locked ? "f.unlock" : "f.lock") + '</button>' : '') +
         '</div></div>' +
-        '<h2 class="mt qa-thread-title">' + qaEsc(th.title) + '</h2>' +
-        (th.body ? '<p class="qa-thread-body">' + qaEsc(th.body) + '</p>' : "") +
+        '<h2 class="mt qa-thread-title">' + qaEsc(I18N.field(th)) + '</h2>' +
+        (th.body ? '<p class="qa-thread-body">' + qaEsc(I18N.field(th, "body")) + '</p>' : "") +
         '<div class="between wrap qa-post-meta"><div class="row">' +
           '<span class="avatar" style="width:34px;height:34px;font-size:12px">' + qaEsc((th.author || "?")[0]) + '</span>' +
           '<div><b class="small">' + qaEsc(th.author) + '</b><div class="tiny muted">' + qaAgo(th) + '</div></div></div>' +
@@ -704,10 +704,10 @@
     const lessons = chid ? App.lessonsOf(chid) : [];
     const lid = lessons.some(l => l.id === lessonId) ? lessonId : "";
     const opt = (value, label, selected) => '<option value="' + qaEsc(value) + '"' + (selected ? " selected" : "") + '>' + qaEsc(label) + '</option>';
-    const courseOpts = list.map(c => opt(c.id, c.title, c.id === cid)).join("");
-    const chapterOpts = chapters.length ? chapters.map(c => opt(c.id, c.n + ". " + c.title, c.id === chid)).join("")
+    const courseOpts = list.map(c => opt(c.id, I18N.field(c), c.id === cid)).join("");
+    const chapterOpts = chapters.length ? chapters.map(c => opt(c.id, num(c.n) + ". " + I18N.field(c), c.id === chid)).join("")
       : '<option value="">' + t("f.noChapters") + '</option>';
-    const lessonOpts = opt("", t("f.wholeChapter"), lid === "") + lessons.map(l => opt(l.id, l.title, l.id === lid)).join("");
+    const lessonOpts = opt("", t("f.wholeChapter"), lid === "") + lessons.map(l => opt(l.id, I18N.field(l), l.id === lid)).join("");
     return '<div class="grid grid-2" style="gap:12px">' +
       '<div class="field"><label class="label">' + t("f.courseLbl") + '</label><select class="select" id="nk-course" onchange="App.qa.courseChanged()">' + courseOpts + '</select></div>' +
       '<div class="field"><label class="label">' + t("f.chapterLbl") + '</label><select class="select" id="nk-chapter" onchange="App.qa.chapterChanged()">' + chapterOpts + '</select></div></div>' +
@@ -754,7 +754,7 @@
     toggleModels(keys) { keys.forEach(k => { const el = document.getElementById("cq-" + k); if (el) el.hidden = !el.hidden; }); },
     answer(i) {
       if (pq.answered) return; pq.answered = true;
-      const q = pq.set[pq.i];
+      const q = I18N.question(pq.set[pq.i]);
       document.querySelectorAll("#pq-opts .opt").forEach((o, idx) => {
         o.classList.add("disabled");
         if (idx === q.correct) o.classList.add("right");
@@ -774,7 +774,7 @@
         const sc = pq.score, ans = pq.ans || {};
         if (DB.practiceAttempts && Object.keys(ans).length) {
           const parts = pq.key.split("|"), ch = App.chapter(parts[2]);
-          const title = t({ chapter: "p.modeChapter", book: "p.modeBook", "board-chapter": "p.modeBoardChapter", "board-book": "p.modeBoardBook" }[parts[1]] || "p.modeBook") + " " + t("p.mcqWord") + (ch ? " · " + ch.title : "");
+          const title = t({ chapter: "p.modeChapter", book: "p.modeBook", "board-chapter": "p.modeBoardChapter", "board-book": "p.modeBoardBook" }[parts[1]] || "p.modeBook") + " " + t("p.mcqWord") + (ch ? " · " + I18N.field(ch) : "");
           DB.practiceAttempts.unshift({ id: "pa" + Date.now(), userId: me().id, kind: "set", key: pq.key, title, qids: Object.keys(ans), answers: ans, right: sc, total: Object.keys(ans).length, at: new Date().toISOString() });
           me().xp = (me().xp || 0) + sc * ((DB.settings.xp || {}).mcq || 0);
           App.dbSave();
@@ -792,7 +792,7 @@
       closeCourseFilter();
       App.render();
       const c = App.course(id);
-      if (c) App.toast(t("p.course") + ": " + c.title);
+      if (c) App.toast(t("p.course") + ": " + I18N.field(c));
     },
     /* searchable themed course dropdown */
     toggleCourseFilter() {
@@ -909,7 +909,7 @@
       const cids = scopeCid ? [scopeCid] : qaCourses().map(c => c.id);
       const hits = DB.threads.filter(th => cids.indexOf(th.courseId || "c1") > -1 &&
         (!scopeCid || !qaChapter || th.chapterId === qaChapter) &&
-        ((th.title || "").toLowerCase().indexOf(term) > -1 || (th.body || "").toLowerCase().indexOf(term) > -1)).slice(0, 8);
+        [th.title, th.body, I18N.field(th), I18N.field(th, "body")].some(v => v && v.toLowerCase().includes(term))).slice(0, 8);
       panel.innerHTML = hits.length ? hits.map(qaSearchHit).join("") : '<div class="qa-search-empty">' + t("f.noSearch") + '</div>';
       panel.hidden = false;
     },

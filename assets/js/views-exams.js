@@ -21,8 +21,8 @@
   const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return num(("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2)); };
   const backBtn = (route, label) => '<button class="btn btn-ghost btn-sm" onclick="App.go(\'' + route + '\')">' + ic("arrowLeft") + label + '</button>';
 
-  const Q = id => DB.questions.find(q => q.id === id) || {};
-  const CQ = id => DB.cqQuestions.find(c => c.id === id);
+  const Q = id => I18N.question(DB.questions.find(q => q.id === id)) || {};
+  const CQ = id => I18N.question(DB.cqQuestions.find(c => c.id === id));
   const examOf = id => DB.exams.find(e => e.id === id);
   const maxOf = e => (e.mcqMarks || 0) + (e.cqMarks || 0);
   const lessonTitle = id => I18N.field(App.lesson(id));
@@ -164,7 +164,7 @@
       '<h1 class="page-title">' + esc(I18N.field(e)) + '</h1>' + (e.cqId ? '<div class="page-sub">' + t("xm.part1") + ' · ' + t("xm.thenCq") + '</div>' : '') +
       '<div class="between mt mb-s"><b>' + t("ex.question") + ' ' + num(r.cur + 1) + ' <span class="muted">/ ' + num(total) + '</span></b><span class="small muted">' + fill(t("xm.answeredN"), { n: answered, m: total }) + '</span></div>' +
       '<div class="progress mb"><i style="width:' + Math.round(answered / total * 100) + '%"></i></div>' +
-      '<div class="grid" style="grid-template-columns:1.6fr 1fr;align-items:start">' +
+      '<div class="grid split-view" style="--split:1.6fr">' +
       '<div class="card p pad-l"><span class="badge blue">MCQ</span><h2 class="mt">' + esc(q.text) + '</h2>' +
         '<div class="stack mt">' + (q.options || []).map((o, i) => '<div class="opt' + (r.answers[r.cur] === i ? " sel" : "") + '" role="button" tabindex="0" aria-pressed="' + (r.answers[r.cur] === i) +
           '" onclick="App.ex.pick(' + i + ')" onkeydown="if(event.key===\'Enter\')App.ex.pick(' + i + ')"><span class="key">' + "ABCD"[i] + '</span>' + esc(o) + '</div>').join("") + '</div>' +
@@ -217,7 +217,7 @@
       '<div class="between wrap" style="gap:10px"><div><h1 class="page-title">' + t("xm.part2") + '</h1><div class="page-sub">' + esc(I18N.field(e)) + '</div></div>' +
         '<span class="timer-pill' + (left < 120000 ? " warn" : "") + '" id="cq-timer" data-end="' + end + '" role="timer" aria-label="' + esc(t("ex.timeLeft")) + '">' + ic("clock") + '<span>' + mmss(left) + '</span></span></div>' +
       '<div class="notice ok mt">' + ic("check") + ' ' + fill(t("xm.mcqLocked"), { n: answered, m: e.qids.length }) + '</div>' +
-      '<div class="grid mt" style="grid-template-columns:1.2fr 1fr;align-items:start">' + cqSheet(cq) +
+      '<div class="grid mt split-view" style="--split:1.2fr">' + cqSheet(cq) +
       '<div class="card p pad-l"><h3>' + t("xm.uploadT") + '</h3><ol class="small muted mt-s" style="margin:0;padding-left:18px;display:grid;gap:3px">' +
           '<li>' + t("xm.up1") + '</li><li>' + t("xm.up2") + '</li><li>' + t("xm.up3") + '</li></ol>' +
         '<div class="row wrap mt" style="gap:8px">' +
@@ -405,7 +405,7 @@
       const d = r.prevRank ? r.prevRank - r.rank : null, pe = r.prevExamId ? examOf(r.prevExamId) : null;
       rankBox = '<div class="small muted">' + t("xm.batchRank") + '</div><div style="font-size:26px;font-weight:800;line-height:1.1">' + num(r.rank) + ' <span class="small muted">/ ' + num(r.takers) + '</span></div>' +
         (d == null ? '' : '<span class="badge ' + (d > 0 ? "green" : d < 0 ? "red" : "gray") + ' mt-s">' + (d > 0 ? "▲ " : d < 0 ? "▼ " : "") +
-          fill(t(d === 0 ? (pe ? "xm.sameRank" : "xm.sameRankLast") : (pe ? "xm.moved" : "xm.movedLast")), { n: Math.abs(d), exam: pe ? pe.title.split(" · ")[0] : "" }) + '</span>');
+          fill(t(d === 0 ? (pe ? "xm.sameRank" : "xm.sameRankLast") : (pe ? "xm.moved" : "xm.movedLast")), { n: Math.abs(d), exam: pe ? I18N.field(pe).split(" · ")[0] : "" }) + '</span>');
     } else rankBox = stateBadge(r) + '<div class="tiny muted mt-s">' + t("xm.rankLater") + '</div>';
     const score = '<div class="card p pad-l"><div class="grid" style="grid-template-columns:auto 1fr auto;gap:22px;align-items:center">' +
       '<div><div class="small muted">' + t(pub ? "xm.yourScore" : "xm.mcqScore") + '</div><div style="font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--b2)">' +
@@ -452,7 +452,7 @@
         : '<div class="empty" style="padding:26px">' + ic("checkCircle") + '<h3>' + t("xm.nothingHere") + '</h3></div>');
 
     return head + score + cqBox +
-      '<div class="grid mt" style="grid-template-columns:1.5fr 1fr;align-items:start"><div>' + sols + '</div>' + byTopic + '</div>';
+      '<div class="grid mt split-view" style="--split:1.5fr"><div>' + sols + '</div>' + byTopic + '</div>';
   };
   function cqResult(r) {
     const e = examOf(r.examId), cq = CQ(e.cqId), s = scriptOf(r);
@@ -463,7 +463,7 @@
     const avgArr = e.cqScores || [], avg = avgArr.length ? avgArr.reduce((a, b) => a + b, 0) / avgArr.length : null;
     const parts = r.cqParts || [];
     return back + App.pageHead(t("xm.cqResultT"), esc(I18N.field(e)) + (r.markedBy ? ' · ' + fill(t("xm.markedBy"), { name: r.markedBy }) : '')) +
-      '<div class="grid" style="grid-template-columns:1.4fr 1fr;align-items:start"><div class="stack">' +
+      '<div class="grid split-view" style="--split:1.4fr"><div class="stack">' +
       '<div class="card p pad-l"><div class="between wrap" style="gap:10px"><div><div class="small muted">' + t("xm.yourMarks") + '</div>' +
         '<div style="font-size:36px;font-weight:800;line-height:1;color:var(--b2)">' + num(r.cqScore) + '<span class="muted" style="font-size:20px"> / ' + num(r.cqTotal) + '</span></div></div>' +
         (avg != null && !r.practice ? '<span class="badge teal">' + fill(t("xm.classAvg"), { n: avg.toFixed(1) }) + '</span>' : '') + '</div>' +
@@ -496,7 +496,7 @@
         const e = examOf(s.examId) || {}, st = evStatus(s);
         return '<div class="li clickable" onclick="App.go(\'evaluation/' + s.id + '\')"><span class="tile ' + st[1] + '">' + ic(s.status === "evaluated" ? "check" : "file") + '</span>' +
           '<div class="grow"><div class="li-t">' + esc(nameOf(s.studentId)) + (s.practice ? ' <span class="badge gray">' + t("xm.practiceRun") + '</span>' : '') + '</div>' +
-          '<div class="li-s">' + esc(e.title || s.examId) + ' · ' + fill(t("ev.pages"), { n: (s.pages || []).length || s.pageCount || 0 }) + ' · ' + fmtDT(s.submittedAt) + '</div></div>' +
+          '<div class="li-s">' + esc(I18N.field(e) || s.examId) + ' · ' + fill(t("ev.pages"), { n: (s.pages || []).length || s.pageCount || 0 }) + ' · ' + fmtDT(s.submittedAt) + '</div></div>' +
           (s.status === "evaluated" ? '<b>' + num((s.marks || []).reduce((a, b) => a + b, 0)) + '</b>' : '') + '<span class="badge ' + st[1] + '">' + t(st[0]) + '</span></div>';
       }).join("") + '</div>' : App.empty(t("ev.none")));
   };
@@ -510,7 +510,7 @@
     const marks = s.marks || s.draft || [];
     return backBtn("evaluation", t("t.eval")) + App.pageHead(fill(t("ev.marking"), { name: nameOf(s.studentId) }), esc(I18N.field(e)) + ' · ' + fmtDT(s.submittedAt) +
         (s.practice ? ' · ' + t("xm.practiceRun") : '')) +
-      '<div class="grid" style="grid-template-columns:1.3fr 1fr;align-items:start">' +
+      '<div class="grid split-view" style="--split:1.3fr">' +
       '<div class="card p"><div style="overflow:hidden;border-radius:var(--r);background:var(--surface-3);display:grid;place-items:center;min-height:320px">' +
         '<img src="' + pg.url + '" alt="' + esc(t("xm.page")) + ' ' + (ev.page + 1) + '" style="max-width:100%;transform:scale(' + ev.zoom + ') rotate(' + ev.rot + 'deg);transition:transform .2s"></div>' +
         '<div class="row wrap mt-s" style="gap:6px"><button class="btn btn-outline btn-sm" onclick="App.ev.view(\'zoom\',1)">' + ic("plus") + t("ev.zoomIn") + '</button>' +
@@ -589,7 +589,7 @@
         App.stat(t("xm.weekly"), num(DB.exams.filter(e => e.kind === "weekly").length)) + '</div>' +
       '<div class="section-head"><h2>' + t("ev.awaitingT") + '</h2></div>' +
       (pending.length ? '<div class="list">' + pending.map(r => '<div class="li"><span class="tile ' + (r.state === "AWAITING_APPROVAL" ? "purple" : "amber") + '">' + ic("clock") + '</span>' +
-        '<div class="grow"><div class="li-t">' + esc((examOf(r.examId) || {}).title || "") + ' · ' + esc(nameOf(r.studentId)) + '</div>' +
+        '<div class="grow"><div class="li-t">' + esc(I18N.field(examOf(r.examId))) + ' · ' + esc(nameOf(r.studentId)) + '</div>' +
         '<div class="li-s">MCQ ' + num(r.mcqScore) + '/' + num(r.mcqTotal) + (r.cqScore != null ? ' · CQ ' + num(r.cqScore) + '/' + num(r.cqTotal) : '') + '</div></div>' + stateBadge(r) +
         (r.state === "AWAITING_APPROVAL" ? '<button class="btn btn-primary btn-sm" onclick="App.staff.approveResult(\'' + r.id + '\')">' + t("ev.approveT") + '</button>'
           : '<button class="btn btn-outline btn-sm" onclick="App.go(\'evaluation\')">' + t("t.eval") + '</button>') + '</div>').join("") + '</div>' : App.empty(t("ev.noneAwaiting"))) +
