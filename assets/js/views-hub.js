@@ -380,7 +380,7 @@
       '<button class="btn dh-btn" onclick="App.go(\'' + (cur ? "lesson/" + cur.id : "chapters/" + c.id) + '\')">' + (cur ? t("d.continue") + ' · ' + esc(I18N.field(cur)) : t("cl.openCourse")) + ' ' + ic("arrowRight") + '</button>' +
       '<span class="hero-trophy" aria-hidden="true">' + ic("trophy") + '</span></div>';
     const endedNote = ended ? '<div class="notice warn mb">' + ic("calendar") + ' <span><b>' + fill(t("dh.endedT"), { date: fmtDate(b.end) }) + '</b> ' + t("dh.endedS") +
-      ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'courses\')">' + t("dh.renew") + '</a></span></div>' : '';
+      ' <a style="color:var(--b2);font-weight:700;cursor:pointer" href="#/courses">' + t("dh.renew") + '</a></span></div>' : '';
     const stats = '<div class="stat-grid">' +
       App.stat(t("d.streak"), num(u.streak || 0) + " 🔥", fill(t("dh.best"), { n: best }), "up") +
       App.stat(t("d.xp"), num(u.xp || 0), fill(t("dh.weekXp"), { n: weekXp(u.id) }), "up") +
@@ -494,7 +494,7 @@
     return '<div class="lb-page">' + App.pageHead(t("s.leaderboard"), t("lb.sub"), '<button class="btn-outline btn btn-sm" onclick="App.go(\'settings/privacy\')">' + ic("eye") + t("lb.privacy") + '</button>') +
       band + tabs +
       (list.length >= 3 ? '<div class="card"><div class="podium">' + podium(top[1]) + podium(top[0]) + podium(top[2]) + '</div></div>' : '') +
-      '<div class="table-wrap mt"><table class="data"><thead><tr><th>#</th><th>' + t("lb.student") + '</th><th>' + t("lb.college") + '</th><th>' + t(lbTab === "week" ? "lb.weekScore" : "lb.score") + '</th><th>' + t("lb.move") + '</th></tr></thead><tbody>' +
+      '<div class="table-wrap mt" tabindex="0" role="region" aria-label="' + t("s.leaderboard") + '"><table class="data"><thead><tr><th>#</th><th>' + t("lb.student") + '</th><th>' + t("lb.college") + '</th><th>' + t(lbTab === "week" ? "lb.weekScore" : "lb.score") + '</th><th>' + t("lb.move") + '</th></tr></thead><tbody>' +
         list.map(rowHtml).join("") + '</tbody></table></div>' +
       (me2 ? '' : '') +
       '<div class="notice mt">' + ic("shield") + ' ' + fill(t("lb.yourSetting"), { v: t("lb.opt_" + pref) }) + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'settings/privacy\')">' + t("a.edit") + '</a></div>' +
@@ -533,7 +533,7 @@
       '<div class="section-head"><h2>' + t("lv.recordings") + '</h2></div>' +
       (rec.length ? '<div class="list">' + rec.map(l => '<div class="li"><span class="tile">' + ic("play") + '</span><div class="grow"><div class="li-t">' + esc(I18N.field(l)) + '</div><div class="li-s">' + fmtDay(l.date) + ' · ' + num(l.duration) + ' ' + t("cl.min") + '</div></div>' +
         '<button class="btn btn-outline btn-sm" onclick="App.live.watch(\'' + l.id + '\')">' + t("lv.watch") + '</button></div>').join("") + '</div>' : '<p class="small muted">' + t("lv.noRec") + '</p>') +
-      '<div class="notice mt">' + ic("info") + ' ' + t("lv.doubtNote") + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'qa\')">' + t("s.forum") + ' →</a></div>';
+      '<div class="notice mt">' + ic("info") + ' ' + t("lv.doubtNote") + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" href="#/qa">' + t("s.forum") + ' →</a></div>';
   };
 
   App.live = {

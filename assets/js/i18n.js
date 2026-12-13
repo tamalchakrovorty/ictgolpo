@@ -4,6 +4,7 @@
  * ============================================================ */
 (function () {
   const en = {
+    "x.skipContent": "Skip to main content",
     "cl.pdfPending": "Notes for this lesson are being written. Watch the video and try the practice questions.",
     "st.scheduled": "Scheduled", "pub.viewCourse": "View course", "pub.batch": "Featured batch",
     "pub.catalog": "Choose the batch that fits your schedule.",
@@ -1204,6 +1205,7 @@
   };
 
   const bn = {
+    "x.skipContent": "মূল বিষয়বস্তুতে যান",
     "cl.pdfPending": "এই পাঠের নোট তৈরি হচ্ছে। ভিডিওটি দেখুন এবং প্রশ্নগুলো অনুশীলন করুন।",
     "st.scheduled": "নির্ধারিত", "pub.viewCourse": "কোর্স দেখুন", "pub.batch": "নির্বাচিত ব্যাচ",
     "pub.catalog": "আপনার সময় অনুযায়ী ব্যাচ বেছে নিন।",

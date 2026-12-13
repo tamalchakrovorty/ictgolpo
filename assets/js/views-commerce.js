@@ -25,7 +25,7 @@
     return d.toLocaleString(I18N.getLang() === "bn" ? "bn-BD" : "en-GB", o);
   }
   const backBtn = (route, label) => '<button class="btn btn-ghost btn-sm" onclick="App.go(\'' + route + '\')">' + ic("arrowLeft") + label + '</button>';
-  const link = (route, label) => '<a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="event.preventDefault();App.go(\'' + route + '\')">' + label + '</a>';
+  const link = (route, label) => '<a style="color:var(--action);font-weight:700" href="#/' + route + '">' + label + '</a>';
   const courseTitle = p => I18N.field(App.course(p.courseId));
   const userOf = id => DB.users.find(u => u.id === id) || { name: id, email: "" };
   const staffName = () => (me() || {}).name || "Staff";
@@ -620,7 +620,7 @@
   const authCard = App.authCard;
   const field = (id, label, attrs, hint) => '<div class="field"><label class="label" for="' + id + '">' + label + '</label><input class="input" id="' + id + '" ' + (attrs || "") + '>' +
     (hint ? '<div class="tiny muted mt-s">' + hint + '</div>' : '') + '</div>';
-  function bad(id, key) { App.toast(t(key)); const el = document.getElementById(id); if (el) el.focus(); return false; }
+  function bad(id, key) { App.fieldError(id, key); return false; }
 
   V.signup = function () {
     const opt = arr => arr.map(x => '<option value="' + esc(x) + '">' + esc(arr === DB.boards ? t("bd." + x) : arr === DB.schools ? x : num(x)) + '</option>').join("");

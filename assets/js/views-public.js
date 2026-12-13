@@ -115,7 +115,7 @@
       '<div class="course-slider">' + DB.batches.map(batchCard).join("") + '</div>' +
 
       '<div class="section-head"><h2>' + t("home.reviews") + '</h2></div>' +
-      '<div class="review-slider">' +
+      '<div class="review-slider" role="region" tabindex="0" aria-label="' + t("home.reviews") + '">' +
       '<div class="review-sum"><div class="rs-avg">' + num(enCourse.rating) + '</div>' +
       '<div class="stars">' + "★".repeat(Math.round(enCourse.rating)) + '</div>' +
       '<div class="rs-count">' + num(enCourse.students) + '+ ' + t("c.students") + '</div>' +
@@ -208,7 +208,7 @@
     const details='<h2>'+t("c.included")+'</h2><ul class="includes-grid">'+includes.map(([art,label])=>'<li>'+App.art(art)+courseText(label)+'</li>').join("")+
       '</ul><h2>'+t("c.about")+'</h2><p>'+courseText(I18N.field(c, "description"))+'</p><h2>'+courseCopy("Batches","ব্যাচসমূহ")+'</h2><ul class="batch-index">'+batchList+'</ul>';
     const reviews=DB.reviews.filter(r=>r.approved&&(!r.courseId||r.courseId===c.id));
-    const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote>'+courseText(r.text)+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
+    const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote>'+courseText(I18N.field(r, "text"))+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
       (!reviews.length?'<p>'+courseCopy("No reviews yet.","এখনও কোনো রিভিউ নেই।")+'</p>':'');
     return '<div class="pub-wrap course-sheet has-cta"><a class="course-back" href="'+(action.member?'#/my-courses':'#/courses')+'">'+ic("arrowLeft")+' '+(action.member?t("s.myCourses"):t("nav.courses"))+
       '</a><div class="course-columns"><div>'+cover+'<div class="mobile-purchase">'+controls+sample+'</div><div class="course-sections">'+tabbar+panel("syllabus",syllabus)+panel("details",details)+panel("reviews",feedback)+'</div></div>'+
@@ -275,7 +275,7 @@
     const chips = [t("w.chip1"), t("w.chip2"), t("w.chip3")];
     const bn = I18N.getLang() === "bn";
     return '<div class="welcome">' +
-      '<img class="welcome-img" src="assets/hero-mobile.png" alt="' + t("brand.name") + '" fetchpriority="high">' +
+      '<img class="welcome-img" width="941" height="1672" src="assets/hero-mobile.webp" alt="' + t("brand.name") + '" fetchpriority="high">' +
       '<div class="welcome-glow" aria-hidden="true"></div>' +
       '<header class="welcome-topbar">' +
       '<span class="welcome-logo">' + t("brand.mark1") + '<br>' + t("brand.mark2") + '</span>' +
@@ -291,7 +291,7 @@
       '</div>' +
       '<div class="welcome-foot">' +
       '<button class="welcome-cta" onclick="App.startWelcome()">' + t("w.getStarted") + ic("arrowRight") + '</button>' +
-      '<div class="welcome-note">' + t("auth.haveAccount") + ' <a onclick="App.go(\'login\')">' + t("nav.login") + '</a></div>' +
+      '<div class="welcome-note">' + t("auth.haveAccount") + ' <a href="#/login">' + t("nav.login") + '</a></div>' +
       '</div></div>';
   };
 
@@ -303,12 +303,13 @@
   V.login = function () {
     const demo = DB.users.filter(u => u.active !== false).map(u => '<button class="btn btn-outline btn-block mt-s" style="justify-content:space-between" onclick="App.login(\'' + u.role + '\',\'' + u.id + '\')"><span>' + u.name + '</span><span class="badge blue">' + t("role." + u.role) + '</span></button>').join("");
     return App.authCard(t("auth.login"), t("auth.welcomeBack"),
-      '<div class="field"><label class="label" for="lg-email">' + t("auth.email") + '</label><input class="input" id="lg-email" placeholder="you@example.com" value="rahim@example.com"></div>' +
-      '<div class="field"><label class="label" for="lg-pass">' + t("auth.password") + '</label><input class="input" id="lg-pass" type="password" value="demo1234"></div>' +
-      '<div class="between"><label class="check"><input type="checkbox" checked> ' + t("auth.remember") + '</label><a class="small" style="color:var(--b2);cursor:pointer" onclick="App.go(\'forgot\')">' + t("auth.forgot") + '</a></div>' +
-      '<button class="btn btn-primary btn-block btn-lg mt" onclick="App.loginEmail(document.getElementById(\'lg-email\').value,document.getElementById(\'lg-pass\').value)">' + t("auth.login") + '</button>' +
+      '<div class="login-fields" onkeydown="if(event.key===\'Enter\' && !event.isComposing && event.target.matches(\'#lg-email,#lg-pass\')){event.preventDefault();this.querySelector(\'button\').click()}">' +
+      '<div class="field"><label class="label" for="lg-email">' + t("auth.email") + '</label><input class="input" id="lg-email" name="email" type="email" autocomplete="username" placeholder="you@example.com" value="rahim@example.com"></div>' +
+      '<div class="field"><label class="label" for="lg-pass">' + t("auth.password") + '</label><input class="input" id="lg-pass" name="password" autocomplete="current-password" type="password" value="demo1234"></div>' +
+      '<div class="between"><label class="check"><input type="checkbox" checked> ' + t("auth.remember") + '</label><a class="small" style="color:var(--action);cursor:pointer" href="#/forgot">' + t("auth.forgot") + '</a></div>' +
+      '<button type="button" class="btn btn-primary btn-block btn-lg mt" onclick="App.loginEmail(document.getElementById(\'lg-email\').value,document.getElementById(\'lg-pass\').value)">' + t("auth.login") + '</button></div>' +
       '<button class="btn btn-outline btn-block mt-s" onclick="App.toast(window.t(\'auth.googleNote\'))">' + t("auth.google") + '</button>' +
-      '<p class="small center mt">' + t("auth.noAccount") + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'signup\')">' + t("nav.signup") + '</a></p>' +
+      '<p class="small center mt">' + t("auth.noAccount") + ' <a style="color:var(--action);font-weight:700;cursor:pointer" href="#/signup">' + t("nav.signup") + '</a></p>' +
       '<div class="divider"></div><details class="demo-accounts"><summary>' + t("auth.demo") + '</summary>' + demo + '</details>');
   };
 
@@ -321,7 +322,7 @@
     },
     contact() {
       const name = (document.getElementById("ct-name") || {}).value || "";
-      if (!name.trim()) { App.toast(t("pub.enterName")); return; }
+      if (!name.trim()) return App.fieldError("ct-name", "pub.enterName");
       DB.contacts.unshift({ id: "m" + Date.now(), name, email: (document.getElementById("ct-email") || {}).value || "", subject: (document.getElementById("ct-sub") || {}).value || "General", message: (document.getElementById("ct-msg") || {}).value || "", time: "just now", status: "open" });
       App.toast(t("pub.sent"));
       App.go("home");

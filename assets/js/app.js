@@ -200,23 +200,34 @@
   /* ---------------------- Toast / modal ---------------------- */
   App.toast = function (msg) {
     let wrap = document.querySelector(".toast-wrap");
-    if (!wrap) { wrap = document.createElement("div"); wrap.className = "toast-wrap"; document.body.appendChild(wrap); }
+    if (!wrap) { wrap = document.createElement("div"); wrap.className = "toast-wrap"; wrap.setAttribute("role", "status"); document.body.appendChild(wrap); }
     const el = document.createElement("div"); el.className = "toast"; el.textContent = msg; wrap.appendChild(el);
     requestAnimationFrame(() => el.classList.add("show"));
     setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 300); }, 2400);
   };
+  let modalOpener;
   App.modal = function (opts) {
     const back = document.getElementById("app-modal");
+    if (!back.classList.contains("show")) modalOpener = document.activeElement;
     back.innerHTML =
-      '<div class="modal ' + (opts.size || "") + '" role="dialog" aria-modal="true">' +
-      '<div class="modal-head"><h3>' + (opts.title || "") + '</h3>' +
-      '<button class="btn-icon" style="width:36px;height:36px;min-height:36px" onclick="App.closeModal()" aria-label="' + t("a.close") + '">' + ic('close') + '</button></div>' +
+      '<div class="modal ' + (opts.size || "") + '" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
+      '<div class="modal-head"><h3 id="modal-title">' + (opts.title || t("a.confirm")) + '</h3>' +
+      '<button class="btn-icon" onclick="App.closeModal()" aria-label="' + t("a.close") + '">' + ic('close') + '</button></div>' +
       '<div class="modal-body">' + (opts.body || "") + '</div>' +
       (opts.footer ? '<div class="modal-foot">' + opts.footer + '</div>' : '') +
       '</div>';
     back.classList.add("show");
+    document.getElementById("root").inert = true;
+    back.querySelector("button").focus();
   };
-  App.closeModal = function () { document.getElementById("app-modal").classList.remove("show"); };
+  App.closeModal = function () {
+    const back = document.getElementById("app-modal");
+    if (!back.classList.contains("show")) return;
+    back.classList.remove("show");
+    document.getElementById("root").inert = false;
+    if (modalOpener?.isConnected) modalOpener.focus({ preventScroll: true });
+    modalOpener = null;
+  };
 
   /* ---------------------- Bottom sheet (mobile) ----------------------
      App.openSheet(html, label) slides a sheet up from the bottom; App.setSheet(html) swaps its content in place.
@@ -237,7 +248,8 @@
     const e = sheetEls();
     sheetOpener = document.activeElement;
     e.body.innerHTML = html; e.body.scrollTop = 0;
-    e.sh.setAttribute("aria-label", label || ""); e.sh.setAttribute("aria-hidden", "false"); e.sh.style.transform = "";
+    e.sh.inert = false;
+    e.sh.setAttribute("aria-label", label || t("md.title")); e.sh.setAttribute("aria-hidden", "false"); e.sh.style.transform = "";
     void e.sh.offsetWidth;
     e.bd.classList.add("show"); e.sh.classList.add("show"); document.body.classList.add("sheet-open");
     setTimeout(function () { const f = e.sh.querySelector(".sheet-focus") || e.sh.querySelector("button"); if (f) f.focus(); }, 80);
@@ -250,6 +262,7 @@
   App.closeSheet = function (navigating) {
     const sh = document.getElementById("app-sheet"), bd = document.getElementById("app-sheet-bd");
     if (!sh || !sh.classList.contains("show")) return;
+    sh.inert = true;
     sh.classList.remove("show"); bd.classList.remove("show"); sh.setAttribute("aria-hidden", "true"); sh.style.transform = "";
     document.body.classList.remove("sheet-open");
     if (!navigating && sheetOpener && sheetOpener.isConnected) sheetOpener.focus();
@@ -308,7 +321,7 @@
     const target = "#/" + ("" + path).replace(/^\//, "");
     const same = location.hash === target;
     location.hash = target;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
     if (same) App.render(); /* no hashchange fires for the same address */
     App._last = location.hash;
   };
@@ -436,7 +449,7 @@
         rec.id = setInterval(function () {
           if (!el.isConnected) { clearInterval(rec.id); return; }
           const kids = el.children;
-          if (!kids.length || !isSlider()) return;
+          if (document.hidden || el.matches(":focus-within") || !kids.length || !isSlider()) return;
           const base = el.getBoundingClientRect().left;
           let best = 0, min = Infinity;
           for (let k = 0; k < kids.length; k++) {
@@ -617,7 +630,7 @@
         '<span class="grow">' + t(it.l) + '</span>' + (cnt ? '<span class="md-count" aria-label="' + n(cnt) + '">' + n(cnt > 99 ? "99+" : cnt) + '</span>' : '') + '</button>';
     });
     return backdrop +
-      '<aside class="m-drawer" id="m-drawer" role="dialog" aria-modal="true" aria-label="' + t("md.title") + '" aria-hidden="true">' +
+      '<aside class="m-drawer" id="m-drawer" inert role="dialog" aria-modal="true" aria-label="' + t("md.title") + '" aria-hidden="true">' +
         '<div class="md-head"><button class="md-user" onclick="App.closeDrawer(true);App.go(\'profile\')" aria-label="' + t("nav.profile") + '">' +
           '<span class="avatar">' + (u.name || "?")[0] + '</span><span class="md-who"><b>' + u.name + '</b><small>' + u.email + '</small><small class="md-sub">' + t("role." + u.role) + '</small></span></button>' +
           closeBtn + '</div>' +
@@ -668,7 +681,7 @@
         row("settings/policies", "file", t("st.policies"), { on: at("settings/policies") }) +
         row("settings/about", "info", t("st.about"), { on: at("settings/about") });
 
-    return '<aside class="m-drawer md-2p" id="m-drawer" role="dialog" aria-modal="true" aria-label="' + t("md.title") + '" aria-hidden="true" data-panel="' + panel + '" data-initial="' + panel + '">' +
+    return '<aside class="m-drawer md-2p" id="m-drawer" inert role="dialog" aria-modal="true" aria-label="' + t("md.title") + '" aria-hidden="true" data-panel="' + panel + '" data-initial="' + panel + '">' +
       '<div class="md-panels">' +
         '<section class="md-panel md-p-main"' + (panel === "main" ? '' : ' inert') + '>' +
           '<div class="md-head"><button class="md-user" ' + toSettings + ' aria-label="' + t("md.profSet") + '">' +
@@ -749,6 +762,7 @@
     if (!d) return;
     if (d.classList.contains("md-2p")) App.drawerPanel(panel || d.getAttribute("data-initial"), true);
     d.classList.add("show"); if (b) b.classList.add("show");
+    d.inert = false;
     d.setAttribute("aria-hidden", "false"); d.style.transform = "";
     if (btn) btn.setAttribute("aria-expanded", "true");
     document.body.classList.add("md-open");
@@ -762,6 +776,7 @@
     const d = document.getElementById("m-drawer"), b = document.getElementById("md-backdrop"), btn = document.getElementById("menu-btn");
     if (!d || !d.classList.contains("show")) return;
     d.classList.remove("show"); if (b) b.classList.remove("show");
+    d.inert = true;
     d.setAttribute("aria-hidden", "true"); d.style.transform = "";
     if (btn) { btn.setAttribute("aria-expanded", "false"); if (!navigating) btn.focus(); }
     document.body.classList.remove("md-open");
@@ -821,7 +836,7 @@
     items.forEach(it => {
       if (it.g) { html += '<div class="nav-group">' + t("ng." + it.g, it.g) + '</div>'; return; }
       const on = App.navKey(route) === it.k;
-      html += '<button class="nav ' + (on ? "on" : "") + '" onclick="App.go(\'' + it.k + '\')">' + ic(it.icon) + '<span>' + t(it.l) + '</span></button>';
+      html += '<button class="nav ' + (on ? 'on" aria-current="page' : '') + '" onclick="App.go(\'' + it.k + '\')">' + ic(it.icon) + '<span>' + t(it.l) + '</span></button>';
     });
     html += '</aside>';
     return html;
@@ -866,12 +881,12 @@
     const authed = !!App.state.user;
     const u = App.state.user;
     return '<header class="pub-header"><div class="inner">' +
-      '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="App.go(\'home\')">' + brand(true) + '</a>' +
+      '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" href="#/home">' + brand(true) + '</a>' +
       '<nav class="pub-nav grow" style="margin-left:22px">' +
-      '<a class="' + (route === "home" ? "on" : "") + '" onclick="App.go(\'home\')">' + t("nav.home") + '</a>' +
-      '<a class="' + (route === "courses" || route === "course" ? "on" : "") + '" onclick="App.go(\'courses\')">' + t("nav.courses") + '</a>' +
-      '<a class="' + (route === "about" ? "on" : "") + '" onclick="App.go(\'about\')">' + t("nav.about") + '</a>' +
-      '<a class="' + (route === "contact" ? "on" : "") + '" onclick="App.go(\'contact\')">' + t("nav.contact") + '</a>' +
+      '<a class="' + (route === "home" ? "on" : "") + '" href="#/home">' + t("nav.home") + '</a>' +
+      '<a class="' + (route === "courses" || route === "course" ? "on" : "") + '" href="#/courses">' + t("nav.courses") + '</a>' +
+      '<a class="' + (route === "about" ? "on" : "") + '" href="#/about">' + t("nav.about") + '</a>' +
+      '<a class="' + (route === "contact" ? "on" : "") + '" href="#/contact">' + t("nav.contact") + '</a>' +
       '</nav>' +
       '<div class="row pub-head-actions" style="gap:8px">' +
       '<button class="btn-icon pub-lang" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" title="' + t("x.language") + '" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang() === 'bn' ? 'EN' : 'বাং') + '</span></button>' +
@@ -888,7 +903,7 @@
           '</div></div>'
         : '<button class="btn btn-ghost btn-sm pub-auth" onclick="App.go(\'login\')">' + t("nav.login") + '</button>' +
           '<button class="btn btn-primary btn-sm pub-auth" onclick="App.go(\'signup\')">' + t("nav.signup") + '</button>') +
-      '<button class="btn-icon pub-burger" onclick="App.togglePubDrawer()" aria-label="' + t("md.title") + '">' + ic("menu") + '</button>' +
+      '<button class="btn-icon pub-burger" aria-expanded="false" aria-controls="pub-drawer" onclick="App.togglePubDrawer()" aria-label="' + t("md.title") + '">' + ic("menu") + '</button>' +
       '</div></div></header>' +
       pubDrawer(route, authed) +
       '<main>' + body + '</main>' + publicFooter();
@@ -899,12 +914,12 @@
       ["about", "nav.about", "info"], ["contact", "nav.contact", "mail"], ["faq", "nav.faq", "help"]
     ];
     return '<div class="pub-backdrop" id="pub-backdrop" onclick="App.togglePubDrawer()"></div>' +
-      '<aside class="pub-drawer" id="pub-drawer" aria-label="' + t("md.title") + '">' +
+      '<aside class="pub-drawer" id="pub-drawer" inert role="dialog" aria-modal="true" aria-label="' + t("md.title") + '">' +
       '<div class="between mb">' +
-      '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="App.go(\'home\')">' + brand(true) + '</a>' +
+      '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" href="#/home">' + brand(true) + '</a>' +
       '<button class="btn-icon" onclick="App.togglePubDrawer()" aria-label="' + t("a.close") + '">' + ic("close") + '</button></div>' +
       '<nav class="drawer-nav">' + links.map(l =>
-        '<a class="' + (route === l[0] ? "on" : "") + '" onclick="App.go(\'' + l[0] + '\')">' + ic(l[2]) + t(l[1]) + '</a>').join("") + '</nav>' +
+        '<a class="' + (route === l[0] ? "on" : "") + '" href="#/' + l[0] + '">' + ic(l[2]) + t(l[1]) + '</a>').join("") + '</nav>' +
       '<div class="divider"></div>' +
       (authed
         ? '<button class="btn btn-primary btn-block" onclick="App.go(\'dashboard\')">' + ic("home") + t("nav.dashboard") + '</button>' +
@@ -916,14 +931,54 @@
   }
   App.togglePubDrawer = function () {
     const d = document.getElementById("pub-drawer"), b = document.getElementById("pub-backdrop");
-    if (d) d.classList.toggle("show");
-    if (b) b.classList.toggle("show");
+    if (!d || !d.inert) return App.closePubDrawer();
+    d.inert = false;
+    d.classList.add("show");
+    b.classList.add("show");
+    document.querySelector(".pub-burger").setAttribute("aria-expanded", "true");
+    d.querySelector("button").focus({ preventScroll: true });
   };
   App.closePubDrawer = function () {
     const d = document.getElementById("pub-drawer"), b = document.getElementById("pub-backdrop");
-    if (d) d.classList.remove("show");
-    if (b) b.classList.remove("show");
+    if (!d || d.inert) return;
+    d.inert = true;
+    d.classList.remove("show");
+    b.classList.remove("show");
+    const opener = document.querySelector(".pub-burger");
+    opener.setAttribute("aria-expanded", "false");
+    opener.focus({ preventScroll: true });
   };
+  window.addEventListener("resize", () => {
+    if (App.isMobile()) return;
+    App.closePubDrawer();
+    if (document.querySelector(".lesson-drawer.show")) App.student.closeLessonDrawer();
+    if (location.hash === "#/welcome") location.replace("#/home");
+  });
+  document.addEventListener("click", e => {
+    if (e.target.closest(".pub-drawer a[href]")) App.closePubDrawer();
+  });
+  // The topmost dialog owns Escape and Tab, even when opened from another panel.
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Tab" && e.key !== "Escape") return;
+    const dialog = document.querySelector("#app-modal.show") ||
+      document.querySelector(".pub-drawer.show,.lesson-drawer.show");
+    if (!dialog) return;
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      e.preventDefault();
+      if (dialog.id === "app-modal") App.closeModal();
+      else if (dialog.id === "lesson-drawer") App.student.closeLessonDrawer();
+      else App.closePubDrawer();
+      return;
+    }
+    const controls = [...dialog.querySelectorAll(FOCUSABLE)].filter(el =>
+      el.getClientRects().length && !el.closest("[inert]") && !el.disabled);
+    const first = controls[0], last = controls.at(-1);
+    if (first && (!dialog.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last))) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  }, true);
   function publicFooter() {
     const y = new Date().getFullYear();
     const links = [
@@ -932,19 +987,19 @@
     ];
     const s = DB.settings || {}, pay = s.payments || {};
     const col = (title, arr) => '<div class="foot-col"><h4>' + title + '</h4>' +
-      arr.map(l => '<a onclick="App.go(\'' + l[0] + '\')">' + t(l[1]) + '</a>').join("") + '</div>';
+      arr.map(l => '<a href="#/' + l[0] + '">' + t(l[1]) + '</a>').join("") + '</div>';
     return '<footer class="pub-footer">' +
       /* mobile: slim single row */
       '<div class="inner foot-mobile">' +
-      '<a class="foot-brand" onclick="App.go(\'home\')">' + brand(true) + '</a>' +
-      '<nav class="foot-links">' + links.map(l => '<a onclick="App.go(\'' + l[0] + '\')">' + t(l[1]) + '</a>').join("") + '</nav>' +
+      '<a class="foot-brand" href="#/home">' + brand(true) + '</a>' +
+      '<nav class="foot-links">' + links.map(l => '<a href="#/' + l[0] + '">' + t(l[1]) + '</a>').join("") + '</nav>' +
       '<div class="foot-copy">© ' + y + ' ' + t("brand.name") + '</div>' +
       '</div>' +
       /* desktop: multi-column */
       '<div class="inner foot-desktop">' +
       '<div class="foot-grid">' +
       '<div class="foot-brandcol">' +
-      '<a class="foot-brand" onclick="App.go(\'home\')">' + brand() + '</a>' +
+      '<a class="foot-brand" href="#/home">' + brand() + '</a>' +
       '<div class="foot-chips">' +
       (s.supportHours ? '<span class="foot-chip">' + ic("clock") + I18N.hours(s.supportHours) + '</span>' : '') +
       '</div></div>' +
@@ -965,7 +1020,7 @@
   function authLayout(route, body) {
     return '<div class="auth-shell">' +
       '<div class="row auth-bar">' +
-      '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="App.go(\'home\')">' + brand(true) + '</a>' +
+      '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" href="#/home">' + brand(true) + '</a>' +
       '<div class="row" style="gap:8px">' +
       '<button class="btn-icon" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')">' + ic("translate") + '</button>' +
       '<button class="btn-icon" title="' + t("x.theme") + '" onclick="App.toggleTheme()">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
@@ -1022,9 +1077,26 @@
     show(appLayout(route, body));
     if (route === "dashboard") App.startSliders();   /* auto-slide the chapter shelf */
   };
+  let renderedHash;
   function show(html) {
-    document.body.classList.remove("md-open");
-    document.getElementById("root").innerHTML = html;
+    document.body.classList.remove("md-open", "lesson-drawer-open");
+    const root = document.getElementById("root");
+    const samePage = renderedHash === location.hash;
+    const top = samePage && root.querySelector(".shell:not([data-view=exam],[data-view=practice-run]) .content")?.scrollTop;
+    renderedHash = location.hash;
+    root.innerHTML = html;
+    const main = root.querySelector("main");
+    if (main) {
+      main.tabIndex = -1;
+      const skip = document.createElement("button");
+      skip.className = "skip-content";
+      skip.textContent = t("x.skipContent");
+      skip.onclick = () => main.focus();
+      root.prepend(skip);
+      if (top) main.scrollTop = top;
+    }
+    const heading = root.querySelector("h1")?.textContent.trim();
+    document.title = heading ? heading + " · " + t("brand.name") : t("brand.name");
     document.documentElement.setAttribute("data-theme", App.state.theme);
     App._postRender.forEach(function (fn) { try { fn(); } catch (e) {} });
   }
@@ -1044,10 +1116,33 @@
     const next = App.sess.get("next", null); App.sess.del("next");
     App.go(next && u.role === "STUDENT" ? next : u.role === "STUDENT" ? "dashboard" : u.role === "TEACHER" ? "teacher" : u.role === "MODERATOR" ? "moderator" : "admin");
   };
+  App.fieldError = function (id, key) {
+    const field = document.getElementById(id);
+    if (!field) return App.toast(t(key));
+    const errorId = id + "-feedback";
+    if (!document.getElementById(errorId)) {
+      const error = document.createElement("div");
+      error.id = errorId;
+      error.className = "field-feedback";
+      error.setAttribute("role", "alert");
+      const previous = field.getAttribute("aria-describedby") || "";
+      field.setAttribute("aria-describedby", (previous + " " + errorId).trim());
+      field.setAttribute("aria-invalid", "true");
+      (field.closest(".field,.check") || field).after(error);
+      field.addEventListener("input", () => {
+        field.removeAttribute("aria-invalid");
+        if (previous) field.setAttribute("aria-describedby", previous);
+        else field.removeAttribute("aria-describedby");
+        error.remove();
+      }, { once: true });
+    }
+    document.getElementById(errorId).textContent = t(key);
+    field.focus();
+  };
   App.loginEmail = function (email, pass) {
-    const u = DB.users.find(x => x.email.toLowerCase() === (email || "").toLowerCase());
-    if (!u || u.password !== pass) { App.toast(t("auth.invalid")); return; }
-    if (u.active === false) { App.toast(t("auth.inactive")); return; }
+    const u = DB.users.find(x => x.email.toLowerCase() === (email || "").trim().toLowerCase());
+    if (!u || u.password !== pass) return App.fieldError("lg-email", "auth.invalid");
+    if (u.active === false) return App.fieldError("lg-email", "auth.inactive");
     App.login(u.role, u.id);
   };
   App.logout = function () { App.state.user = null; App.state.role = null; App.store.del("session"); App.clearWelcome(); App.toast(t("nav.logout")); App.go(App.landing()); };
@@ -1101,11 +1196,14 @@
     App.dbLoad();
     restore();
     App.forumLoad();
-    window.addEventListener("hashchange", App.render);
-    if (!location.hash) location.hash = "/" + App.landing();
+    window.addEventListener("hashchange", () => {
+      App.closeModal();
+      App.render();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    if (!location.hash) history.replaceState(null, "", "#/" + App.landing());
     App._last = location.hash;
     App.render();
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { App.closeModal(); App.closePubDrawer(); } });
     // persist analytics-ish counters not needed in prototype
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", App.init);

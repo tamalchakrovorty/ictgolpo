@@ -580,12 +580,12 @@
     const list = ths.length ? '<div class="list mt">' + ths.map(th => {
       const ans = DB.threadReplies.filter(r => r.threadId === th.id && r.official).slice(-1)[0];
       const mine = th.authorId === uid();
-      return '<div class="li clickable" style="align-items:flex-start;flex-direction:column;gap:6px" onclick="App.go(\'qa-thread/' + th.id + '\')">' +
+      return '<a class="li clickable" style="align-items:flex-start;flex-direction:column;gap:6px" href="#/qa-thread/' + th.id + '">' +
         '<div class="between" style="width:100%"><span class="small muted"><b>' + (mine ? t("cl.you") : esc(th.author)) + '</b> · ' + esc(App.forumAgo(th.createdAt, th.time)) + '</span>' +
         '<span class="badge ' + (ans ? "green" : "amber") + '">' + t(ans ? "cl.answered" : "cl.waiting") + '</span></div>' +
         '<div class="li-t">' + esc(I18N.field(th)) + '</div>' +
-        (ans ? '<div class="notice ok small" style="width:100%"><b>' + fill(t("cl.tutorAns"), { name: ans.author }) + '</b><br>' + esc(ans.text) + '</div>'
-          : '<div class="small muted">' + t("cl.waitingNote") + '</div>') + '</div>';
+        (ans ? '<div class="notice ok small" style="width:100%"><b>' + fill(t("cl.tutorAns"), { name: ans.author }) + '</b><br>' + esc(I18N.field(ans, "text")) + '</div>'
+          : '<div class="small muted">' + t("cl.waitingNote") + '</div>') + '</a>';
     }).join("") + '</div>' : '<p class="muted mt">' + t("cl.noQs") + '</p>';
     return form + list;
   }
@@ -674,7 +674,7 @@
         liveCard(l) + '</div>' +
       '</div>' +
       '<div class="lesson-backdrop" id="lesson-backdrop" onclick="App.student.closeLessonDrawer()"></div>' +
-      '<aside class="lesson-drawer" id="lesson-drawer" role="dialog" aria-modal="true" aria-label="' + esc(t("s.lessonList")) + '">' +
+      '<aside class="lesson-drawer" id="lesson-drawer" inert role="dialog" aria-modal="true" aria-label="' + esc(t("s.lessonList")) + '">' +
         '<div class="lesson-drawer-head"><b>' + t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(I18N.field(ch)) + '</b>' +
           '<button class="btn-icon" onclick="App.student.closeLessonDrawer()" aria-label="' + esc(t("a.close")) + '">' + ic("close") + '</button></div>' +
         '<div class="list lesson-drawer-list">' + rows + '</div></aside>';

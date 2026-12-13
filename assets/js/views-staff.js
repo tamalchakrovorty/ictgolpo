@@ -51,9 +51,9 @@
     return App.pageHead(t("t.content"), t("staff.lessonSub")) +
       '<div class="grid grid-2 editor-grid">' +
       '<div class="card p pad-l"><h3>' + t("staff.editor") + '</h3>' +
-      '<div class="field mt"><label class="label">' + t("staff.chapter") + '</label><select class="select">' + App.chaptersOf("c1").map(c => '<option>' + I18N.field(c) + '</option>').join("") + '</select></div>' +
-      '<div class="field"><label class="label">' + t("staff.lessonTitle") + '</label><input class="input" placeholder="' + t("staff.lessonExample") + '"></div>' +
-      '<div class="field"><label class="label">' + t("staff.url") + '</label><input class="input" placeholder="https://youtu.be/…"><div class="tiny muted mt-s">' + ic("info") + ' ' + t("staff.privateUrl") + '</div></div>' +
+      '<div class="field mt"><label class="label" for="staff-field-1">' + t("staff.chapter") + '</label><select id="staff-field-1" class="select">' + App.chaptersOf("c1").map(c => '<option>' + I18N.field(c) + '</option>').join("") + '</select></div>' +
+      '<div class="field"><label class="label" for="staff-field-2">' + t("staff.lessonTitle") + '</label><input id="staff-field-2" class="input" placeholder="' + t("staff.lessonExample") + '"></div>' +
+      '<div class="field"><label class="label" for="staff-field-3">' + t("staff.url") + '</label><input id="staff-field-3" class="input" placeholder="https://youtu.be/…"><div class="tiny muted mt-s">' + ic("info") + ' ' + t("staff.privateUrl") + '</div></div>' +
       '<div class="field"><label class="label">' + t("staff.notes") + '</label><div class="upload">' + ic("upload") + '<div class="small mt-s">' + t("staff.drop") + '</div></div></div>' +
       '<div class="row"><button class="btn btn-outline" onclick="App.toast(window.t(\'staff.saved\'))">' + t("staff.draft") + '</button><button class="btn btn-primary" onclick="App.toast(window.t(\'staff.published\'))">' + t("staff.publish") + '</button></div></div>' +
       '<div class="card p"><div class="between"><h3>' + t("staff.publishedList") + '</h3><span class="badge green">' + num(12) + ' ' + t("staff.live") + '</span></div>' +
@@ -64,8 +64,8 @@
   V["notes-manager"] = function () {
     return App.pageHead(t("t.notes"), t("staff.notesSub")) +
       '<div class="grid grid-2"><div class="card p pad-l"><h3>' + t("staff.addResource") + '</h3>' +
-      '<div class="field mt"><label class="label">' + t("staff.title") + '</label><input class="input" placeholder="' + t("staff.noteTitle") + '"></div>' +
-      '<div class="field"><label class="label">' + t("staff.type") + '</label><select class="select"><option>' + t("staff.pdf") + '</option><option>' + t("staff.image") + '</option><option>' + t("staff.formula") + '</option></select></div>' +
+      '<div class="field mt"><label class="label" for="staff-field-4">' + t("staff.title") + '</label><input id="staff-field-4" class="input" placeholder="' + t("staff.noteTitle") + '"></div>' +
+      '<div class="field"><label class="label" for="staff-field-5">' + t("staff.type") + '</label><select id="staff-field-5" class="select"><option>' + t("staff.pdf") + '</option><option>' + t("staff.image") + '</option><option>' + t("staff.formula") + '</option></select></div>' +
       '<div class="upload">' + ic("upload") + '<div class="small mt-s">' + t("staff.upload") + '</div></div>' +
       '<button class="btn btn-primary mt" onclick="App.toast(window.t(\'staff.resourceSaved\'))">' + t("staff.saveResource") + '</button></div>' +
       '<div class="card p"><h3>' + t("staff.library") + '</h3><div class="list mt-s">' +
@@ -196,10 +196,10 @@
   V["course-management"] = function () {
     return App.pageHead(t("a.courses"), t("staff.config")) +
       '<div class="grid grid-2" style="align-items:start"><div class="card p pad-l"><h3>' + t("staff.courseName") + '</h3>' +
-      '<div class="field mt"><label class="label">' + t("staff.courseTitle") + '</label><input class="input" value="' + t("staff.courseName") + '"></div>' +
-      '<div class="grid grid-2"><div class="field"><label class="label">' + t("staff.price") + '</label><input class="input" value="1490"></div>' +
-      '<div class="field"><label class="label">' + t("staff.duration") + '</label><input class="input" value="' + I18N.field(App.course("c1"), "duration") + '"></div></div>' +
-      '<div class="field"><label class="label">' + t("staff.enrollStatus") + '</label><select class="select"><option>' + t("staff.open") + '</option><option>' + t("staff.closed") + '</option><option>' + t("staff.soon") + '</option></select></div>' +
+      '<div class="field mt"><label class="label" for="staff-field-6">' + t("staff.courseTitle") + '</label><input id="staff-field-6" class="input" value="' + t("staff.courseName") + '"></div>' +
+      '<div class="grid grid-2"><div class="field"><label class="label" for="staff-field-7">' + t("staff.price") + '</label><input id="staff-field-7" class="input" value="1490"></div>' +
+      '<div class="field"><label class="label" for="staff-field-8">' + t("staff.duration") + '</label><input id="staff-field-8" class="input" value="' + I18N.field(App.course("c1"), "duration") + '"></div></div>' +
+      '<div class="field"><label class="label" for="staff-field-9">' + t("staff.enrollStatus") + '</label><select id="staff-field-9" class="select"><option>' + t("staff.open") + '</option><option>' + t("staff.closed") + '</option><option>' + t("staff.soon") + '</option></select></div>' +
       '<button class="btn btn-primary" onclick="App.toast(window.t(\'staff.configSaved\'))">' + t("staff.saveConfig") + '</button></div>' +
       '<div class="card p"><h3>' + t("staff.batchList") + '</h3><div class="list mt-s">' + DB.batches.map(b => '<div class="li"><span class="tile sm">' + ic("layers") + '</span><div class="grow"><div class="li-t">' + I18N.field(b, "name") + '</div><div class="li-s">' + num(b.enrolled) + '/' + num(b.seats) + ' · ৳' + num(b.price) + '</div></div>' + App.badgeFor(b.status) + '</div>').join("") + '</div></div></div>';
   };
@@ -236,9 +236,9 @@
     const s = DB.settings;
     return App.pageHead(t("a.settings"), t("staff.configure")) +
       '<div class="grid grid-2" style="align-items:start"><div class="card p pad-l"><h3>' + t("staff.site") + '</h3>' +
-      '<div class="field mt"><label class="label">' + t("staff.siteName") + '</label><input class="input" value="' + s.siteName + '"></div>' +
-      '<div class="field"><label class="label">' + t("staff.supportEmail") + '</label><input class="input" value="' + s.supportEmail + '"></div>' +
-      '<div class="field"><label class="label">' + t("staff.supportHours") + '</label><input class="input" value="' + I18N.hours(s.supportHours) + '"></div>' +
+      '<div class="field mt"><label class="label" for="staff-field-10">' + t("staff.siteName") + '</label><input id="staff-field-10" class="input" value="' + s.siteName + '"></div>' +
+      '<div class="field"><label class="label" for="staff-field-11">' + t("staff.supportEmail") + '</label><input id="staff-field-11" class="input" value="' + s.supportEmail + '"></div>' +
+      '<div class="field"><label class="label" for="staff-field-12">' + t("staff.supportHours") + '</label><input id="staff-field-12" class="input" value="' + I18N.hours(s.supportHours) + '"></div>' +
       '<button class="btn btn-primary" onclick="App.toast(window.t(\'staff.settingsSaved\'))">' + t("a.save") + '</button></div>' +
       '<div class="card p pad-l"><h3>' + t("staff.flags") + '</h3>' +
       flag(t("staff.indefinite"), s.features.contentAccessIndefinite, t("staff.approved")) +
@@ -263,7 +263,7 @@
   /* ============================ staff actions ============================ */
   App.staff = {
     toggleUser(id) { const u = DB.users.find(x => x.id === id); if (!u) return; u.active = !u.active; App.toast(u.name + ": " + t(u.active ? "staff.activeState" : "staff.suspended")); App.render(); },
-    invite() { App.modal({ title: t("staff.inviteUser"), body: '<div class="field"><label class="label">' + t("staff.email") + '</label><input class="input" placeholder="name@example.com"></div><div class="field"><label class="label">' + t("staff.role") + '</label><select class="select"><option value="STUDENT">' + t("role.STUDENT") + '</option><option value="TEACHER">' + t("role.TEACHER") + '</option><option value="MODERATOR">' + t("role.MODERATOR") + '</option></select></div>', footer: '<button class="btn btn-primary" onclick="App.closeModal();App.toast(window.t(\'staff.sent\'))">' + t("staff.send") + '</button>' }); },
+    invite() { App.modal({ title: t("staff.inviteUser"), body: '<div class="field"><label class="label" for="staff-field-13">' + t("staff.email") + '</label><input id="staff-field-13" class="input" placeholder="name@example.com"></div><div class="field"><label class="label" for="staff-field-14">' + t("staff.role") + '</label><select id="staff-field-14" class="select"><option value="STUDENT">' + t("role.STUDENT") + '</option><option value="TEACHER">' + t("role.TEACHER") + '</option><option value="MODERATOR">' + t("role.MODERATOR") + '</option></select></div>', footer: '<button class="btn btn-primary" onclick="App.closeModal();App.toast(window.t(\'staff.sent\'))">' + t("staff.send") + '</button>' }); },
     inviteStaff() {
       const name = (document.getElementById("st-name") || {}).value || "New Staff";
       const email = (document.getElementById("st-email") || {}).value || "staff@academy.edu";
@@ -272,9 +272,9 @@
       DB.auditLog.unshift({ id: "a" + Date.now(), actor: me().name, action: "STAFF_INVITED", target: email + " → " + role, time: new Date().toISOString().slice(0, 16).replace("T", " "), reason: "Invitation" });
       App.toast(t("staff.sent") + ": " + email); App.render();
     },
-    addQuestion() { App.modal({ title: t("staff.newQ"), body: '<div class="field"><label class="label">' + t("staff.type") + '</label><select class="select"><option>MCQ</option><option>CQ</option></select></div><div class="field"><label class="label">' + t("staff.question") + '</label><textarea class="textarea"></textarea></div><div class="field"><label class="label">' + t("staff.options") + '</label><textarea class="textarea"></textarea></div><div class="field"><label class="label">' + t("staff.explanation") + '</label><input class="input"></div>', footer: '<button class="btn btn-outline" onclick="App.closeModal()">' + t("a.cancel") + '</button><button class="btn btn-primary" onclick="App.closeModal();App.toast(window.t(\'staff.savedQ\'))">' + t("a.save") + '</button>' }); },
-    newExam() { App.modal({ title: t("staff.newWeekly"), body: '<div class="field"><label class="label">' + t("staff.title") + '</label><input class="input" placeholder="' + t("staff.example") + '"></div><div class="grid grid-2"><div class="field"><label class="label">MCQ</label><input class="input" value="30"></div><div class="field"><label class="label">CQ</label><input class="input" value="5"></div></div><div class="field"><label class="label">' + t("staff.opens") + '</label><input class="input" type="datetime-local"></div>', footer: '<button class="btn btn-primary" onclick="App.closeModal();App.toast(window.t(\'staff.scheduled\'))">' + t("staff.schedule") + '</button>' }); },
-    newLive() { App.modal({ title: t("staff.newLive"), body: '<div class="field"><label class="label">' + t("staff.title") + '</label><input class="input"></div><div class="field"><label class="label">' + t("staff.datetime") + '</label><input class="input" type="datetime-local"></div><div class="field"><label class="label">' + t("staff.youtube") + '</label><input class="input" placeholder="https://youtu.be/live…"></div>', footer: '<button class="btn btn-primary" onclick="App.closeModal();App.toast(window.t(\'staff.scheduledLive\'))">' + t("staff.schedule") + '</button>' }); },
+    addQuestion() { App.modal({ title: t("staff.newQ"), body: '<div class="field"><label class="label" for="staff-field-15">' + t("staff.type") + '</label><select id="staff-field-15" class="select"><option>MCQ</option><option>CQ</option></select></div><div class="field"><label class="label" for="staff-field-16">' + t("staff.question") + '</label><textarea id="staff-field-16" class="textarea"></textarea></div><div class="field"><label class="label" for="staff-field-17">' + t("staff.options") + '</label><textarea id="staff-field-17" class="textarea"></textarea></div><div class="field"><label class="label" for="staff-field-18">' + t("staff.explanation") + '</label><input id="staff-field-18" class="input"></div>', footer: '<button class="btn btn-outline" onclick="App.closeModal()">' + t("a.cancel") + '</button><button class="btn btn-primary" onclick="App.closeModal();App.toast(window.t(\'staff.savedQ\'))">' + t("a.save") + '</button>' }); },
+    newExam() { App.modal({ title: t("staff.newWeekly"), body: '<div class="field"><label class="label" for="staff-field-19">' + t("staff.title") + '</label><input id="staff-field-19" class="input" placeholder="' + t("staff.example") + '"></div><div class="grid grid-2"><div class="field"><label class="label" for="staff-field-20">MCQ</label><input id="staff-field-20" class="input" value="30"></div><div class="field"><label class="label" for="staff-field-21">CQ</label><input id="staff-field-21" class="input" value="5"></div></div><div class="field"><label class="label" for="staff-field-22">' + t("staff.opens") + '</label><input id="staff-field-22" class="input" type="datetime-local"></div>', footer: '<button class="btn btn-primary" onclick="App.closeModal();App.toast(window.t(\'staff.scheduled\'))">' + t("staff.schedule") + '</button>' }); },
+    newLive() { App.modal({ title: t("staff.newLive"), body: '<div class="field"><label class="label" for="staff-field-23">' + t("staff.title") + '</label><input id="staff-field-23" class="input"></div><div class="field"><label class="label" for="staff-field-24">' + t("staff.datetime") + '</label><input id="staff-field-24" class="input" type="datetime-local"></div><div class="field"><label class="label" for="staff-field-25">' + t("staff.youtube") + '</label><input id="staff-field-25" class="input" placeholder="https://youtu.be/live…"></div>', footer: '<button class="btn btn-primary" onclick="App.closeModal();App.toast(window.t(\'staff.scheduledLive\'))">' + t("staff.schedule") + '</button>' }); },
     approveReview(id) { const r = DB.reviews.find(x => x.id === id); if (r) { r.approved = true; App.toast(t("staff.approvedReview")); App.render(); } }
   };
 })();

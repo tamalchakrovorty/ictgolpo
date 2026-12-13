@@ -110,7 +110,7 @@
           '<button class="btn" style="background:#fff;color:#3563E9" onclick="App.go(\'courses\')">' + t("d.browseCourses") + ' ' + ic("arrowRight") + '</button>' +
           onGradBtn(t("d.watchPreview"), "play", "App.go('preview/c1')") +
         '</div>', "graduation") +
-      (rejected ? '<div class="notice warn">' + ic("alert") + ' ' + t("d.payRejected") + (rejected.staffNote ? ' — ' + rejected.staffNote : '') + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" onclick="App.go(\'payments\')">' + t("s.payments") + '</a>' + '</div>' : '') +
+      (rejected ? '<div class="notice warn">' + ic("alert") + ' ' + t("d.payRejected") + (rejected.staffNote ? ' — ' + rejected.staffNote : '') + ' <a style="color:var(--b2);font-weight:700;cursor:pointer" href="#/payments">' + t("s.payments") + '</a>' + '</div>' : '') +
       '<div class="section-head"><h2>' + t("d.perks") + '</h2></div>' +
       '<div class="grid grid-3">' +
         perk("video", t("d.perk1"), t("d.perk1s")) +
@@ -452,14 +452,14 @@
     const list = qaCourses(), cur = qcourse();
     return '<div class="qa-cats">' + list.map((c, i) => {
       const s = qaStats(c.id);
-      return '<div class="card hover qa-cat' + (c.id === cur ? " on" : "") + '" onclick="App.go(\'qa/c/' + c.id + '\')">' +
+      return '<a class="card hover qa-cat' + (c.id === cur ? " on" : "") + '" href="#/qa/c/' + c.id + '">' +
         '<div class="row"><span class="tile ' + QA_TONES[i % QA_TONES.length] + '">' + App.art("courses") + '</span>' +
         '<div class="grow"><b>' + qaEsc(I18N.field(c)) + '</b><div class="tiny muted">' + qaEsc(c.code || "") + (c.level ? ' · ' + qaEsc(c.level) : "") + '</div></div>' +
         (c.id === cur ? '<span class="badge blue">' + t("f.selected") + '</span>' : '') + '</div>' +
         '<p class="qa-cat-desc">' + qaEsc(I18N.field(c, "description") || I18N.field(c, "tagline") || "") + '</p>' +
         '<div class="qa-cat-foot"><span>' + ic("message") + ' ' + num(s.questions) + ' ' + t(s.questions === 1 ? "f.questionOne" : "f.questions") + '</span>' +
         '<span>' + ic("send") + ' ' + num(s.replies) + ' ' + t(s.replies === 1 ? "f.replyOne" : "f.replyMany") + '</span>' +
-        '<span class="qa-cat-arrow">' + ic("arrowRight") + '</span></div></div>';
+        '<span class="qa-cat-arrow">' + ic("arrowRight") + '</span></div></a>';
     }).join("") + '</div>';
   }
 
@@ -481,7 +481,7 @@
     const n = qaReplyCount(th.id), votes = th.upvotes || 0;
     const status = th.solvedReplyId ? ["f.solved", "green"] : th.status === "answered" ? ["f.answered", "green"] : ["f.waiting", "amber"];
     const snippet = I18N.field(th, "body").replace(/\s+/g, " ").trim();
-    return '<div class="li clickable qa-row" onclick="App.go(\'qa-thread/' + th.id + '\')">' +
+    return '<a class="li clickable qa-row" href="#/qa-thread/' + th.id + '">' +
       '<span class="tile sm">' + ic("message") + '</span><div class="grow"><div class="li-t qa-row-title">' + qaEsc(I18N.field(th)) +
         (th.pinned ? ' <span class="badge blue">' + t("f.pinned") + '</span>' : '') +
         (th.locked ? ' <span class="badge gray">' + t("f.locked") + '</span>' : '') + '</div>' +
@@ -490,7 +490,7 @@
       (snippet ? '<div class="qa-snippet">' + qaEsc(snippet) + '</div>' : '') + '</div>' +
       '<div class="qa-row-side"><span class="badge ' + status[1] + '">' + t(status[0]) + '</span>' +
       '<div class="qa-row-stats"><span title="' + qaEsc(t("f.votes")) + '">' + ic("star") + ' ' + num(votes) + '</span>' +
-      '<span title="' + qaEsc(t("f.replies")) + '">' + ic("message") + ' ' + num(n) + '</span></div></div></div>';
+      '<span title="' + qaEsc(t("f.replies")) + '">' + ic("message") + ' ' + num(n) + '</span></div></div></a>';
   }
 
   function qaToolbar() {
@@ -667,7 +667,7 @@
     const status = th.solvedReplyId ? ["f.solved", "green"] : th.status === "answered" ? ["f.answered", "green"] : ["f.waiting", "amber"];
     return '<div class="qa-thread-page"><button class="btn btn-ghost btn-sm" onclick="App.go(\'' + back + '\')">' + ic("arrowLeft") + backLabel + '</button>' +
       '<div class="qa-crumb mt-s">' +
-        (course ? '<a class="qa-crumb-link" onclick="App.go(\'qa/c/' + cid + '\')">' + qaEsc(I18N.field(course)) + '</a><span>›</span>' : '') +
+        (course ? '<a class="qa-crumb-link" href="#/qa/c/' + cid + '">' + qaEsc(I18N.field(course)) + '</a><span>›</span>' : '') +
         '<span>' + qaEsc(ch ? I18N.field(ch) : "") + '</span>' + (ls ? '<span>›</span><span>' + qaEsc(I18N.field(ls)) + '</span>' : '') + '</div>' +
       '<div class="card p pad-l mt-s qa-thread-card"><div class="between wrap qa-thread-top" style="gap:8px">' +
         '<span class="badge ' + status[1] + '">' + t(status[0]) + '</span>' +
@@ -739,12 +739,14 @@
     },
     setLessonDrawer(open) {
       const d = document.getElementById("lesson-drawer"), b = document.getElementById("lesson-backdrop"), btn = document.querySelector(".lesson-list-btn");
-      if (!d) return;
+      if (!d || open === d.classList.contains("show")) return;
       if (open) App.student.pauseLessonVideo();
+      d.inert = !open;
       d.classList.toggle("show", open);
       if (b) b.classList.toggle("show", open);
       if (btn) btn.setAttribute("aria-expanded", String(open));
       document.body.classList.toggle("lesson-drawer-open", open);
+      (open ? d.querySelector("button") : btn)?.focus({ preventScroll: true });
     },
     closeLessonDrawer() { App.student.setLessonDrawer(false); },
     ltab(btn, id) {
