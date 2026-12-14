@@ -3774,44 +3774,7 @@ a.card{display:block;color:inherit}
   .dash-score.is-me i{background:var(--action)}
 }
 
-/* ============================================================
-   Google Translate — scoped to dynamic user content only.
-   Native i18n (i18n.js) still owns all interface text. This layer
-   machine-translates .translatable-content (Q&A answers, reviews,
-   uploaded stories); every other region carries notranslate.
-   ============================================================ */
-
-/* Hide Google's default UI: dropdown, top banner, tooltip bubble and highlight. */
-#google_translate_element,.goog-te-gadget,.goog-te-banner-frame,.skiptranslate,
-#goog-gt-tt,.goog-tooltip,.goog-tooltip:hover{display:none !important}
-.goog-text-highlight{background:none !important;box-shadow:none !important}
-/* Google pushes the page down to fit its banner; put it back at the top. */
-body{top:0 !important}
-html{margin-top:0 !important}
-body.translated-ltr,body.translated-rtl{top:0 !important}
-/* On activation Google injects body{font-family:"Lohit Bengali"…!important},
-   which would restyle the whole interface. Restore our stack (the scoped
-   .translatable-content rules below are more specific and still win). */
-body.notranslate,html{font-family:var(--font) !important}
-
-/* Force our fonts onto translated content. Google wraps translated text in
-   <font>/<span> nodes carrying inline styles, so these rules use !important.
-   A single stack (var(--font)) now serves both languages, and Bengali keeps
-   0 letter-spacing + the roomier leading in either mode. */
-.translatable-content,
-.translatable-content :not(code):not(pre):not(kbd):not(samp),
-.translatable-content font{
-  font-family:var(--font) !important;
-  letter-spacing:0 !important;line-height:1.68 !important}
-/* Google's <font> wrappers must not change the font at all. */
-.translatable-content font{font:inherit}
-/* Code blocks stay monospace even when they sit inside translatable content. */
-.translatable-content :is(code,pre,kbd,samp){font-family:var(--font-code) !important;letter-spacing:0 !important}
-/* Bengali never uses letter-spacing — it breaks conjuncts. */
-html[data-lang="bn"] .translatable-content,
-html[data-lang="bn"] .translatable-content *{letter-spacing:0 !important}
-
-/* Segmented বাংলা | English switch (interface chrome — never translated). */
+/* Segmented বাংলা | English switch (interface chrome). */
 .lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
   background:var(--gl-fill-card,var(--surface-2));border:1px solid var(--line);flex:none;box-shadow:var(--shadow-xs)}
 .lang-switch .lang-opt{appearance:none;border:0;background:transparent;cursor:pointer;white-space:nowrap;position:relative;

@@ -250,18 +250,15 @@
 
   /* ---------------------- i18n ---------------------- */
   App.t = function (k, f) { return window.t(k, f); };
-  /* One toggle drives both layers: native i18n for all interface text, and the
-     Google widget for dynamic user content only (see gtranslate.js). */
+  /* One toggle drives the native i18n dictionary for all interface text. */
   App.setLang = function (l) {
     window.I18N.setLang(l);
-    if (window.GT) window.GT.setTarget(l);
     App.render();
   };
-  /* Segmented বাংলা | English control. It is interface chrome, so it is marked
-     notranslate — Google must never touch the language labels themselves. */
+  /* Segmented বাংলা | English control. */
   function langSwitch(cls) {
     const bn = I18N.getLang() === "bn";
-    return '<div class="lang-switch notranslate' + (cls ? " " + cls : "") + '" role="group" translate="no" aria-label="' + t("x.language") + '">' +
+    return '<div class="lang-switch' + (cls ? " " + cls : "") + '" role="group" aria-label="' + t("x.language") + '">' +
       '<button type="button" lang="bn" class="lang-opt' + (bn ? " on" : "") + '" aria-pressed="' + bn + '" onclick="App.setLang(\'bn\')">বাংলা</button>' +
       '<button type="button" lang="en" class="lang-opt' + (bn ? "" : " on") + '" aria-pressed="' + (!bn) + '" onclick="App.setLang(\'en\')">English</button>' +
       '</div>';
@@ -281,7 +278,7 @@
     const back = document.getElementById("app-modal");
     if (!back.classList.contains("show")) modalOpener = document.activeElement;
     back.innerHTML =
-      '<div class="modal notranslate ' + (opts.size || "") + '" role="dialog" aria-modal="true" translate="no" aria-labelledby="modal-title">' +
+      '<div class="modal ' + (opts.size || "") + '" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
       '<div class="modal-head"><h3 id="modal-title">' + (opts.title || t("a.confirm")) + '</h3>' +
       '<button class="btn-icon" onclick="App.closeModal()" aria-label="' + t("a.close") + '">' + ic('close') + '</button></div>' +
       '<div class="modal-body">' + (opts.body || "") + '</div>' +
@@ -308,7 +305,7 @@
     let bd = document.getElementById("app-sheet-bd"), sh = document.getElementById("app-sheet");
     if (!sh) {
       bd = document.createElement("div"); bd.id = "app-sheet-bd"; bd.className = "sheet-bd"; bd.onclick = function () { App.closeSheet(); };
-      sh = document.createElement("div"); sh.id = "app-sheet"; sh.className = "sheet notranslate"; sh.setAttribute("translate", "no"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-hidden", "true");
+      sh = document.createElement("div"); sh.id = "app-sheet"; sh.className = "sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-hidden", "true");
       sh.innerHTML = '<div class="sheet-grip" aria-hidden="true"></div><div class="sheet-body" id="app-sheet-body"></div>';
       document.body.appendChild(bd); document.body.appendChild(sh);
       sheetSwipe(sh);
@@ -645,7 +642,7 @@
 
   function topbar(title) {
     const unread = App.unreadCount();
-    return '<header class="topbar notranslate" translate="no">' +
+    return '<header class="topbar">' +
       '<a class="brand topbar-brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
       '<button class="btn-icon rail-toggle" onclick="App.toggleRail(this)" aria-controls="workspace-nav" aria-expanded="' + !compactRail + '" aria-label="' + t("x.sidebar") + '">' + ic("menu") + '</button>' +
       '<button class="btn-icon menu-btn" id="menu-btn" onclick="App.toggleSidebar()" aria-label="' + t("md.open") + '" aria-expanded="false" aria-controls="m-drawer">' + ic("menu") + '</button>' +
@@ -911,7 +908,7 @@
   };
   function sidebar(role, route) {
     const items = NAV[role] || [];
-    let html = '<nav id="workspace-nav" class="sidebar notranslate" translate="no" aria-label="' + t("md.tabs") + '"><a class="brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand() + '</a>';
+    let html = '<nav id="workspace-nav" class="sidebar" aria-label="' + t("md.tabs") + '"><a class="brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand() + '</a>';
     items.forEach(it => {
       if (it.g) { html += '<div class="nav-group">' + t("ng." + it.g, it.g) + '</div>'; return; }
       const on = App.navKey(route) === it.k;
@@ -940,13 +937,13 @@
         ["practice", "checkCircle", "bn.practice", ["practice", "practice-run", "practice-set", "qbank", "cq", "extra"]],
         ["weekly-exams", "calendar", "bn.exams", ["weekly-exams", "exam", "demo-exams", "result"]], ["qa", "message", "bn.qa", ["qa", "qa-thread"]]];
       const qaOpen = navCounts(role).qa || 0;
-      return '<nav class="bottom-nav student-dock notranslate" translate="no" aria-label="' + t("md.tabs") + '">' + pick.map(p => {
+      return '<nav class="bottom-nav student-dock" aria-label="' + t("md.tabs") + '">' + pick.map(p => {
         const on = p[3].indexOf(route) > -1;
         const badge = p[0] === "qa" && qaOpen ? '<span class="nt-dot" aria-hidden="true">' + window.n_(qaOpen > 9 ? "9+" : qaOpen) + '</span>' : "";
         return '<button class="bn ' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : '') + ' onclick="App.go(\'' + p[0] + '\')"' + (badge ? ' aria-label="' + t(p[2]) + ' · ' + window.n_(qaOpen) + '"' : '') + '>' + '<span class="bn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + ({home:"home",book:"find",checkCircle:"practice",calendar:"trophy",message:"chat"}[p[1]]) + '"/></svg>' + badge + '</span><span>' + t(p[2]) + '</span></button>';
       }).join("") + '</nav>';
     }
-    return '<nav class="bottom-nav notranslate" translate="no" aria-label="' + t("md.tabs") + '">' + primary.map(it => bnBtn(it, route)).join("") + '</nav>';
+    return '<nav class="bottom-nav" aria-label="' + t("md.tabs") + '">' + primary.map(it => bnBtn(it, route)).join("") + '</nav>';
   }
 
   App.attrRoute = route => String(route).replace(/[^a-z0-9-]/gi, "");
@@ -963,7 +960,7 @@
     const u = App.state.user;
     const links = [["home", "nav.home"], ["courses", "nav.courses"], ["about", "nav.about"], ["contact", "nav.contact"]];
     const active = route === "course" ? "courses" : route;
-    return '<header class="pub-header notranslate" translate="no"><div class="inner">' +
+    return '<header class="pub-header"><div class="inner">' +
       '<a class="brand" href="#/home" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
       '<nav class="pub-nav">' + links.map(([key, label]) => '<a href="#/' + key + '"' +
         (active === key ? ' aria-current="page"' : '') + '>' + t(label) + '</a>').join("") + '</nav>' +
@@ -1002,7 +999,7 @@
       ["about", "nav.about", "info"], ["contact", "nav.contact", "mail"], ["faq", "nav.faq", "help"]
     ];
     return '<div class="pub-backdrop" id="pub-backdrop" onclick="App.togglePubDrawer()"></div>' +
-      '<aside class="pub-drawer notranslate" id="pub-drawer" inert translate="no" role="dialog" aria-modal="true" aria-label="' + t("md.title") + '">' +
+      '<aside class="pub-drawer" id="pub-drawer" inert role="dialog" aria-modal="true" aria-label="' + t("md.title") + '">' +
       '<div class="between mb">' +
       '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" href="#/home">' + brand(true) + '</a>' +
       '<button class="btn-icon" onclick="App.togglePubDrawer()" aria-label="' + t("a.close") + '">' + ic("close") + '</button></div>' +
@@ -1082,7 +1079,7 @@
     const methods = pay.gateway === "SSLCommerz" ? '<div class="foot-pay">' +
       '<img src="assets/sslcommerz.png" width="448" height="86" alt="SSLCommerz">' +
       '<span>' + t("ft.payVia") + '</span></div>' : '';
-    return '<footer class="pub-footer notranslate" translate="no">' +
+    return '<footer class="pub-footer">' +
       '<svg class="foot-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
       '<path fill="var(--foot-bg)" stroke="var(--wave-edge)" vector-effect="non-scaling-stroke" ' +
       'd="M-8 14C420 92 905 -34 1448 28V72H-8Z"/></svg>' +
@@ -1290,9 +1287,6 @@
     document.documentElement.setAttribute("data-theme", App.state.theme);
     document.documentElement.setAttribute("lang", I18N.getLang());
     document.documentElement.setAttribute("data-lang", I18N.getLang());
-    if (window.GT) window.GT.init(I18N.getLang());
-    /* Re-apply Google translation to freshly rendered dynamic content. */
-    if (window.GT) App.afterRender(function () { window.GT.refresh(); });
     App.dbLoad();
     restore();
     App.forumLoad();

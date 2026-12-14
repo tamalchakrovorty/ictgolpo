@@ -21,7 +21,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const arg = process.argv[2];
 const OUT = path.resolve(ROOT, arg && arg !== "-" ? arg : "ict-golpo.html");
 const IMG_SRC = path.join(ROOT, "assets", "hero-mobile.webp");
-const JS_ORDER = ["data", "i18n", "gtranslate", "app", "views-public", "views-student", "views-staff", "views-commerce", "views-exams", "views-course", "views-practice", "views-hub", "views-account"];
+const JS_ORDER = ["data", "i18n", "app", "views-public", "views-student", "views-staff", "views-commerce", "views-exams", "views-course", "views-practice", "views-hub", "views-account"];
 
 const read = (p) => readFileSync(p, "utf8");
 const kb = (n) => (n / 1024).toFixed(1) + " KB";
