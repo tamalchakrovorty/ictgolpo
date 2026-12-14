@@ -1060,9 +1060,8 @@
       t("ft.payVia").split(" · ").map(method => '<li>' + method + '</li>').join("") + '</ul>' : '';
     return '<footer class="pub-footer">' +
       '<svg class="foot-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-      '<path fill="var(--wave-back)" d="M0 30Q216 -18 460 14T980 18T1440 22V64H0Z"/>' +
-      '<path fill="var(--wave-front)" d="M0 20Q216 62 460 34T980 32T1440 38V64H0Z"/>' +
-      '<path fill="var(--foot-bg)" d="M0 44Q216 70 460 50T980 48T1440 46V64H0Z"/></svg>' +
+      '<path fill="var(--foot-bg)" stroke="var(--wave-edge)" vector-effect="non-scaling-stroke" ' +
+      'd="M-8 14C420 92 905 -34 1448 28V72H-8Z"/></svg>' +
       '<div class="inner"><div class="foot-grid">' +
       '<div class="foot-brandcol"><a class="foot-brand" href="#/home">' + brand() + '</a><p>' + t("ft.rights") + '</p></div>' +
       '<div class="foot-col"><h2>' + t("ft.explore") + '</h2>' + explore + '</div>' +

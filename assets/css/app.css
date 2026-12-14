@@ -651,11 +651,11 @@ table.data tr:hover td{background:var(--surface-2)}
 @media(max-width:760px){
   .hero{padding:30px}.hero h1{font-size:27px}
 }
-/* Public footer: a layered crest bridges the page and the quiet link area. */
-.pub-footer{--crest:64px;--foot-bg:#f5f9fe;--wave-back:#d5e7fa;--wave-front:#e8f2fc;
+/* Public footer: a single shallow curve with a constant-width edge. */
+.pub-footer{--crest:64px;--foot-bg:#f5f9fe;--wave-edge:#b6d1ed;
   --ink:#17365d;--ink-2:#526783;--line:#dfe9f4;--action:#17568e;
   position:relative;margin-top:calc(24px + var(--crest));background:var(--foot-bg);color:var(--ink-2)}
-[data-theme=dark] .pub-footer{--foot-bg:#142137;--wave-back:#294d77;--wave-front:#1c3453;
+[data-theme=dark] .pub-footer{--foot-bg:#142137;--wave-edge:#345475;
   --ink:#e5f1ff;--ink-2:#bcd2eb;--line:#304561;--action:#99d6ff}
 .pub-footer .foot-wave{position:absolute;bottom:calc(100% - 1px);left:0;width:100%;height:var(--crest);pointer-events:none}
 .pub-footer .inner{max-width:1200px;margin:auto;padding-inline:20px}
