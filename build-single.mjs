@@ -35,7 +35,7 @@ const fontDir = path.join(ROOT, "assets", "fonts");
 const css = read(path.join(ROOT, "assets", "css", "app.css"))
   .replace(/url\("\.\.\/fonts\/([\w-]+)\.woff2"\)/g, (_, family) => {
     const data = readFileSync(path.join(fontDir, family + ".woff2"));
-    const lic = [family + "-OFL.txt", family + "-GPL.txt"].find(f => existsSync(path.join(fontDir, f)));
+    const lic = [family + "-OFL.txt", family + "-GPL.txt", family + "-LICENSE.txt"].find(f => existsSync(path.join(fontDir, f)));
     return `/* ${read(path.join(fontDir, lic))} */url("data:font/woff2;base64,${data.toString("base64")}")`;
   });
 const js = JS_ORDER.map(name => read(path.join(ROOT, "assets", "js", name + ".js")));
