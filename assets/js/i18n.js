@@ -624,7 +624,7 @@
     "nt.accessOffT": "Course access removed", "nt.accessOffB": "Your access to {course} was removed: {reason}",
     "nt.welcomeT": "Welcome to ICT GOLPO", "nt.welcomeB": "Hi {name}, your account is ready. Pick a course to start.",
     "nt.pwT": "Password changed", "nt.pwB": "Your password was changed. If this wasn't you, contact support.",
-    "ft.payVia": "SSLCommerz · bKash · Nagad · Rocket · Card",
+    "ft.payVia": "bKash · Nagad · Rocket · Card",
     "ft.top": "Back to top",
     "ft.helpPolicies": "Support & policies",
     /* ---- Phase 3: course page, lesson page, player ---- */
@@ -1821,7 +1821,7 @@
     "nt.accessOffT": "কোর্স অ্যাক্সেস সরানো হয়েছে", "nt.accessOffB": "{course}-এ আপনার অ্যাক্সেস সরানো হয়েছে: {reason}",
     "nt.welcomeT": "ICT GOLPO-তে স্বাগতম", "nt.welcomeB": "হ্যালো {name}, আপনার অ্যাকাউন্ট তৈরি। শুরু করতে একটি কোর্স বেছে নিন।",
     "nt.pwT": "পাসওয়ার্ড বদলানো হয়েছে", "nt.pwB": "আপনার পাসওয়ার্ড বদলানো হয়েছে। এটি আপনি না করলে সাপোর্টে যোগাযোগ করুন।",
-    "ft.payVia": "SSLCommerz · বিকাশ · নগদ · রকেট · কার্ড",
+    "ft.payVia": "বিকাশ · নগদ · রকেট · কার্ড",
     "ft.top": "উপরে ফিরে যান",
     "ft.helpPolicies": "সহায়তা ও নীতিমালা",
     /* ---- Phase 3: কোর্স পেজ, লেসন পেজ, প্লেয়ার ---- */

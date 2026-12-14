@@ -51,6 +51,9 @@ let out = html
   });
 
 out = out.split("assets/hero-mobile.webp").join(dataUri);
+// Source: https://invoice.sslcommerz.com/images/logo.png
+out = out.replaceAll("assets/sslcommerz.png", "data:image/png;base64," +
+  readFileSync(path.join(ROOT, "assets", "sslcommerz.png")).toString("base64"));
 
 if (out.includes("assets/css/app.css") || out.includes("assets/js/")) {
   throw new Error("bundle incomplete — a local asset reference survived inlining");

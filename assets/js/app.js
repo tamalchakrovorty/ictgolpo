@@ -1064,22 +1064,23 @@
     const help = links([["faq", "nav.faq"], ["contact", "nav.contact"]]);
     const policies = links([["privacy", "ft.privacy"], ["terms", "ft.terms"], ["refund", "ft.refund"]]);
     const group = (title, items) => '<details><summary>' + t(title) + ic("chevronDown") + '</summary>' + items + '</details>';
-    const methods = pay.gateway ? '<ul class="foot-pay" aria-label="' + t("ft.payments") + '">' +
-      t("ft.payVia").split(" · ").map(method => '<li>' + method + '</li>').join("") + '</ul>' : '';
+    const methods = pay.gateway === "SSLCommerz" ? '<div class="foot-pay">' +
+      '<img src="assets/sslcommerz.png" width="448" height="86" alt="SSLCommerz">' +
+      '<span>' + t("ft.payVia") + '</span></div>' : '';
     return '<footer class="pub-footer">' +
       '<svg class="foot-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
       '<path fill="var(--foot-bg)" stroke="var(--wave-edge)" vector-effect="non-scaling-stroke" ' +
       'd="M-8 14C420 92 905 -34 1448 28V72H-8Z"/></svg>' +
       '<div class="inner"><div class="foot-grid">' +
-      '<div class="foot-brandcol"><a class="foot-brand" href="#/home">' + brand() + '</a><p>' + t("ft.rights") + '</p></div>' +
-      '<div class="foot-col"><h2>' + t("ft.explore") + '</h2>' + explore + '</div>' +
-      '<div class="foot-col"><h2>' + t("ft.helpPolicies") + '</h2>' + help + policies + '</div>' +
-      '<div class="foot-folds">' + group("ft.explore", explore) + group("ft.support", help) + group("ft.policies", policies) + '</div>' +
-      '<div class="foot-contact"><h2>' + t("ft.contact") + '</h2>' +
+      '<div class="foot-contact"><a class="foot-brand" href="#/home">' + brand() + '</a>' +
       (s.supportEmail ? '<a href="mailto:' + s.supportEmail + '">' + ic("mail") + s.supportEmail + '</a>' : '') +
-      (s.supportHours ? '<div class="foot-hours">' + ic("clock") + I18N.hours(s.supportHours) + '</div>' : '') + '</div></div>' +
+      (s.supportHours ? '<div class="foot-hours">' + ic("clock") + I18N.hours(s.supportHours) + '</div>' : '') + '</div>' +
+      '<div class="foot-col"><h2>' + t("ft.explore") + '</h2>' + explore + '</div>' +
+      '<div class="foot-col"><h2>' + t("ft.support") + '</h2>' + help + '</div>' +
+      '<div class="foot-col"><h2>' + t("ft.policies") + '</h2>' + policies + '</div>' +
+      '<div class="foot-folds">' + group("ft.explore", explore) + group("ft.support", help) + group("ft.policies", policies) + '</div>' +
+      '<button type="button" class="foot-top" aria-label="' + t("ft.top") + '" title="' + t("ft.top") + '" onclick="App.backToTop()">' + ic("arrowRight") + '</button></div>' +
       '<div class="foot-bottom"><div class="foot-copy">© ' + window.n_(new Date().getFullYear()) + ' ' + t("brand.name") + '</div>' + methods +
-      '<button type="button" class="foot-top" onclick="App.backToTop()">' + t("ft.top") + ic("arrowRight") + '</button>' +
       '</div></div></footer>';
   }
 

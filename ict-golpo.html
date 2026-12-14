@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T16:36:58Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T16:40:04Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -948,51 +948,50 @@ table.data tr:hover td{background:var(--surface-2)}
   --ink:#e5f1ff;--ink-2:#bcd2eb;--line:#304561;--action:#99d6ff}
 .pub-footer .foot-wave{position:absolute;bottom:calc(100% - 1px);left:0;width:100%;height:var(--crest);pointer-events:none}
 .pub-footer .inner{max-width:1200px;margin:auto;padding-inline:20px}
-.foot-grid{display:grid;grid-template-columns:1.25fr .8fr 1fr 1.2fr;gap:var(--space-6);padding-block:28px}
+.foot-grid{display:grid;grid-template-columns:1.8fr .85fr 1fr 1fr auto;gap:var(--space-6);padding-block:22px 30px}
 .foot-grid>*{min-width:0}
 .foot-grid h2{font-size:15px;color:var(--ink);margin:6px 0 12px}
 .foot-folds{display:none}
 .foot-brand,.foot-hours,.foot-contact a,.foot-top,.foot-folds summary{display:flex;align-items:center;gap:10px}
-.foot-brand{width:fit-content;color:var(--ink)}
+.foot-brand{width:fit-content;color:var(--ink);margin-bottom:14px}
 .foot-brand b{font-size:17px;font-weight:800}
 .foot-brand small{display:block;font-size:13px;margin-top:3px;color:var(--ink-2)}
-.foot-brandcol p{margin:16px 0 0;font-size:14px;max-width:28ch}
 .foot-grid a:not(.foot-brand){width:fit-content;max-width:100%;padding-block:6px;font-size:14px;font-weight:550;overflow-wrap:anywhere}
 .foot-col a,.foot-folds a{display:block}
-.foot-hours{align-items:flex-start;font-size:13px;margin-top:8px;line-height:1.65}
+.foot-hours{align-items:flex-start;font-size:13px;margin-top:4px;line-height:1.65}
 .foot-hours svg{margin-top:2px}
 .foot-grid a:not(.foot-brand):hover,.foot-top:hover{color:var(--action);text-decoration:underline;text-underline-offset:4px}
 .pub-footer .inner svg{width:17px;height:17px;flex:none;color:var(--action)}
-.foot-bottom,.foot-pay{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-.foot-bottom{justify-content:space-between;gap:12px;padding-block:14px;border-top:1px solid var(--line);font-size:13px}
-.foot-pay{list-style:none;margin:0;padding:0;gap:4px 0;font-weight:700;color:var(--ink-2)}
-.foot-pay li{padding-inline:10px;line-height:1.3}
-.foot-pay li+li{border-left:1px solid var(--line-2)}
-.foot-top{border:0;background:none;min-height:var(--touch);padding:0;color:var(--action);font-weight:750;cursor:pointer}
+.foot-bottom,.foot-pay{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.foot-bottom{justify-content:space-between;padding-block:20px;border-top:1px solid var(--line);font-size:13px}
+.foot-pay img{display:block;width:118px;height:auto}
+.foot-pay span{font-weight:600}
+.foot-top{justify-content:center;align-self:start;border:1px solid var(--wave-edge);background:transparent;
+  width:var(--touch);height:var(--touch);border-radius:50%;padding:0;cursor:pointer}
+.foot-top:hover{background:var(--surface)}
 .foot-top svg{transform:rotate(-90deg)}
 @media(max-width:960px){
   .pub-footer{--crest:48px}
-  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
-  .foot-brandcol{grid-row:1}.foot-contact{grid-area:1/2}
-  .foot-pay{order:-1;width:100%}
+  .foot-grid{grid-template-columns:1.6fr .8fr 1fr 1fr auto;gap:14px}
 }
 @media(max-width:760px){
   .pub-footer{--crest:36px;margin-top:calc(12px + var(--crest))}
   .pub-footer .inner{max-width:540px;padding-inline:20px}
-  .foot-grid{display:block;padding-block:14px 20px}
-  .foot-brand{margin:0 auto 20px}
-  .foot-col,.foot-contact h2,.foot-brandcol p{display:none}
-  .foot-folds{display:block;border-block:1px solid var(--line)}
+  .foot-grid{position:relative;display:block;padding-block:14px 0}
+  .foot-top{position:absolute;top:14px;right:0}
+  .foot-brand{max-width:calc(100% - 52px);margin-bottom:10px}
+  .foot-col{display:none}
+  .foot-folds{display:block;border-top:1px solid var(--line)}
   .foot-folds details+details{border-top:1px solid var(--line)}
   .foot-folds summary{min-height:50px;justify-content:space-between;list-style:none;cursor:pointer;color:var(--ink);font-size:15px;font-weight:750}
   .foot-folds summary::-webkit-details-marker{display:none}
   .foot-folds details[open] svg{transform:rotate(180deg)}
   .foot-folds details[open]{padding-bottom:8px}
   .foot-grid .foot-folds a{display:flex;align-items:center;min-height:var(--touch);padding-inline:10px}
-  .foot-contact{padding-top:12px}.foot-contact a{min-height:var(--touch)}.foot-hours{margin-top:0}
-  .foot-bottom{padding-block:18px max(12px,env(safe-area-inset-bottom));gap:10px;font-size:12px}
-  .foot-pay li{padding-inline:6px}
-  .foot-pay li:first-child{padding-left:0}.foot-pay li:last-child{padding-right:0}
+  .foot-contact{padding-bottom:20px}.foot-contact a{min-height:var(--touch)}.foot-hours{margin-top:0}
+  .foot-bottom{flex-direction:column;padding-block:20px max(20px,env(safe-area-inset-bottom));gap:16px;font-size:12px}
+  .foot-pay{order:-1;gap:8px 12px;text-align:center}
+  .foot-pay img{width:108px}
 }
 @media(min-width:1280px){
   .pub-wrap,.pub-header .inner,.pub-footer .inner{max-width:1280px}
@@ -5024,7 +5023,7 @@ a.card{display:block;color:inherit}
     "nt.accessOffT": "Course access removed", "nt.accessOffB": "Your access to {course} was removed: {reason}",
     "nt.welcomeT": "Welcome to ICT GOLPO", "nt.welcomeB": "Hi {name}, your account is ready. Pick a course to start.",
     "nt.pwT": "Password changed", "nt.pwB": "Your password was changed. If this wasn't you, contact support.",
-    "ft.payVia": "SSLCommerz · bKash · Nagad · Rocket · Card",
+    "ft.payVia": "bKash · Nagad · Rocket · Card",
     "ft.top": "Back to top",
     "ft.helpPolicies": "Support & policies",
     /* ---- Phase 3: course page, lesson page, player ---- */
@@ -6221,7 +6220,7 @@ a.card{display:block;color:inherit}
     "nt.accessOffT": "কোর্স অ্যাক্সেস সরানো হয়েছে", "nt.accessOffB": "{course}-এ আপনার অ্যাক্সেস সরানো হয়েছে: {reason}",
     "nt.welcomeT": "ICT GOLPO-তে স্বাগতম", "nt.welcomeB": "হ্যালো {name}, আপনার অ্যাকাউন্ট তৈরি। শুরু করতে একটি কোর্স বেছে নিন।",
     "nt.pwT": "পাসওয়ার্ড বদলানো হয়েছে", "nt.pwB": "আপনার পাসওয়ার্ড বদলানো হয়েছে। এটি আপনি না করলে সাপোর্টে যোগাযোগ করুন।",
-    "ft.payVia": "SSLCommerz · বিকাশ · নগদ · রকেট · কার্ড",
+    "ft.payVia": "বিকাশ · নগদ · রকেট · কার্ড",
     "ft.top": "উপরে ফিরে যান",
     "ft.helpPolicies": "সহায়তা ও নীতিমালা",
     /* ---- Phase 3: কোর্স পেজ, লেসন পেজ, প্লেয়ার ---- */
@@ -8193,22 +8192,23 @@ a.card{display:block;color:inherit}
     const help = links([["faq", "nav.faq"], ["contact", "nav.contact"]]);
     const policies = links([["privacy", "ft.privacy"], ["terms", "ft.terms"], ["refund", "ft.refund"]]);
     const group = (title, items) => '<details><summary>' + t(title) + ic("chevronDown") + '</summary>' + items + '</details>';
-    const methods = pay.gateway ? '<ul class="foot-pay" aria-label="' + t("ft.payments") + '">' +
-      t("ft.payVia").split(" · ").map(method => '<li>' + method + '</li>').join("") + '</ul>' : '';
+    const methods = pay.gateway === "SSLCommerz" ? '<div class="foot-pay">' +
+      '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcAAAABWCAYAAABYbUaZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFGmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDggNzkuMTY0MDM2LCAyMDE5LzA4LzEzLTAxOjA2OjU3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjAtMDYtMjVUMTE6NDc6MDcrMDY6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDIwLTA2LTI1VDEyOjAwOjUyKzA2OjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIwLTA2LTI1VDEyOjAwOjUyKzA2OjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmFlOGQ1ZTNkLWZhOWYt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" width="448" height="86" alt="SSLCommerz">' +
+      '<span>' + t("ft.payVia") + '</span></div>' : '';
     return '<footer class="pub-footer">' +
       '<svg class="foot-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
       '<path fill="var(--foot-bg)" stroke="var(--wave-edge)" vector-effect="non-scaling-stroke" ' +
       'd="M-8 14C420 92 905 -34 1448 28V72H-8Z"/></svg>' +
       '<div class="inner"><div class="foot-grid">' +
-      '<div class="foot-brandcol"><a class="foot-brand" href="#/home">' + brand() + '</a><p>' + t("ft.rights") + '</p></div>' +
-      '<div class="foot-col"><h2>' + t("ft.explore") + '</h2>' + explore + '</div>' +
-      '<div class="foot-col"><h2>' + t("ft.helpPolicies") + '</h2>' + help + policies + '</div>' +
-      '<div class="foot-folds">' + group("ft.explore", explore) + group("ft.support", help) + group("ft.policies", policies) + '</div>' +
-      '<div class="foot-contact"><h2>' + t("ft.contact") + '</h2>' +
+      '<div class="foot-contact"><a class="foot-brand" href="#/home">' + brand() + '</a>' +
       (s.supportEmail ? '<a href="mailto:' + s.supportEmail + '">' + ic("mail") + s.supportEmail + '</a>' : '') +
-      (s.supportHours ? '<div class="foot-hours">' + ic("clock") + I18N.hours(s.supportHours) + '</div>' : '') + '</div></div>' +
+      (s.supportHours ? '<div class="foot-hours">' + ic("clock") + I18N.hours(s.supportHours) + '</div>' : '') + '</div>' +
+      '<div class="foot-col"><h2>' + t("ft.explore") + '</h2>' + explore + '</div>' +
+      '<div class="foot-col"><h2>' + t("ft.support") + '</h2>' + help + '</div>' +
+      '<div class="foot-col"><h2>' + t("ft.policies") + '</h2>' + policies + '</div>' +
+      '<div class="foot-folds">' + group("ft.explore", explore) + group("ft.support", help) + group("ft.policies", policies) + '</div>' +
+      '<button type="button" class="foot-top" aria-label="' + t("ft.top") + '" title="' + t("ft.top") + '" onclick="App.backToTop()">' + ic("arrowRight") + '</button></div>' +
       '<div class="foot-bottom"><div class="foot-copy">© ' + window.n_(new Date().getFullYear()) + ' ' + t("brand.name") + '</div>' + methods +
-      '<button type="button" class="foot-top" onclick="App.backToTop()">' + t("ft.top") + ic("arrowRight") + '</button>' +
       '</div></div></footer>';
   }
 
