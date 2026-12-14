@@ -71,7 +71,7 @@
     const pct = Math.round(enBatch.enrolled / Math.max(1, enBatch.seats) * 100);
     const reviews = DB.reviews.filter(r => r.approved).map(r =>
       '<div class="review"><div class="stars">' + "★".repeat(r.rating) + "☆".repeat(5 - r.rating) + '</div>' +
-      '<p class="mt-s" style="color:var(--ink-2)">“' + I18N.field(r, "text") + '”</p><b class="small">— ' + r.student + '</b></div>').join("");
+      '<p class="mt-s translatable-content" translate="yes" style="color:var(--ink-2)">“' + I18N.field(r, "text") + '”</p><b class="small">— ' + r.student + '</b></div>').join("");
     return '<div class="pub-wrap home-page">' +
 
       /* hero — copy + desktop enrollment card */
@@ -210,7 +210,7 @@
     const details='<h2>'+t("c.included")+'</h2><ul class="includes-grid">'+includes.map(([art,label])=>'<li>'+App.art(art)+courseText(label)+'</li>').join("")+
       '</ul><h2>'+t("c.about")+'</h2><p>'+courseText(I18N.field(c, "description"))+'</p><h2>'+courseCopy("Batches","ব্যাচসমূহ")+'</h2><ul class="batch-index">'+batchList+'</ul>';
     const reviews=DB.reviews.filter(r=>r.approved&&(!r.courseId||r.courseId===c.id));
-    const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote>'+courseText(I18N.field(r, "text"))+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
+    const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote class="translatable-content" translate="yes">'+courseText(I18N.field(r, "text"))+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
       (!reviews.length?'<p>'+courseCopy("No reviews yet.","এখনও কোনো রিভিউ নেই।")+'</p>':'');
     return '<div class="pub-wrap course-sheet has-cta"><a class="course-back" href="'+(action.member?'#/my-courses':'#/courses')+'">'+ic("arrowLeft")+' '+(action.member?t("s.myCourses"):t("nav.courses"))+
       '</a><div class="course-columns"><div>'+cover+'<div class="mobile-purchase">'+controls+sample+'</div><div class="course-sections">'+tabbar+panel("syllabus",syllabus)+panel("details",details)+panel("reviews",feedback)+'</div></div>'+

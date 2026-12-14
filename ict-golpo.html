@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T17:28:05Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T18:18:45Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -829,7 +829,7 @@ Public License instead of this License.
 }
 
 /* Script and viewport are independent: changing the UI language updates the scale live. */
-:root[lang=bn]{
+:root[data-lang=bn]{
   --font:"Bangla","Noto Sans Bengali","Plus Jakarta Sans",system-ui,sans-serif;
   --text-hero:33px;--text-page:27px;--text-section:23px;--text-card:20px;
   --text-body:19px;--text-secondary:16.5px;--text-meta:15px;--text-button:17.5px;--text-reading:21px;
@@ -838,14 +838,14 @@ Public License instead of this License.
 @media(min-width:601px){
   :root{--text-hero:34px;--text-page:26px;--text-section:21px;--text-card:18px;
     --text-body:15px;--text-secondary:14px;--text-meta:13.5px;--text-button:15px;--text-reading:17px}
-  :root[lang=bn]{--text-hero:46px;--text-page:32px;--text-section:27px;--text-card:22px;
+  :root[data-lang=bn]{--text-hero:46px;--text-page:32px;--text-section:27px;--text-card:22px;
     --text-body:21px;--text-secondary:18.5px;--text-meta:17px;--text-button:19.5px;--text-reading:23px;
     --leading:1.65;--heading-leading:1.48}
 }
 @media(min-width:1025px){
   :root{--text-hero:clamp(40px,3.2vw,44px);--text-page:30px;--text-section:22px;--text-card:17px;
     --text-body:16px;--text-reading:18px}
-  :root[lang=bn]{--text-hero:56px;--text-page:38px;--text-section:30px;--text-card:23px;
+  :root[data-lang=bn]{--text-hero:56px;--text-page:38px;--text-section:30px;--text-card:23px;
     --text-body:22px;--text-secondary:19px;--text-meta:17px;--text-button:20px;--text-reading:24px;
     --heading-leading:1.45}
 }
@@ -2252,7 +2252,7 @@ table.data tr:hover td{background:var(--surface-2)}
 .px .page-sub{margin-top:2px}
 .px-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .px-eyebrow.dark{color:var(--b2)}
-html[lang="bn"] .px-eyebrow{letter-spacing:0;font-size:11.5px}
+html[data-lang="bn"] .px-eyebrow{letter-spacing:0;font-size:11.5px}
 /* hero */
 .px-hero{position:relative;overflow:hidden;padding:18px;border-radius:var(--r-lg);color:#fff;
   background:radial-gradient(circle at 100% 0,rgba(255,255,255,.18),transparent 46%),var(--scrim),var(--grad);
@@ -2298,7 +2298,7 @@ html[lang="bn"] .px-eyebrow{letter-spacing:0;font-size:11.5px}
 .px>.between+.px-search{margin-top:-6px}
 /* lists */
 .px-h{font-size:12px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted);margin:0 0 8px 4px}
-html[lang="bn"] .px-h{letter-spacing:0;font-size:13px}
+html[data-lang="bn"] .px-h{letter-spacing:0;font-size:13px}
 .px-h.sm{margin:16px 0 4px 2px}
 .px-panel{padding:2px 14px;border-radius:var(--r-md);border:1px solid var(--gl-line);background:var(--gl-fill);
   -webkit-backdrop-filter:blur(var(--gl-blur)) saturate(1.3);backdrop-filter:blur(var(--gl-blur)) saturate(1.3);
@@ -2393,7 +2393,7 @@ body.sheet-open{overflow:hidden}
   .crs>.btn-ghost{margin:-6px 0 4px -10px;color:var(--b2);font-weight:700}
   .crs .eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--b2)}
   .crs .section-head h2{font-size:12px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
-  html[lang="bn"] .crs .section-head h2,html[lang="bn"] .crs .eyebrow{letter-spacing:0;font-size:12.5px}
+  html[data-lang="bn"] .crs .section-head h2,html[data-lang="bn"] .crs .eyebrow{letter-spacing:0;font-size:12.5px}
 
   /* RAISED surfaces */
   .crs .card{border:1px solid var(--crs-edge);border-radius:22px;background:var(--gl-fill-card);box-shadow:var(--crs-raise)}
@@ -2933,7 +2933,7 @@ html[data-textsize="l"] .content{--content-scale:1.12;zoom:var(--content-scale)}
   .md-x{flex:none;width:40px!important;height:40px!important;min-height:40px!important}
   .md-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:10px -4px 0;padding:0 4px 8px}
   .md-group{margin:14px 10px 4px;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-  html[lang="bn"] .md-group{letter-spacing:0;font-size:12px}
+  html[data-lang="bn"] .md-group{letter-spacing:0;font-size:12px}
   .md-item{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:var(--r);background:transparent;
     color:var(--ink-2);font:700 14px var(--font);text-align:left;cursor:pointer;transition:background .14s}
   .md-item svg{width:20px;height:20px;flex:none}
@@ -3932,40 +3932,40 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
   .bottom-nav .bn>span:last-child{flex:none}
 }
 /* Bengali vowel signs need space above and below the baseline. */
-html[lang=bn] :is(h1,h2,h3,h4,h5,b,strong,button,.eyebrow,.badge,.nav-group,.md-group,.li-t,.label,.page-sub,.dsh-sc span){
+html[data-lang=bn] :is(h1,h2,h3,h4,h5,b,strong,button,.eyebrow,.badge,.nav-group,.md-group,.li-t,.label,.page-sub,.dsh-sc span){
   letter-spacing:0}
-html[lang=bn] :is(h1,h2,h3,h4,h5,.li-t,.pl-study-t b,.dsh-strip-txt b,.btn,.badge,.nav,.md-item){line-height:var(--heading-leading)}
-html[lang=bn] .dsh-id h1{font-size:var(--text-hero)}
-html[lang=bn] .dsh .dsh-sc>span:last-child{font-size:var(--text-meta);line-height:1.4;white-space:normal}
-html[lang=bn] .bottom-nav .bn>span:last-child{font-size:14px;line-height:1.4}
+html[data-lang=bn] :is(h1,h2,h3,h4,h5,.li-t,.pl-study-t b,.dsh-strip-txt b,.btn,.badge,.nav,.md-item){line-height:var(--heading-leading)}
+html[data-lang=bn] .dsh-id h1{font-size:var(--text-hero)}
+html[data-lang=bn] .dsh .dsh-sc>span:last-child{font-size:var(--text-meta);line-height:1.4;white-space:normal}
+html[data-lang=bn] .bottom-nav .bn>span:last-child{font-size:14px;line-height:1.4}
 /* The Bangla face runs smaller, so a few compact labels use a slightly larger step. */
-html[lang=bn] :is(.brand small,.pub-header .pub-auth,.foot-pay span){font-size:var(--text-meta)}
-html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:16px}
+html[data-lang=bn] :is(.brand small,.pub-header .pub-auth,.foot-pay span){font-size:var(--text-meta)}
+html[data-lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:16px}
 @media(min-width:601px){
-  html[lang=bn] .bottom-nav .bn>span:last-child{font-size:16px}
-  html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:17px}
+  html[data-lang=bn] .bottom-nav .bn>span:last-child{font-size:16px}
+  html[data-lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:17px}
 }
 /* Tablet and desktop: compact Bangla labels need a larger optical step. */
 @media(min-width:601px){
-  html[lang=bn] :is(.nav-group,.cf-group-label){font-size:13px}
-  html[lang=bn] :is(.eyebrow,.cf-label){font-size:13.5px}
-  html[lang=bn] :is(.stat .k,.opt-card small,.dsh-sc>span:last-child){font-size:14px}
-  html[lang=bn] .stat .d{font-size:13.5px}
-  html[lang=bn] :is(table.data th,.opt .key,.opt-count,.ch-card-s){font-size:13.5px}
-  html[lang=bn] .ch-card-t{font-size:15.5px}
-  html[lang=bn] :is(.breadcrumb,.course-meta-item,.dsh-sub,.dsh-num span){font-size:14.5px}
-  html[lang=bn] :is(.dsh-strip-txt small,.batch-row .br-foot){font-size:13px}
-  html[lang=bn] :is(.dsh-strip-txt span,.batch-row .br-name){font-size:15px}
-  html[lang=bn] .batch-row .br-dates{font-size:13.5px}
-  html[lang=bn] :is(.hero-count-label,.hero-count .unit i){font-size:13px}
-  html[lang=bn] :is(.pill,.check,.radio-card b,.row-ok){font-size:15px}
-  html[lang=bn] :is(.pub-header .brand small,.sidebar .brand small){font-size:13.5px}
-  html[lang=bn] .foot-col h2{font-size:18px}
-  html[lang=bn] :is(.foot-col a,.foot-grid a:not(.foot-brand)){font-size:17px}
-  html[lang=bn] :is(.foot-copy,.foot-hours,.foot-bottom){font-size:15px}
+  html[data-lang=bn] :is(.nav-group,.cf-group-label){font-size:13px}
+  html[data-lang=bn] :is(.eyebrow,.cf-label){font-size:13.5px}
+  html[data-lang=bn] :is(.stat .k,.opt-card small,.dsh-sc>span:last-child){font-size:14px}
+  html[data-lang=bn] .stat .d{font-size:13.5px}
+  html[data-lang=bn] :is(table.data th,.opt .key,.opt-count,.ch-card-s){font-size:13.5px}
+  html[data-lang=bn] .ch-card-t{font-size:15.5px}
+  html[data-lang=bn] :is(.breadcrumb,.course-meta-item,.dsh-sub,.dsh-num span){font-size:14.5px}
+  html[data-lang=bn] :is(.dsh-strip-txt small,.batch-row .br-foot){font-size:13px}
+  html[data-lang=bn] :is(.dsh-strip-txt span,.batch-row .br-name){font-size:15px}
+  html[data-lang=bn] .batch-row .br-dates{font-size:13.5px}
+  html[data-lang=bn] :is(.hero-count-label,.hero-count .unit i){font-size:13px}
+  html[data-lang=bn] :is(.pill,.check,.radio-card b,.row-ok){font-size:15px}
+  html[data-lang=bn] :is(.pub-header .brand small,.sidebar .brand small){font-size:13.5px}
+  html[data-lang=bn] .foot-col h2{font-size:18px}
+  html[data-lang=bn] :is(.foot-col a,.foot-grid a:not(.foot-brand)){font-size:17px}
+  html[data-lang=bn] :is(.foot-copy,.foot-hours,.foot-bottom){font-size:15px}
 }
 @media(min-width:1025px){
-  html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:18px}
+  html[data-lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:18px}
 }
 
 /* Public entry, course discovery and reading */
@@ -4056,7 +4056,7 @@ html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:16px}
     --text-button:14px;--text-secondary:14px;--text-meta:13px;
     --leading:1.55;--heading-leading:1.25
   }
-  html[lang=bn] #root:has(>main>.home-page){
+  html[data-lang=bn] #root:has(>main>.home-page){
     --text-hero:33px;--text-section:24px;--text-card:21px;--text-body:19px;
     --text-button:17.5px;--text-secondary:17px;--text-meta:15.5px;--text-reading:21px;
     --leading:1.68;--heading-leading:1.5
@@ -4404,10 +4404,72 @@ a.card{display:block;color:inherit}
   .dash-score.is-me i{background:var(--action)}
 }
 
+/* ============================================================
+   Google Translate — scoped to dynamic user content only.
+   Native i18n (i18n.js) still owns all interface text. This layer
+   machine-translates .translatable-content (Q&A answers, reviews,
+   uploaded stories); every other region carries notranslate.
+   ============================================================ */
+
+/* Hide Google's default UI: dropdown, top banner, tooltip bubble and highlight. */
+#google_translate_element,.goog-te-gadget,.goog-te-banner-frame,.skiptranslate,
+#goog-gt-tt,.goog-tooltip,.goog-tooltip:hover{display:none !important}
+.goog-text-highlight{background:none !important;box-shadow:none !important}
+/* Google pushes the page down to fit its banner; put it back at the top. */
+body{top:0 !important}
+html{margin-top:0 !important}
+body.translated-ltr,body.translated-rtl{top:0 !important}
+/* On activation Google injects body{font-family:"Lohit Bengali"…!important},
+   which would restyle the whole interface. Restore our stack (the scoped
+   .translatable-content rules below are more specific and still win). */
+body.notranslate,html{font-family:var(--font) !important}
+
+/* Force our fonts onto translated content. Google wraps translated text in
+   <font>/<span> nodes carrying inline styles, so these rules use !important.
+   Selectors key off our own data-lang attribute, never Google's html lang. */
+html[data-lang="bn"] .translatable-content,
+html[data-lang="bn"] .translatable-content :not(code):not(pre):not(kbd):not(samp),
+html[data-lang="bn"] .translatable-content font{
+  font-family:"Bangla","Noto Sans Bengali","Plus Jakarta Sans",system-ui,sans-serif !important;
+  letter-spacing:0 !important;line-height:1.68 !important}
+html[data-lang="en"] .translatable-content,
+html[data-lang="en"] .translatable-content :not(code):not(pre):not(kbd):not(samp),
+html[data-lang="en"] .translatable-content font{
+  font-family:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,sans-serif !important;
+  line-height:1.6 !important}
+/* Code blocks stay monospace even when they sit inside translatable content. */
+.translatable-content :is(code,pre,kbd,samp){font-family:var(--font-code) !important;letter-spacing:0 !important}
+/* Bengali never uses letter-spacing — it breaks conjuncts. */
+html[data-lang="bn"] .translatable-content,
+html[data-lang="bn"] .translatable-content *{letter-spacing:0 !important}
+
+/* Segmented বাংলা | English switch (interface chrome — never translated). */
+.lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  background:var(--gl-fill-card,var(--surface-2));border:1px solid var(--line);flex:none;box-shadow:var(--shadow-xs)}
+.lang-switch .lang-opt{appearance:none;border:0;background:transparent;cursor:pointer;white-space:nowrap;
+  padding:6px 12px;border-radius:999px;min-height:34px;font:700 13px/1 var(--font);color:var(--muted);
+  transition:background .18s var(--ease),color .18s var(--ease)}
+.lang-switch .lang-opt:hover{color:var(--ink)}
+.lang-switch .lang-opt.on{background:var(--action-fill,var(--grad));color:#fff;box-shadow:var(--shadow-xs)}
+.lang-switch .lang-opt:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+html[data-lang=bn] .lang-switch .lang-opt{font-size:14px}
+@media(max-width:600px){
+  .lang-switch{padding:2px;gap:1px}
+  .lang-switch .lang-opt{padding:5px 8px;min-height:30px;font-size:11.5px}
+  html[data-lang=bn] .lang-switch .lang-opt{font-size:12.5px}
+  /* keep the two-button switch in the header without pushing it past the viewport:
+     the wordmark shrinks and truncates instead of overflowing. */
+  .pub-header .inner{gap:6px}
+  .pub-header .brand{min-width:0;flex:1 1 auto}
+  .pub-header .brand>span:last-child{min-width:0;overflow:hidden}
+  .pub-header .brand :is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pub-head-actions{flex:none}
+}
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23608FFB'/%3E%3Ctext x='16' y='21' font-size='11' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EICT%3C/text%3E%3C/svg%3E">
 </head>
-<body>
+<body class="notranslate" translate="no">
 <svg class="golpo-defs" aria-hidden="true"><defs><linearGradient id="g-blue" x1="0" y1="0" x2="0.65" y2="1"><stop offset="0%" stop-color="#DCEDFB"/><stop offset="12%" stop-color="#B7E3FF"/><stop offset="40%" stop-color="#7CC8FF"/><stop offset="72%" stop-color="#307FC1"/><stop offset="100%" stop-color="#283966"/></linearGradient><linearGradient id="g-ocean" x1="0" y1="0" x2="0.65" y2="1"><stop offset="0%" stop-color="#7CC8FF"/><stop offset="30%" stop-color="#3F8FD0"/><stop offset="70%" stop-color="#307FC1"/><stop offset="100%" stop-color="#283966"/></linearGradient><linearGradient id="g-rim" x1="0" y1="0" x2="0.65" y2="1"><stop offset="0%" stop-color="#B7E3FF"/><stop offset="22%" stop-color="#7CC8FF"/><stop offset="69%" stop-color="#307FC1"/><stop offset="100%" stop-color="#283966"/></linearGradient><linearGradient id="g-page" x1="0.9" y1="0" x2="0" y2="0.9"><stop offset="0%" stop-color="#faffff"/><stop offset="49%" stop-color="#fff"/><stop offset="85%" stop-color="#E6F1FB"/><stop offset="100%" stop-color="#C3DDF2"/></linearGradient><linearGradient id="g-leaf" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0%" stop-color="#EEF6FF"/><stop offset="44%" stop-color="#CDE7FB"/><stop offset="77%" stop-color="#A6D3F5"/><stop offset="100%" stop-color="#7CC8FF"/></linearGradient><linearGradient id="g-satin" x1="0" y1="0" x2="0.65" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="25%" stop-color="#E9F4FD"/><stop offset="83%" stop-color="#C8DFF2"/><stop offset="100%" stop-color="#A6C8E6"/></linearGradient><linearGradient id="g-tan" x1="0" y1="0" x2="0.65" y2="1"><stop offset="0%" stop-color="#f7d19f"/><stop offset="33%" stop-color="#d39e70"/><stop offset="76%" stop-color="#ae764d"/><stop offset="100%" stop-color="#7f5039"/></linearGradient><linearGradient id="g-green" x1="0" y1="0" x2="0.65" y2="1"><stop offset="0%" stop-color="#a9f6bc"/><stop offset="40%" stop-color="#46ce87"/><stop offset="100%" stop-color="#1c996b"/></linearGradient><linearGradient id="g-gold" x1="0" y1="0" x2="0.65" y2="1"><stop offset="0%" stop-color="#fff1be"/><stop offset="60%" stop-color="#ffd575"/><stop offset="100%" stop-color="#e6a84d"/></linearGradient><linearGradient id="g-tilewhite" x1="0" y1="0" x2="0.65" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="72%" stop-color="#edf7ff"/><stop offset="100%" stop-color="#C8DFF2"/></linearGradient><radialGradient id="g-shine" cx="24%" cy="5%" r="98%"><stop stop-color="white" stop-opacity=".6"/><stop offset=".58" stop-color="white" stop-opacity=".09"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><linearGradient id="enamel" x1="12%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#88dbff"/><stop offset="30%" stop-color="#4dafff"/><stop offset="68%" stop-color="#257ce4"/><stop offset="100%" stop-color="#1559bc"/></linearGradient><linearGradient id="edge" x1="12%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#357fc6"/><stop offset="100%" stop-color="#123b85"/></linearGradient><linearGradient id="paper" x1="12%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#eef8ff"/><stop offset="100%" stop-color="#bad8ee"/></linearGradient><linearGradient id="shadowpage" x1="12%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#d8f0ff"/><stop offset="100%" stop-color="#78afd8"/></linearGradient><linearGradient id="mint" x1="12%" y1="0%" x2="75%" y2="100%"><stop offset="0%" stop-color="#cbfff1"/><stop offset="100%" stop-color="#60d7bf"/></linearGradient><symbol id="i-courses" viewBox="0 0 64 64"><g id="art-courses"><path d="M3 14Q17 6 31 14Q44 6 61 12L61 52Q46 49 33 56Q31 57 29 55Q17 50 4 54Z" fill="url(#g-rim)"/><path d="M4 12Q18 5 31 13Q44 5 60 10L59 49Q45 46 32 53Q18 46 5 50Z" fill="url(#g-blue)"/><path d="M8 13Q20 9 30.5 15V49Q19 43 8 45Z" fill="url(#g-leaf)"/><path d="M33 15Q43 8 55 10V44Q44 43 33 49Z" fill="url(#g-page)"/><path d="M7 46q11-3 22 3m5 .5q11-6 22-4" fill="none" stroke="#d0efff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16v33" fill="none" stroke="#5c9bc3" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20q6-1.1 12 1.5" fill="none" stroke="#629fc9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 20q6-2 11-1.3" fill="none" stroke="#b6d6e9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 26q6-1.1 12 1.5" fill="none" stroke="#629fc9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 26q6-2 11-1.3" fill="none" stroke="#b6d6e9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 32q6-1.1 12 1.5" fill="none" stroke="#629fc9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 32q6-2 11-1.3" fill="none" stroke="#b6d6e9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14q12-5 20-2" fill="none" stroke="#9edfff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></symbol><symbol id="i-lessons" viewBox="0 0 64 64"><g id="art-lessons"><rect x="12" y="5" width="43" height="53" rx="6" fill="url(#g-rim)"/><rect x="9" y="3" width="43" height="53" rx="6" fill="url(#g-blue)"/><rect x="11" y="5" width="39" height="48" rx="5" fill="url(#g-ocean)"/><path d="M12 11q0-5 5-5h28q4 0 4 4v5q-18 9-37 5z" fill="url(#g-shine)"/><path d="M15 7h28" fill="none" stroke="#a0e5ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="15" width="28" height="4" rx="2" fill="url(#g-page)"/><rect x="16" y="24" width="20" height="3.7" rx="1.8" fill="url(#g-satin)"/><path d="M32 52V40q0-5 5-5h13q-1 5-7 11l-7 6z" fill="url(#g-rim)"/><path d="M30 52V39q0-5 5-5h14q-2 5-8 11l-7 7z" fill="url(#g-leaf)"/><path d="M32 39q0-3 4-3h9" fill="none" stroke="#e2faff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g></symbol><symbol id="i-qa" viewBox="0 0 64 64"><g id="art-qa"><path d="M15 9h33q9 0 10 10v15q0 11-11 12H31l-11 9q-3 2-4-1v-8Q5 45 5 35V21Q5 10 15 9Z" fill="url(#g-ocean)"/><g transform="translate(0 -2)"><path d="M15 9h33q9 0 10 10v15q0 11-11 12H31l-11 9q-3 2-4-1v-8Q5 45 5 35V21Q5 10 15 9Z" fill="url(#g-blue)"/><path d="M8 20q0-8 9-8h28q8 0 9 7-1 5-12 6l-34 3z" fill="url(#g-shine)"/><path d="M10 18q1-5 8-5h25" fill="none" stroke="#a7e7ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="19" cy="29" rx="3.8" ry="4.1" fill="#216cc1"/><ellipse cx="19" cy="27.8" rx="3.6" ry="3.7" fill="url(#g-page)"/><ellipse cx="31" cy="29" rx="3.8" ry="4.1" fill="#216cc1"/><ellipse cx="31" cy="27.8" rx="3.6" ry="3.7" fill="url(#g-page)"/><ellipse cx="43" cy="29" rx="3.8" ry="4.1" fill="#216cc1"/><ellipse cx="43" cy="27.8" rx="3.6" ry="3.7" fill="url(#g-page)"/></g></g></symbol><symbol id="i-exams" viewBox="0 0 64 64"><g id="art-exams"><rect x="11" y="9" width="42" height="50" rx="6" fill="url(#g-tan)"/><rect x="13" y="11" width="38" height="45" rx="4" fill="#bd8d63"/><rect x="15" y="13" width="34" height="40" rx="3" fill="url(#g-satin)"/><rect x="16" y="13" width="32" height="38" rx="3" fill="url(#g-page)"/><path d="M20 26h19m-19 7h15m-15 7h18" fill="none" stroke="#9fb5ca" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="7" width="25" height="9" rx="2.7" fill="url(#g-rim)"/><rect x="20" y="5" width="24" height="9" rx="2.8" fill="url(#g-blue)"/><rect x="27" y="2" width="10" height="5" rx="2.4" fill="url(#g-leaf)"/><ellipse cx="46" cy="39" rx="7.4" ry="7.4" fill="url(#g-green)"/><path d="m42.5 39 2.2 2.2 4.3-4.7" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g></symbol><symbol id="i-live" viewBox="0 0 64 64"><g id="art-live"><g transform="rotate(-10 32 32)"><path d="M13 34h10l4 18q1 4-2 5h-5q-2 0-3-3z" fill="url(#g-rim)"/><path d="M14 35h6l4 17q0 3-3 3h-1z" fill="url(#g-ocean)"/><rect x="4" y="22" width="13" height="17" rx="4" fill="url(#g-rim)"/><rect x="5" y="20" width="14" height="17" rx="4" fill="url(#g-blue)"/><path d="M13 20q15-1 30-13v43Q28 38 13 37Z" fill="url(#g-blue)"/><path d="M15 22q12-1 23-9l-1 6q-9 7-22 8z" fill="url(#g-shine)"/><ellipse cx="43" cy="28" rx="7" ry="23" fill="url(#g-leaf)"/><ellipse cx="44" cy="28" rx="4.8" ry="17" fill="url(#g-ocean)"/><ellipse cx="44.4" cy="28" rx="2.9" ry="11" fill="url(#g-rim)"/><path d="M42 8q-5 8-4 21" fill="none" stroke="#dcf7ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m53 18 5-2m-4 10h6m-7 8 4 2" fill="none" stroke="#e7b653" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g></g></symbol><symbol id="i-schedule" viewBox="0 0 64 64"><g id="art-schedule"><rect x="8" y="11" width="49" height="46" rx="7" fill="url(#g-rim)"/><rect x="6" y="9" width="49" height="46" rx="7" fill="url(#g-blue)"/><rect x="9" y="20" width="43" height="32" rx="4" fill="url(#g-leaf)"/><path d="M10 15q0-4 5-4h31" fill="none" stroke="#aee7ff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="4" width="5.5" height="14" rx="2.7" fill="url(#g-rim)"/><path d="M17.5 6v7" fill="none" stroke="#aee6ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="41" y="4" width="5.5" height="14" rx="2.7" fill="url(#g-rim)"/><path d="M42.5 6v7" fill="none" stroke="#aee6ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="25" width="8.7" height="8" rx="1.9" fill="url(#g-gold)"/><rect x="26" y="25" width="8.7" height="8" rx="1.9" fill="url(#g-page)"/><rect x="39" y="25" width="8.7" height="8" rx="1.9" fill="url(#g-page)"/><rect x="13" y="37" width="8.7" height="8" rx="1.9" fill="url(#g-page)"/><rect x="26" y="37" width="8.7" height="8" rx="1.9" fill="url(#g-gold)"/><rect x="39" y="37" width="8.7" height="8" rx="1.9" fill="url(#g-page)"/></g></symbol><symbol id="i-results" viewBox="0 0 64 64"><g id="art-results"><path d="M5 16q0-6 6-6h13l6 5h22q5 0 5 6v27H6Z" fill="url(#g-ocean)"/><rect x="9" y="18" width="44" height="26" rx="3" fill="url(#g-leaf)"/><rect x="11" y="21" width="42" height="25" rx="3" fill="url(#g-page)"/><path d="M5 27q0-6 6-6h41q6 0 6 6l-1 22q0 5-5 5H12q-5 0-6-5z" fill="url(#g-rim)"/><path d="M5 25q0-5 6-5h40q5 0 5 5l-1 22q0 5-5 5H12q-5 0-6-5Z" fill="url(#g-blue)"/><path d="M9 24q1-2 5-2h34" fill="none" stroke="#a5e2ff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 34h9v12l-4.5-3-4.5 3z" fill="url(#g-leaf)"/></g></symbol><symbol id="i-more" viewBox="0 0 64 64"><g id="art-more"><rect x="7" y="8" width="50" height="49" rx="9" fill="url(#g-satin)"/><rect x="6" y="6" width="49" height="48" rx="8" fill="url(#g-tilewhite)"/><path d="M10 14q0-5 6-5h28" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="13" width="15" height="15" rx="3.5" fill="#bed3df"/><rect x="12" y="12" width="15" height="15" rx="3.5" fill="url(#g-blue)"/><rect x="34" y="13" width="15" height="15" rx="3.5" fill="#bed3df"/><rect x="34" y="12" width="15" height="15" rx="3.5" fill="url(#g-gold)"/><rect x="12" y="34" width="15" height="15" rx="3.5" fill="#bed3df"/><rect x="12" y="33" width="15" height="15" rx="3.5" fill="url(#g-rim)"/><rect x="34" y="34" width="15" height="15" rx="3.5" fill="#bed3df"/><rect x="34" y="33" width="15" height="15" rx="3.5" fill="url(#g-leaf)"/></g></symbol><symbol id="i-recordedLesson" viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="41" rx="7" fill="url(#g-rim)"/><rect x="4" y="9" width="55" height="40" rx="7" fill="url(#g-blue)"/><rect x="8" y="13" width="47" height="28" rx="4" fill="#184d80"/><path d="M27 18q0-1 1-.5l12 8q1 1 0 2l-12 7q-1 1-1-.5z" fill="url(#g-page)"/><path d="M11 45h36" fill="none" stroke="#b3e2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 45h15" fill="none" stroke="#f6ffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-notesPractice" viewBox="0 0 64 64"><use href="#art-lessons"/><path d="m40 51 12-23 6 4-12 23-9 5z" fill="url(#g-gold)"/><path d="m38 55 3 2-4 3z" fill="#18334a"/></symbol><symbol id="i-weeklyExam" viewBox="0 0 64 64"><use href="#art-exams"/><rect x="39" y="35" width="20" height="19" rx="3" fill="url(#g-rim)"/><rect x="39" y="35" width="20" height="6" rx="2" fill="url(#g-blue)"/><rect x="42" y="42" width="14" height="9" rx="2" fill="url(#g-page)"/><path d="M45 46h6" fill="none" stroke="#5198ca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-liveClass" viewBox="0 0 64 64"><rect x="4" y="15" width="39" height="32" rx="7" fill="url(#g-rim)"/><rect x="4" y="12" width="39" height="32" rx="7" fill="url(#g-blue)"/><path d="m44 21 13-7q2-1 2 2v25q0 2-2 1l-13-7z" fill="url(#g-leaf)"/><path d="M10 17h19" fill="none" stroke="#beedff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="13" r="6" fill="#f47671" stroke="white" stroke-width="2"/></symbol><symbol id="i-leaderboard" viewBox="0 0 64 64"><path d="M18 14H8v5q0 11 14 13m24-18h10v5q0 11-14 13" fill="none" stroke="url(#g-rim)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 9h32l-2 16q-2 12-12 14v8h8v5H22v-5h8v-8q-11-3-13-14z" fill="url(#g-gold)"/><rect x="20" y="51" width="24" height="6" rx="2" fill="url(#g-rim)"/><path d="M20 13h23" fill="none" stroke="#fff0b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-safeEnrollment" viewBox="0 0 64 64"><path d="m32 5 23 8-2 19Q51 48 32 59 13 49 11 32L9 13z" fill="url(#g-rim)"/><path d="m32 6 20 8-2 17q-2 15-18 24-17-10-18-24l-2-17z" fill="url(#g-blue)"/><path d="m21 31 8 8 16-19" fill="none" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-questionBank" viewBox="0 0 64 64"><rect x="18" y="8" width="36" height="43" rx="5" fill="url(#g-rim)"/><rect x="12" y="11" width="36" height="43" rx="5" fill="url(#g-leaf)"/><rect x="6" y="15" width="36" height="42" rx="5" fill="url(#g-blue)"/><path d="M18 28q0-5 6-5t6 5q0 3-3 5t-3 5" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="44" r="2" fill="white"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4l8.5 7.2M5.8 10v10h4v-6h4.4v6h4V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><path d="M3 5.1c3.4-.9 6.4-.4 9 1.3 2.6-1.7 5.6-2.2 9-1.3v13.4c-3.5-.8-6.4-.3-9 1.4-2.6-1.7-5.5-2.2-9-1.4zM12 6.4v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-practice" viewBox="0 0 24 24"><path d="m5 15.7-.8 4.1 4.1-.8L19.8 7.5a1.8 1.8 0 0 0 0-2.5l-.8-.8a1.8 1.8 0 0 0-2.5 0zM14.5 6.2l3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 3h6v4H9zM8 12h8m-8 4h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.8 11.7a8.7 8.7 0 0 1-8.8 8.4 10 10 0 0 1-4-.8l-4.4 1 .9-4a8.2 8.2 0 0 1-1.3-4.6A8.5 8.5 0 0 1 12 3.4a8.6 8.6 0 0 1 8.8 8.3zM8.5 11.7h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17.5h14c-1.3-1.8-1.8-3.8-1.8-7a5.2 5.2 0 1 0-10.4 0c0 3.2-.5 5.2-1.8 7zM10 20a2.4 2.4 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <!-- Shared objects and status badges, in 64-unit illustration coordinates. -->
   <g id="art-sheet">
@@ -7508,11 +7570,15 @@ a.card{display:block;color:inherit}
   /* Bangla is the default; an explicit choice from either toggle is remembered. */
   let lang = "bn";
   try { const saved = localStorage.getItem("lang"); if (saved === "en" || saved === "bn") lang = saved; } catch (e) {}
-  if (typeof document !== "undefined") document.documentElement.lang = lang;
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+  }
 
   function setLang(l) {
     lang = l === "bn" ? "bn" : "en";
     document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
     try { localStorage.setItem("lang", lang); } catch (e) {}
   }
   function getLang() { return lang; }
@@ -7542,6 +7608,135 @@ a.card{display:block;color:inherit}
   window.n_ = num;
 })();
 
+
+</script>
+  <script>
+/* ============================================================
+   gtranslate.js — optional machine translation for dynamic content.
+
+   The native i18n (i18n.js) still owns ALL interface text, so this
+   layer exists only to translate user-generated content (Q&A answers,
+   reviews, uploaded stories/articles) that has no hand-written pair.
+   Only `.translatable-content` regions are marked translatable; the
+   rest of the page carries translate="no" / .notranslate.
+
+   It degrades to a no-op — original content, no errors — when the
+   widget is blocked or the visitor is offline, so the offline
+   single-file build (ict-golpo.html) keeps working untouched.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var KEY = "gtLang";        /* remembered choice: "bn" | "en" | "off" */
+  var loaded = false;        /* has the remote script been requested? */
+  var target = null;         /* desired target language right now */
+
+  function readSaved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function online() { return navigator.onLine !== false; }
+  function combo() { return document.querySelector(".goog-te-combo"); }
+
+  function mount() {
+    if (document.getElementById("google_translate_element")) return;
+    var host = document.createElement("div");
+    host.id = "google_translate_element";
+    host.setAttribute("aria-hidden", "true");
+    document.body.appendChild(host);
+  }
+
+  function loadScript() {
+    if (loaded || !online()) return;
+    loaded = true;
+    mount();
+    window.googleTranslateElementInit = function () {
+      try {
+        var G = window.google && window.google.translate;
+        if (!G || !G.TranslateElement) return;
+        new G.TranslateElement({ pageLanguage: "auto", includedLanguages: "en,bn", autoDisplay: false },
+          "google_translate_element");
+        push(10);
+      } catch (e) { /* widget failed to initialise — keep original content */ }
+    };
+    var s = document.createElement("script");
+    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    s.async = true;
+    s.onerror = function () { loaded = false; };  /* allow a retry once online */
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* Google injects the .goog-te-combo asynchronously, so retry briefly.
+     Always dispatch (even for the same value) so newly rendered content is
+     (re)translated; the combo populates its options a tick after creation. */
+  function push(tries) {
+    if (!target || target === "off") return;
+    var c = combo();
+    if (c && c.options && c.options.length) {
+      try {
+        c.value = target;
+        c.dispatchEvent(new Event("change", { bubbles: true }));
+        return;
+      } catch (e) { /* ignore — leave original text */ }
+    }
+    if (tries > 0) setTimeout(function () { push(tries - 1); }, 250);
+  }
+
+  function setTarget(l) {
+    target = (l === "bn" || l === "en") ? l : "off";
+    save(target);
+    if (target === "off" || !online()) return;
+    loadScript();
+    push(12);
+  }
+
+  /* Our SPA replaces #root.innerHTML on every render, discarding the <font>
+     wrappers Google injects. Google only re-scans when the combo value
+     actually changes, so we hop to the other language and straight back to
+     force a fresh translation of the newly rendered content. We hook the app
+     render (App.js calls GT.refresh) instead of a DOM observer, because
+     observing Google's own injected nodes would loop forever. */
+  function refresh(tries) {
+    if (!target || target === "off") return;
+    if (!loaded) { loadScript(); }
+    if (!document.querySelector(".translatable-content")) return;
+    var c = combo();
+    if (c && c.options && c.options.length) {
+      var other = target === "bn" ? "en" : "bn";
+      try {
+        c.value = other;
+        c.dispatchEvent(new Event("change", { bubbles: true }));
+        c.value = target;
+        c.dispatchEvent(new Event("change", { bubbles: true }));
+      } catch (e) { /* ignore — leave original text */ }
+      return;
+    }
+    if ((tries || 0) < 10) setTimeout(function () { refresh((tries || 0) + 1); }, 250);
+  }
+
+  window.addEventListener("online", function () { if (target && target !== "off") setTarget(target); });
+
+  window.GT = {
+    /* `fallback` keeps the widget aligned with the native toggle on first visit. */
+    init: function (fallback) {
+      var s = readSaved();
+      target = (s === "bn" || s === "en" || s === "off") ? s : (fallback === "en" ? "en" : "bn");
+      save(target);
+      if (target !== "off") { loadScript(); push(12); }
+      /* Google rewrites <html lang> to the translation source language; keep it
+         aligned with our own selection so the lang attribute stays accurate. */
+      if (typeof MutationObserver !== "undefined") {
+        new MutationObserver(function () {
+          var want = document.documentElement.getAttribute("data-lang") || "bn";
+          if (document.documentElement.getAttribute("lang") !== want) {
+            document.documentElement.setAttribute("lang", want);
+          }
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      }
+    },
+    setTarget: setTarget,
+    refresh: refresh,
+    getTarget: function () { return target; }
+  };
+})();
 
 </script>
   <script>
@@ -7797,7 +7992,22 @@ a.card{display:block;color:inherit}
 
   /* ---------------------- i18n ---------------------- */
   App.t = function (k, f) { return window.t(k, f); };
-  App.setLang = function (l) { window.I18N.setLang(l); App.render(); };
+  /* One toggle drives both layers: native i18n for all interface text, and the
+     Google widget for dynamic user content only (see gtranslate.js). */
+  App.setLang = function (l) {
+    window.I18N.setLang(l);
+    if (window.GT) window.GT.setTarget(l);
+    App.render();
+  };
+  /* Segmented বাংলা | English control. It is interface chrome, so it is marked
+     notranslate — Google must never touch the language labels themselves. */
+  function langSwitch(cls) {
+    const bn = I18N.getLang() === "bn";
+    return '<div class="lang-switch notranslate' + (cls ? " " + cls : "") + '" role="group" translate="no" aria-label="' + t("x.language") + '">' +
+      '<button type="button" class="lang-opt' + (bn ? " on" : "") + '" aria-pressed="' + bn + '" onclick="App.setLang(\'bn\')">বাংলা</button>' +
+      '<button type="button" class="lang-opt' + (bn ? "" : " on") + '" aria-pressed="' + (!bn) + '" onclick="App.setLang(\'en\')">English</button>' +
+      '</div>';
+  }
   const t = (k, f) => window.t(k, f);
 
   /* ---------------------- Toast / modal ---------------------- */
@@ -7813,7 +8023,7 @@ a.card{display:block;color:inherit}
     const back = document.getElementById("app-modal");
     if (!back.classList.contains("show")) modalOpener = document.activeElement;
     back.innerHTML =
-      '<div class="modal ' + (opts.size || "") + '" role="dialog" aria-modal="true" aria-labelledby="modal-title">' +
+      '<div class="modal notranslate ' + (opts.size || "") + '" role="dialog" aria-modal="true" translate="no" aria-labelledby="modal-title">' +
       '<div class="modal-head"><h3 id="modal-title">' + (opts.title || t("a.confirm")) + '</h3>' +
       '<button class="btn-icon" onclick="App.closeModal()" aria-label="' + t("a.close") + '">' + ic('close') + '</button></div>' +
       '<div class="modal-body">' + (opts.body || "") + '</div>' +
@@ -7840,7 +8050,7 @@ a.card{display:block;color:inherit}
     let bd = document.getElementById("app-sheet-bd"), sh = document.getElementById("app-sheet");
     if (!sh) {
       bd = document.createElement("div"); bd.id = "app-sheet-bd"; bd.className = "sheet-bd"; bd.onclick = function () { App.closeSheet(); };
-      sh = document.createElement("div"); sh.id = "app-sheet"; sh.className = "sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-hidden", "true");
+      sh = document.createElement("div"); sh.id = "app-sheet"; sh.className = "sheet notranslate"; sh.setAttribute("translate", "no"); sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.setAttribute("aria-hidden", "true");
       sh.innerHTML = '<div class="sheet-grip" aria-hidden="true"></div><div class="sheet-body" id="app-sheet-body"></div>';
       document.body.appendChild(bd); document.body.appendChild(sh);
       sheetSwipe(sh);
@@ -8177,7 +8387,7 @@ a.card{display:block;color:inherit}
 
   function topbar(title) {
     const unread = App.unreadCount();
-    return '<header class="topbar">' +
+    return '<header class="topbar notranslate" translate="no">' +
       '<a class="brand topbar-brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
       '<button class="btn-icon rail-toggle" onclick="App.toggleRail(this)" aria-controls="workspace-nav" aria-expanded="' + !compactRail + '" aria-label="' + t("x.sidebar") + '">' + ic("menu") + '</button>' +
       '<button class="btn-icon menu-btn" id="menu-btn" onclick="App.toggleSidebar()" aria-label="' + t("md.open") + '" aria-expanded="false" aria-controls="m-drawer">' + ic("menu") + '</button>' +
@@ -8443,7 +8653,7 @@ a.card{display:block;color:inherit}
   };
   function sidebar(role, route) {
     const items = NAV[role] || [];
-    let html = '<nav id="workspace-nav" class="sidebar" aria-label="' + t("md.tabs") + '"><a class="brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand() + '</a>';
+    let html = '<nav id="workspace-nav" class="sidebar notranslate" translate="no" aria-label="' + t("md.tabs") + '"><a class="brand" href="#/' + App.dashRoute() + '" aria-label="' + t("brand.name") + '">' + brand() + '</a>';
     items.forEach(it => {
       if (it.g) { html += '<div class="nav-group">' + t("ng." + it.g, it.g) + '</div>'; return; }
       const on = App.navKey(route) === it.k;
@@ -8472,13 +8682,13 @@ a.card{display:block;color:inherit}
         ["practice", "checkCircle", "bn.practice", ["practice", "practice-run", "practice-set", "qbank", "cq", "extra"]],
         ["weekly-exams", "calendar", "bn.exams", ["weekly-exams", "exam", "demo-exams", "result"]], ["qa", "message", "bn.qa", ["qa", "qa-thread"]]];
       const qaOpen = navCounts(role).qa || 0;
-      return '<nav class="bottom-nav student-dock" aria-label="' + t("md.tabs") + '">' + pick.map(p => {
+      return '<nav class="bottom-nav student-dock notranslate" translate="no" aria-label="' + t("md.tabs") + '">' + pick.map(p => {
         const on = p[3].indexOf(route) > -1;
         const badge = p[0] === "qa" && qaOpen ? '<span class="nt-dot" aria-hidden="true">' + window.n_(qaOpen > 9 ? "9+" : qaOpen) + '</span>' : "";
         return '<button class="bn ' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : '') + ' onclick="App.go(\'' + p[0] + '\')"' + (badge ? ' aria-label="' + t(p[2]) + ' · ' + window.n_(qaOpen) + '"' : '') + '>' + '<span class="bn-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + ({home:"home",book:"find",checkCircle:"practice",calendar:"trophy",message:"chat"}[p[1]]) + '"/></svg>' + badge + '</span><span>' + t(p[2]) + '</span></button>';
       }).join("") + '</nav>';
     }
-    return '<nav class="bottom-nav" aria-label="' + t("md.tabs") + '">' + primary.map(it => bnBtn(it, route)).join("") + '</nav>';
+    return '<nav class="bottom-nav notranslate" translate="no" aria-label="' + t("md.tabs") + '">' + primary.map(it => bnBtn(it, route)).join("") + '</nav>';
   }
 
   App.attrRoute = route => String(route).replace(/[^a-z0-9-]/gi, "");
@@ -8495,12 +8705,12 @@ a.card{display:block;color:inherit}
     const u = App.state.user;
     const links = [["home", "nav.home"], ["courses", "nav.courses"], ["about", "nav.about"], ["contact", "nav.contact"]];
     const active = route === "course" ? "courses" : route;
-    return '<header class="pub-header"><div class="inner">' +
+    return '<header class="pub-header notranslate" translate="no"><div class="inner">' +
       '<a class="brand" href="#/home" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
       '<nav class="pub-nav">' + links.map(([key, label]) => '<a href="#/' + key + '"' +
         (active === key ? ' aria-current="page"' : '') + '>' + t(label) + '</a>').join("") + '</nav>' +
       '<div class="row pub-head-actions">' +
-      '<button class="btn-icon pub-lang" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" title="' + t("x.language") + '" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang() === 'bn' ? 'EN' : 'বাং') + '</span></button>' +
+      langSwitch("pub-lang") +
       '<button class="btn-icon pub-theme" onclick="App.toggleTheme()" title="' + t("x.theme") + '" aria-label="' + t("x.theme") + '">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
       (authed
         ? '<div class="relative"><button class="avatar-btn" onclick="App.toggleDD(event)" aria-label="' + t("nav.dashboard") + '">' + u.name[0] + '</button>' +
@@ -8534,7 +8744,7 @@ a.card{display:block;color:inherit}
       ["about", "nav.about", "info"], ["contact", "nav.contact", "mail"], ["faq", "nav.faq", "help"]
     ];
     return '<div class="pub-backdrop" id="pub-backdrop" onclick="App.togglePubDrawer()"></div>' +
-      '<aside class="pub-drawer" id="pub-drawer" inert role="dialog" aria-modal="true" aria-label="' + t("md.title") + '">' +
+      '<aside class="pub-drawer notranslate" id="pub-drawer" inert translate="no" role="dialog" aria-modal="true" aria-label="' + t("md.title") + '">' +
       '<div class="between mb">' +
       '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" href="#/home">' + brand(true) + '</a>' +
       '<button class="btn-icon" onclick="App.togglePubDrawer()" aria-label="' + t("a.close") + '">' + ic("close") + '</button></div>' +
@@ -8614,7 +8824,7 @@ a.card{display:block;color:inherit}
     const methods = pay.gateway === "SSLCommerz" ? '<div class="foot-pay">' +
       '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcAAAABWCAYAAABYbUaZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFGmlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDggNzkuMTY0MDM2LCAyMDE5LzA4LzEzLTAxOjA2OjU3ICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgMjEuMCAoTWFjaW50b3NoKSIgeG1wOkNyZWF0ZURhdGU9IjIwMjAtMDYtMjVUMTE6NDc6MDcrMDY6MDAiIHhtcDpNb2RpZnlEYXRlPSIyMDIwLTA2LTI1VDEyOjAwOjUyKzA2OjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIwLTA2LTI1VDEyOjAwOjUyKzA2OjAwIiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOmFlOGQ1ZTNkLWZhOWYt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" width="448" height="86" alt="SSLCommerz">' +
       '<span>' + t("ft.payVia") + '</span></div>' : '';
-    return '<footer class="pub-footer">' +
+    return '<footer class="pub-footer notranslate" translate="no">' +
       '<svg class="foot-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
       '<path fill="var(--foot-bg)" stroke="var(--wave-edge)" vector-effect="non-scaling-stroke" ' +
       'd="M-8 14C420 92 905 -34 1448 28V72H-8Z"/></svg>' +
@@ -8821,6 +9031,10 @@ a.card{display:block;color:inherit}
     window.addEventListener("online", updateDeviceStatus);
     document.documentElement.setAttribute("data-theme", App.state.theme);
     document.documentElement.setAttribute("lang", I18N.getLang());
+    document.documentElement.setAttribute("data-lang", I18N.getLang());
+    if (window.GT) window.GT.init(I18N.getLang());
+    /* Re-apply Google translation to freshly rendered dynamic content. */
+    if (window.GT) App.afterRender(function () { window.GT.refresh(); });
     App.dbLoad();
     restore();
     App.forumLoad();
@@ -8914,7 +9128,7 @@ a.card{display:block;color:inherit}
     const pct = Math.round(enBatch.enrolled / Math.max(1, enBatch.seats) * 100);
     const reviews = DB.reviews.filter(r => r.approved).map(r =>
       '<div class="review"><div class="stars">' + "★".repeat(r.rating) + "☆".repeat(5 - r.rating) + '</div>' +
-      '<p class="mt-s" style="color:var(--ink-2)">“' + I18N.field(r, "text") + '”</p><b class="small">— ' + r.student + '</b></div>').join("");
+      '<p class="mt-s translatable-content" translate="yes" style="color:var(--ink-2)">“' + I18N.field(r, "text") + '”</p><b class="small">— ' + r.student + '</b></div>').join("");
     return '<div class="pub-wrap home-page">' +
 
       /* hero — copy + desktop enrollment card */
@@ -9053,7 +9267,7 @@ a.card{display:block;color:inherit}
     const details='<h2>'+t("c.included")+'</h2><ul class="includes-grid">'+includes.map(([art,label])=>'<li>'+App.art(art)+courseText(label)+'</li>').join("")+
       '</ul><h2>'+t("c.about")+'</h2><p>'+courseText(I18N.field(c, "description"))+'</p><h2>'+courseCopy("Batches","ব্যাচসমূহ")+'</h2><ul class="batch-index">'+batchList+'</ul>';
     const reviews=DB.reviews.filter(r=>r.approved&&(!r.courseId||r.courseId===c.id));
-    const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote>'+courseText(I18N.field(r, "text"))+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
+    const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote class="translatable-content" translate="yes">'+courseText(I18N.field(r, "text"))+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
       (!reviews.length?'<p>'+courseCopy("No reviews yet.","এখনও কোনো রিভিউ নেই।")+'</p>':'');
     return '<div class="pub-wrap course-sheet has-cta"><a class="course-back" href="'+(action.member?'#/my-courses':'#/courses')+'">'+ic("arrowLeft")+' '+(action.member?t("s.myCourses"):t("nav.courses"))+
       '</a><div class="course-columns"><div>'+cover+'<div class="mobile-purchase">'+controls+sample+'</div><div class="course-sections">'+tabbar+panel("syllabus",syllabus)+panel("details",details)+panel("reviews",feedback)+'</div></div>'+
@@ -9804,7 +10018,7 @@ a.card{display:block;color:inherit}
           (accepted ? '<span class="badge green qa-accepted-tag">' + ic("check") + ' ' + t("f.accepted") + '</span>' : '') +
           '<span class="qa-reply-time">' + qaAgo(r) + '</span>' +
         '</div>' +
-        '<p class="qa-reply-text">' + qaEsc(I18N.field(r, "text")) + '</p>' +
+        '<p class="qa-reply-text translatable-content" translate="yes">' + qaEsc(I18N.field(r, "text")) + '</p>' +
         '<div class="qa-reply-foot">' + qaVoteBtn("reply", r.id, r) +
           '<button type="button" class="qa-link' + (reported ? " reported" : "") + '" data-report="reply:' + r.id + '" onclick="App.qa.report(\'reply\',\'' + r.id + '\',this)">' + ic("flag") + (reported ? t("f.reportDone") : t("f.report")) + '</button>' +
           (canReply ? '<button type="button" class="qa-link" onclick="App.qa.replyTo(\'' + r.id + '\')">' + ic("arrowRight") + t("f.replyBtn") + '</button>' : '') +
@@ -9855,8 +10069,8 @@ a.card{display:block;color:inherit}
           (staff ? '<button class="btn btn-outline btn-sm" onclick="App.qa.pin(\'' + th.id + '\')">' + ic("bookmark") + t(th.pinned ? "f.unpin" : "f.pin") + '</button>' +
             '<button class="btn btn-outline btn-sm" onclick="App.qa.lock(\'' + th.id + '\')">' + ic("lock") + t(th.locked ? "f.unlock" : "f.lock") + '</button>' : '') +
         '</div></div>' +
-        '<h2 class="mt qa-thread-title">' + qaEsc(I18N.field(th)) + '</h2>' +
-        (th.body ? '<p class="qa-thread-body">' + qaEsc(I18N.field(th, "body")) + '</p>' : "") +
+        '<h2 class="mt qa-thread-title translatable-content" translate="yes">' + qaEsc(I18N.field(th)) + '</h2>' +
+        (th.body ? '<p class="qa-thread-body translatable-content" translate="yes">' + qaEsc(I18N.field(th, "body")) + '</p>' : "") +
         '<div class="between wrap qa-post-meta"><div class="row">' +
           '<span class="avatar" style="width:34px;height:34px;font-size:12px">' + qaEsc((th.author || "?")[0]) + '</span>' +
           '<div><b class="small">' + qaEsc(th.author) + '</b><div class="tiny muted">' + qaAgo(th) + '</div></div></div>' +

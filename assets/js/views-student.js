@@ -625,7 +625,7 @@
           (accepted ? '<span class="badge green qa-accepted-tag">' + ic("check") + ' ' + t("f.accepted") + '</span>' : '') +
           '<span class="qa-reply-time">' + qaAgo(r) + '</span>' +
         '</div>' +
-        '<p class="qa-reply-text">' + qaEsc(I18N.field(r, "text")) + '</p>' +
+        '<p class="qa-reply-text translatable-content" translate="yes">' + qaEsc(I18N.field(r, "text")) + '</p>' +
         '<div class="qa-reply-foot">' + qaVoteBtn("reply", r.id, r) +
           '<button type="button" class="qa-link' + (reported ? " reported" : "") + '" data-report="reply:' + r.id + '" onclick="App.qa.report(\'reply\',\'' + r.id + '\',this)">' + ic("flag") + (reported ? t("f.reportDone") : t("f.report")) + '</button>' +
           (canReply ? '<button type="button" class="qa-link" onclick="App.qa.replyTo(\'' + r.id + '\')">' + ic("arrowRight") + t("f.replyBtn") + '</button>' : '') +
@@ -676,8 +676,8 @@
           (staff ? '<button class="btn btn-outline btn-sm" onclick="App.qa.pin(\'' + th.id + '\')">' + ic("bookmark") + t(th.pinned ? "f.unpin" : "f.pin") + '</button>' +
             '<button class="btn btn-outline btn-sm" onclick="App.qa.lock(\'' + th.id + '\')">' + ic("lock") + t(th.locked ? "f.unlock" : "f.lock") + '</button>' : '') +
         '</div></div>' +
-        '<h2 class="mt qa-thread-title">' + qaEsc(I18N.field(th)) + '</h2>' +
-        (th.body ? '<p class="qa-thread-body">' + qaEsc(I18N.field(th, "body")) + '</p>' : "") +
+        '<h2 class="mt qa-thread-title translatable-content" translate="yes">' + qaEsc(I18N.field(th)) + '</h2>' +
+        (th.body ? '<p class="qa-thread-body translatable-content" translate="yes">' + qaEsc(I18N.field(th, "body")) + '</p>' : "") +
         '<div class="between wrap qa-post-meta"><div class="row">' +
           '<span class="avatar" style="width:34px;height:34px;font-size:12px">' + qaEsc((th.author || "?")[0]) + '</span>' +
           '<div><b class="small">' + qaEsc(th.author) + '</b><div class="tiny muted">' + qaAgo(th) + '</div></div></div>' +

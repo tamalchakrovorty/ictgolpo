@@ -2690,11 +2690,15 @@
   /* Bangla is the default; an explicit choice from either toggle is remembered. */
   let lang = "bn";
   try { const saved = localStorage.getItem("lang"); if (saved === "en" || saved === "bn") lang = saved; } catch (e) {}
-  if (typeof document !== "undefined") document.documentElement.lang = lang;
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
+  }
 
   function setLang(l) {
     lang = l === "bn" ? "bn" : "en";
     document.documentElement.lang = lang;
+    document.documentElement.setAttribute("data-lang", lang);
     try { localStorage.setItem("lang", lang); } catch (e) {}
   }
   function getLang() { return lang; }
