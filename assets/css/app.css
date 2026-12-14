@@ -1186,8 +1186,6 @@ table.data tr:hover td{background:var(--surface-2)}
 .hero-copy{position:relative;z-index:2}
 .hero-side{display:none}
 .hero-trust{display:none}
-.bc-cover{display:none}
-.bc-body{display:contents}
 .bc-bar{display:none}
 .review-sum{display:none;place-content:center;text-align:center;gap:6px;padding:24px;border-radius:var(--r-md);color:#fff;
   background:var(--scrim),linear-gradient(135deg,#2C53C4,#3F6DE4 55%,#0F8A7F)}
@@ -2503,6 +2501,13 @@ th{background:var(--surface-3);color:var(--ink-2)}td,th{border-color:var(--line)
 .sample-reading{max-width:700px}.sample-reading h2{margin-top:25px}.sample-reading .binary-lab{margin-top:20px}
 .course-sheet .course-cta:not(.show){visibility:hidden}.course-sheet .cc-info b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .course-card .cover,.batch-card .bc-cover{background:var(--band);display:flex;align-items:center;justify-content:center;gap:10px}.cover .golpo-art,.bc-cover .golpo-art{width:44px;height:44px}.enrolled-cover .cover-mark{float:right;width:48px;height:48px;margin:4px 4px 0 10px}
+@media(max-width:760px){
+  .home-page .batch-card{padding:0;gap:0;grid-template-rows:auto 1fr}
+  .home-page .batch-card .bc-cover{min-height:68px;justify-content:flex-start;padding-inline:16px;gap:12px}
+  .bc-cover .golpo-art{width:38px;height:38px;flex:none}
+  .bc-cover b{font-size:16px;overflow-wrap:anywhere}
+  .home-page .batch-card .bc-body{display:grid;gap:6px;padding:13px 16px 15px}
+}
 @media(min-width:901px){.course-columns{grid-template-columns:minmax(0,1.8fr) minmax(275px,1fr)}.mobile-purchase{display:none}.course-aside{display:block;position:sticky;top:80px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--neu-out-surface)}.course-controls{flex-wrap:wrap}.course-switch{margin-top:20px}.course-aside .course-controls .btn{flex-grow:1}.course-jacket{padding:30px}.course-object{width:82px}.course-object svg{height:80px}}
 @media(max-width:400px){.course-jacket{padding:16px}.course-object{width:49px}.course-object svg{height:52px}.course-controls b{font-size:16px}.course-switch button{font-size:12px}}
 [data-theme=dark] .course-switch [aria-selected=true],[data-theme=dark] .course-back,[data-theme=dark] .sample-link,[data-theme=dark] .chapter-index-no{color:var(--b1)}
