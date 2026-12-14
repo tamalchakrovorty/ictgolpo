@@ -131,9 +131,10 @@ and typography stay the same; only the layout changes.
   are shared by every width. ≥1025px adds the four figures inside the band, eight
   shortcuts in one row and a 2×2 card grid (next exam, live class, last result,
   overall leaderboard with the student's rank) that fills the viewport height;
-  ≥1280px puts the greeting and the
-  figures on one band row so the whole dashboard fits a 900px-tall screen. Lower
-  widths keep the 4×2 grid and the drawer tile.
+  ≥1280px puts the greeting and figures on one row. The desktop band uses
+  50px top and 76px bottom padding with a 56px progress-strip overlap. Allow
+  natural scrolling when content exceeds the viewport. Phones and tablets
+  keep the 4×2 grid and the drawer tile.
 - **Practice and exam destinations:** three study cards stay stacked on phones,
   become three columns on desktop. Weekly Exams keeps exactly two cards.
 - **Dense pages:** data tables stay in `.table-wrap`, prose stays near 60–75ch,

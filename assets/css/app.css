@@ -3510,7 +3510,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   .compact-rail .sidebar :is(.brand,.nav){justify-content:center}
   .compact-rail .nav-group+.nav{margin-top:10px}
   .desk-dash{gap:var(--space-5);overflow-wrap:anywhere}
-  .desk-dash .dsh-band{margin:-22px -22px 0;padding:20px 30px 46px}
+  .desk-dash .dsh-band{margin:-22px -22px 0;padding:50px 30px 76px}
   .desk-dash .dsh-id h1{font-size:clamp(28px,2.4vw,36px);line-height:var(--heading-leading)}
   .desk-dash .stat{padding-block:2px}
   .desk-dash .main-menu h2{margin-bottom:6px}
@@ -3521,7 +3521,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
   .desk-dash .stat :is(.k,.v,.d){color:inherit;opacity:1}
   .desk-dash .stat :is(.k,.d){font-size:var(--text-meta);font-weight:600}
   .desk-dash .stat .v{font-size:var(--text-page)}
-  .desk-dash .dsh-strip{margin:-42px 0 0;width:100%;padding:14px 22px;gap:16px;grid-template-columns:58px minmax(0,1fr) auto}
+  .desk-dash .dsh-strip{margin:-56px 0 0;width:100%;padding:14px 22px;gap:16px;grid-template-columns:58px minmax(0,1fr) auto}
   .desk-dash .dsh-ring{width:58px;height:58px}
   .desk-dash .dsh-ring b,.desk-dash .dsh-strip-txt span{font-size:var(--text-secondary)}
   .desk-dash .dsh-strip-txt small{font-size:var(--text-meta)}
