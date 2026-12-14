@@ -314,7 +314,7 @@
       '<button class="btn btn-outline" onclick="App.go(\'support\')">' + ic("help") + t("pay.contact") + '</button>';
     else btns = '<button class="btn btn-primary" onclick="App.go(\'gateway/' + pay.id + '\')">' + t("pay.continue") + ' ' + ic("arrowRight") + '</button>' +
       '<button class="btn btn-outline" onclick="App.pay.abandon(\'' + pay.id + '\')">' + t("pay.abandon") + '</button>';
-    return '<div style="max-width:760px"><div class="card p pad-l"><div class="row" style="gap:16px;align-items:flex-start">' +
+    return '<div class="payment-detail" style="max-width:760px"><div class="card p pad-l"><div class="row" style="gap:16px;align-items:flex-start">' +
       '<span class="tile ' + tone + ' lg">' + ic(icn) + '</span><div class="grow"><div class="between wrap" style="gap:8px"><h1 class="page-title">' + title + '</h1>' + P.badge(pay) + '</div>' +
       '<p class="mt-s">' + sub + '</p></div></div><div class="divider"></div>' +
       factRows([[t("e.amount"), tk(pay.amount)], [t("e.method"), P.methodName(pay.method)], [t("e.trx"), pay.trxId || "—", 1], [t("pay.order"), pay.orderNo || pay.id, 1],

@@ -65,7 +65,7 @@
       (isStudent() && p.school ? '<div class="small">' + esc(p.school) + (p.hscYear ? ' · HSC ' + num(p.hscYear) : '') + '</div>' : '<span class="badge blue">' + esc(t("role." + u.role)) + '</span>') + '</div>' +
       '<button class="btn btn-outline btn-sm" onclick="App.go(\'settings/profile\')">' + ic("edit") + t("a.edit") + '</button></div>' + statsHtml + '</div>';
     const lang = I18N.getLang() === "bn" ? t("x.bangla") : t("x.english");
-    return App.pageHead(t("st.settings"), t("st.sub")) + '<div style="max-width:820px">' + card +
+    return App.pageHead(t("st.settings"), t("st.sub")) + '<div class="account-groups">' + card + '<div>' +
       group(t("st.gAccount"), [
         row("user", t("st.editProfile"), t("st.editProfileS"), "App.go('settings/profile')"),
         row("lock", t("st.password"), t("st.passwordS"), "App.go('settings/password')"),
@@ -77,7 +77,7 @@
         row("sliders", t("st.display"), lang + " · " + t(App.state.theme === "dark" ? "x.dark" : "x.light") + " · " + t("st.ts_" + App.store.get("textSize", "m")), "App.go('settings/display')"),
         isStudent() ? row("eye", t("lb.privacy"), t("lb.opt_" + lbPref), "App.go('settings/privacy')") : ""
       ]) +
-      group(t("st.gHelp"), [
+      '</div><div>' + group(t("st.gHelp"), [
         row("help", t("s.support"), t("st.helpS"), "App.go('support')"),
         row("file", t("st.policies"), t("st.policiesS"), "App.go('settings/policies')"),
         row("info", t("st.about"), fill(t("st.version"), { v: VERSION }), "App.go('settings/about')")
@@ -85,7 +85,7 @@
       group(t("st.gDanger"), [
         row("logout", t("nav.logout"), t("st.signoutS"), "App.acct.signout()"),
         isStudent() ? row("trash", '<span style="color:var(--red)">' + t("st.delete") + '</span>', t("st.deleteS"), "App.go('settings/delete')", "red") : ""
-      ]) + '</div>';
+      ]) + '</div></div>';
   };
   const vq = () => { const pr = Object.assign({ q: "480", spd: 1 }, App.store.get("videoPrefs", {}) || {}); return (pr.q === "a" ? t("vp.audioShort") : pr.q + "p") + " · " + num(pr.spd) + "×"; };
 
@@ -94,7 +94,7 @@
     const u = me(), k = p[0] || "";
     const page = PAGES[k];
     if (!page) return toProfile() + App.empty(t("st.notFound"), '<button class="btn btn-primary" onclick="App.go(\'profile\')">' + t("st.settings") + '</button>');
-    return toProfile() + '<div style="max-width:720px">' + page(u) + '</div>';
+    return '<div class="settings-detail" style="max-width:720px">' + toProfile() + page(u) + '</div>';
   };
   const PAGES = {
     profile(u) {
@@ -181,10 +181,10 @@
       '<div class="btn-group" role="group" aria-label="' + esc(t(x[2])) + '"><button class="' + (ch[x[0]] ? "on" : "") + '" aria-pressed="' + !!ch[x[0]] + '" onclick="App.acct.channel(\'' + x[0] + '\',true)">' + t("nt.on") + '</button>' +
       '<button class="' + (!ch[x[0]] ? "on" : "") + '" aria-pressed="' + !ch[x[0]] + '" onclick="App.acct.channel(\'' + x[0] + '\',false)">' + t("nt.off") + '</button></div></div>').join("");
     return '<div class="row wrap" style="gap:6px">' + toProfile() + backBtn("notifications", t("s.notifications")) + '</div>' + App.pageHead(t("nt.settings"), t("nt.settingsSub")) +
-      '<div style="max-width:760px"><div class="section-head"><h2>' + t("nt.whatH") + '</h2></div><div class="list-box">' + topics +
+      '<div class="notification-groups"><div><div class="section-head"><h2>' + t("nt.whatH") + '</h2></div><div class="list-box">' + topics +
       '<div class="li"><span class="tile sm green">' + ic("card") + '</span><div class="grow"><div class="li-t">' + t("nt.payT") + '</div><div class="li-s">' + t("nt.payS") + '</div></div><span class="badge gray">' + t("nt.always") + '</span></div></div>' +
-      '<div class="section-head"><h2>' + t("nt.howH") + '</h2></div><div class="list-box">' + chans + '</div>' +
-      '<div class="notice mt">' + t("nt.channelsNote") + '</div></div>';
+      '</div><div><div class="section-head"><h2>' + t("nt.howH") + '</h2></div><div class="list-box">' + chans + '</div>' +
+      '<div class="notice mt">' + t("nt.channelsNote") + '</div></div></div>';
   };
 
   /* ======================= help ======================= */
