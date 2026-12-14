@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 288">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".4">
+      <stop stop-color="#fff2d5"/><stop offset="1" stop-color="#ffab74"/>
+    </linearGradient>
+    <linearGradient id="shell">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#f3f8ff"/><stop offset="1" stop-color="#9dc6fa"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v288H0z"/>
+  <circle cx="540" cy="140" r="193" fill="#fff" opacity=".2"/>
+  <circle cx="540" cy="140" r="140" fill="#fff" opacity=".26"/>
+  <g stroke="#fff" stroke-width="4" fill="none">
+    <path d="M0 44h124l20 20h53M0 63h85m191 173h-71l-22 22H68"/>
+    <circle cx="203" cy="64" r="6"/><circle cx="62" cy="258" r="6"/>
+    <path d="M362 144l56-46m-25 59 69-57m158 73 51-42m-69 77 43-36" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path fill="#ff9465" d="M0 280q48-46 109-10 44-32 99-7 38-38 106-14 49-58 116-20 23-36 80-15 54-33 105 12 40-52 105-30v92H0Z"/>
+  <path fill="#fff6e6" d="M240 288q33-49 84-34 22-55 77-44l87-55 20 26-62 67q44-22 80 14 23-22 60-10 41-48 92-12 22-10 42-8v56Z"/>
+  <g transform="translate(536 135) rotate(48)">
+    <path fill="#f96a33" d="M-25 75Q-44 119 0 191Q42 119 25 75Z"/>
+    <path fill="#ffdc4d" d="M-16 76Q-29 110 0 155Q29 110 16 76Z"/>
+    <path fill="#2654bd" d="M-32-6Q-95 12-81 95L-28 61H28L81 95Q95 12 32-6Z"/>
+    <path fill="url(#shell)" d="M0-141Q-81-72-34 70H34Q81-72 0-141Z"/>
+    <path fill="#f45b43" d="M0-141Q-25-120-37-81H37Q25-120 0-141"/>
+    <circle cy="-28" r="34" fill="#bfd2f5"/>
+    <circle cy="-28" r="29" fill="#162d72"/>
+    <circle cy="-28" r="22" fill="#4cb6ff"/>
+    <path d="M-13-27q2-13 14-14" stroke="white" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path fill="#ef5541" d="M-10 57Q-11 26 0 13Q11 26 10 57L0 101Z"/>
+    <rect x="-36" y="66" width="72" height="15" rx="6" fill="#193678"/>
+  </g>
+  <path fill="#ed5b34" d="M369 32h31l-20 31h17l-45 45 13-33h-17Z"/>
+  <path fill="#fff" d="M679 48q4 17 18 21-14 4-18 21-4-17-18-21 14-4 18-21M564 205q3 14 15 17-12 3-15 17-3-14-15-17 12-3 15-17"/>
+</svg>

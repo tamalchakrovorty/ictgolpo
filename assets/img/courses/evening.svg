@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 288">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".5">
+      <stop stop-color="#192d67"/><stop offset=".6" stop-color="#423f98"/><stop offset="1" stop-color="#9574d7"/>
+    </linearGradient>
+    <path id="star" d="M0-14Q2-2 12 0Q2 2 0 14Q-2 2-12 0Q-2-2 0-14" fill="#ffe899"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v288H0z"/>
+  <circle cx="605" cy="73" r="154" fill="#d4bcff" opacity=".09"/>
+  <circle cx="605" cy="73" r="101" fill="#d4bcff" opacity=".15"/>
+  <path fill="#ffecae" d="M613 18A54 54 0 1 0 658 97A58 58 0 0 1 613 18"/>
+  <use href="#star" x="303" y="100"/><use href="#star" x="393" y="35"/>
+  <use href="#star" x="686" y="52"/><use href="#star" x="72" y="214"/>
+  <g fill="white">
+    <circle cx="243" cy="56" r="3"/><circle cx="505" cy="46" r="3"/><circle cx="139" cy="240" r="3"/>
+    <circle cx="692" cy="129" r="3"/><circle cx="329" cy="163" r="3"/><circle cx="637" cy="44" r="3"/>
+  </g>
+  <path fill="#292b72" d="M0 252Q110 214 233 242L311 231v-26h23v-28h48v41h230v-72h35v53h22v-36h30v23h21v102H0Z"/>
+  <path stroke="#ffc778" stroke-width="7" d="M625 157v8m9-8v8m46 14v9m9 3v8m-343-8v8"/>
+  <g fill="none" stroke="#a9caff" opacity=".4" stroke-width="4">
+    <path d="M0 44h124l20 20h53M0 63h85m191 173h-71l-22 22H168"/>
+    <circle cx="203" cy="64" r="6"/><circle cx="162" cy="258" r="6"/>
+  </g>
+  <ellipse cx="511" cy="253" rx="191" ry="16" fill="#171c52"/>
+  <path fill="#9ca6e9" d="M448 199h55l8 44h-71Z"/>
+  <rect x="417" y="237" width="119" height="14" rx="7" fill="#eaeaff"/>
+  <rect x="355" y="70" width="241" height="146" rx="15" fill="#cddcff"/>
+  <rect x="364" y="79" width="223" height="119" rx="8" fill="#151c4d"/>
+  <circle cx="475" cy="207" r="4" fill="#7c7bc9"/>
+  <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M449 116l-25 22 25 22m53-44 25 22-25 22" stroke="#82dcff"/>
+    <path d="M486 106l-21 64" stroke="#ffcd73"/>
+  </g>
+  <g transform="rotate(12 605 201)">
+    <path d="M551 219v-27a56 56 0 0 1 112 0v27" stroke="#192458" stroke-width="21" fill="none"/>
+    <path d="M551 206v-18a56 56 0 0 1 112 0v18" stroke="#ffad68" stroke-width="12" fill="none"/>
+    <rect x="536" y="193" width="34" height="50" rx="15" fill="#ffc875"/>
+    <rect x="645" y="193" width="34" height="50" rx="15" fill="#ffc875"/>
+    <path d="M569 196v45m74-45v45" stroke="#ff8259" stroke-width="19" stroke-linecap="round"/>
+  </g>
+</svg>

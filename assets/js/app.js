@@ -478,12 +478,14 @@
     App.stopCourseCta();
     const bar = document.getElementById("course-cta");
     const anchor = document.querySelector(".mobile-purchase");
+    const footer = document.querySelector(".pub-footer");
     if (!bar || !anchor) return;
     const update = function () {
       if (!bar.isConnected || !anchor.isConnected) return;
       const r = anchor.getBoundingClientRect();
       const inView = r.bottom > 70 && r.top < window.innerHeight;
-      bar.classList.toggle("show", !inView);
+      const overFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
+      bar.classList.toggle("show", !inView && !overFooter);
     };
     let ticking = false;
     const onScroll = function () {
@@ -618,8 +620,8 @@
 
   /* ---------------------- Layout components ---------------------- */
   function brand(small) {
-    return '<span class="logo ' + (small ? 'sm' : '') + '">' + t("brand.mark1") + '<br>' + t("brand.mark2") + '</span>' +
-      '<span><b>' + t("brand.short") + '</b><small>' + t("brand.tag") + '</small></span>';
+    return '<img class="brand-lockup' + (small ? ' sm' : '') + '" src="assets/ict-golpo.svg" width="340" height="96" alt="ICT গল্প">' +
+      '<img class="brand-symbol" src="assets/favicon.svg" width="34" height="34" alt="ICT গল্প">';
   }
   function userMenu() {
     const u = App.state.user;
@@ -982,7 +984,7 @@
       '<button class="btn-icon pub-burger" aria-expanded="false" aria-controls="pub-drawer" onclick="App.togglePubDrawer()" aria-label="' + t("md.title") + '">' + ic("menu") + '</button>' +
       '</div></div></header>' +
       pubDrawer(route, authed) +
-      '<main>' + body + '</main>' + publicFooter();
+      '<main>' + body + '</main>' + publicFooter(["courses", "about", "contact", "faq"].includes(active));
   }
   function drawerThemeLabel() {
     return ic(App.state.theme === "dark" ? "moon" : "sun") + t("x.theme") +
@@ -1069,7 +1071,13 @@
     document.querySelector(".pub-header .brand").focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
-  function publicFooter() {
+  App.paymentLogos = {
+    bkash: '<img src="assets/img/payments/bkash.png" alt="bKash">',
+    nagad: '<img src="assets/img/payments/nagad.png" alt="Nagad">',
+    rocket: '<img src="assets/img/payments/rocket.png" alt="Rocket">',
+    card: '<img src="assets/img/payments/visa.png" alt="Visa"><img src="assets/img/payments/master.png" alt="Mastercard">'
+  };
+  function publicFooter(compact) {
     const s = DB.settings || {}, pay = s.payments || {};
     const links = items => items.map(([route, key]) => '<a href="#/' + route + '">' + t(key) + '</a>').join("");
     const explore = links([["home", "nav.home"], ["courses", "nav.courses"], ["about", "nav.about"]]);
@@ -1078,8 +1086,8 @@
     const group = (title, items) => '<details><summary>' + t(title) + ic("chevronDown") + '</summary>' + items + '</details>';
     const methods = pay.gateway === "SSLCommerz" ? '<div class="foot-pay">' +
       '<img src="assets/sslcommerz.png" width="448" height="86" alt="SSLCommerz">' +
-      '<span>' + t("ft.payVia") + '</span></div>' : '';
-    return '<footer class="pub-footer">' +
+      '<span class="foot-logos">' + Object.values(App.paymentLogos).join("") + '</span></div>' : '';
+    return '<footer class="pub-footer' + (compact ? ' catalog-footer' : '') + '">' +
       '<svg class="foot-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
       '<path fill="var(--foot-bg)" stroke="var(--wave-edge)" vector-effect="non-scaling-stroke" ' +
       'd="M-8 14C420 92 905 -34 1448 28V72H-8Z"/></svg>' +

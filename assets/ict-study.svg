@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <title>Two students working together on a laptop</title>
+  <defs>
+    <linearGradient id="sky" x2=".35" y2="1">
+      <stop stop-color="#e6faff"/><stop offset="1" stop-color="#90c9ff"/>
+    </linearGradient>
+    <linearGradient id="skin" x2=".15" y2="1">
+      <stop stop-color="#dc8057"/><stop offset=".58" stop-color="#ffa875"/><stop offset="1" stop-color="#ffbd8c"/>
+    </linearGradient>
+    <linearGradient id="blue" x2="1" y2=".5">
+      <stop stop-color="#87e4ff"/><stop offset="1" stop-color="#3992ed"/>
+    </linearGradient>
+    <linearGradient id="shirt" x2=".8" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#c4e4ff"/>
+    </linearGradient>
+    <linearGradient id="lid" x2="1" y2="1">
+      <stop stop-color="#476eb2"/><stop offset="1" stop-color="#1c325e"/>
+    </linearGradient>
+    <path id="spark" d="M0-17Q2-2 15 0Q2 2 0 17Q-2 2-15 0Q-2-2 0-17"/>
+    <g id="face">
+      <path fill="#b45841" d="M-31 48L-32 93Q-4 127 26 94L24 46Z"/>
+      <path fill="#ea895d" d="M-31 53Q-15 87 25 80L26 98Q-5 125-32 93Z"/>
+      <path fill="url(#skin)" d="M-60-25Q-52-74 4-69Q62-69 64-12L61 28Q56 68 17 72Q-17 73-44 38Q-55 42-64 29Q-78 5-58 6Z"/>
+      <path fill="none" stroke="#b55643" stroke-width="3" stroke-linecap="round" d="M-59 16q7-1 9 11M22 9l5 14-7 3"/>
+      <path fill="none" stroke="#281e35" stroke-width="6" stroke-linecap="round" d="M-22-9q10-8 22-2M35-11q9-4 17 2"/>
+      <g fill="#231c34">
+        <ellipse cx="-7" cy="7" rx="5" ry="8"/><ellipse cx="45" cy="7" rx="4.6" ry="8"/>
+      </g>
+      <path fill="#943b3a" d="M-1 34q16 7 37 0Q19 63-1 34"/>
+      <path fill="white" d="M3 35q13 4 29 0Q20 47 3 35"/>
+      <g fill="#f47761" opacity=".52">
+        <ellipse cx="-23" cy="25" rx="12" ry="6"/><ellipse cx="50" cy="24" rx="8" ry="5"/>
+      </g>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M49 383C-1 251 96 60 252 67C354 72 401 10 499 99C623 212 546 398 461 427L135 432Z"/>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".85">
+    <path d="M2 241h72l32-32h40M31 262h56l33-33h44M590 222h-52l-40 40h-48M535 207l-37 37h-35"/>
+    <circle cx="28" cy="262" r="5"/><circle cx="539" cy="203" r="5"/>
+    <path d="M245 61v-15l21-21h46"/><circle cx="318" cy="25" r="5"/>
+  </g>
+  <g fill="#ffcd4e">
+    <use href="#spark" x="108" y="76"/><use href="#spark" x="517" y="266"/>
+    <use href="#spark" transform="translate(297 216) scale(.7)"/>
+  </g>
+  <g transform="translate(45 121) rotate(-12)">
+    <rect width="94" height="66" rx="17" fill="#3570de"/>
+    <path d="M29 22L16 33l13 11m35-22 13 11-13 11M52 15L41 51" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(500 100) rotate(12)">
+    <rect width="82" height="63" rx="15" fill="#f2fcff"/>
+    <path d="M26 14v-6m15 6v-6m15 6v-6M26 55v-6m15 6v-6m15 6v-6M18 24h-7m7 15h-7m60 0h-7m7-15h-7" stroke="#3c76d7" stroke-width="4"/>
+    <rect x="18" y="14" width="46" height="35" rx="7" fill="#3c76d7"/>
+    <path d="M33 24q-5 0-5 7t5 7 5-7-5-7M45 27l5-3v14" stroke="white" stroke-width="3" fill="none"/>
+  </g>
+  <!-- Ponytail, uniform and scarf -->
+  <path fill="#172548" d="M171 142C87 126 132 232 75 296Q56 325 55 355Q118 407 205 332L224 187Z"/>
+  <path fill="#35466d" d="M149 177C103 198 150 254 83 310C144 286 115 221 149 177"/>
+  <path fill="url(#blue)" d="M69 420L91 313Q99 272 177 257L237 254Q284 264 300 321L314 420Z"/>
+  <g transform="translate(215 182) rotate(13)">
+    <use href="#face"/>
+    <path fill="#172548" d="M-51 8Q-67-2-64 21C-105-21-73-96-9-91C50-99 86-56 63-6Q36-24 22-55Q-3-16-41-15L-43 13Z"/>
+    <path fill="#35466d" d="M-68-24Q-56-83 9-78Q-39-71-68-24M-49-32Q-31-67 9-68Q-17-61-49-32"/>
+    <circle fill="#ffd45f" cx="-53" cy="36" r="6"/>
+  </g>
+  <path fill="url(#shirt)" d="M170 244Q199 294 236 253L260 268Q252 348 185 326L153 416H90Q149 331 142 258Z"/>
+  <path fill="#aacff5" d="M153 268Q196 347 250 278Q212 363 153 268"/>
+  <path fill="#3885d8" d="M140 317l11 54 52 40H90Z"/>
+  <path fill="url(#blue)" d="M91 311Q122 284 139 332L149 373L205 386L197 423H88Q66 419 72 388Z"/>
+  <!-- Second student -->
+  <path fill="url(#shirt)" d="M301 421L317 309Q322 270 373 244L435 235Q490 251 500 291L537 421Z"/>
+  <g transform="translate(389 156) rotate(-13) scale(-1.05 1.05)">
+    <use href="#face"/>
+    <path fill="#152342" d="M-51 12Q-62-1-66 16Q-86-11-72-43Q-91-71-54-76Q-44-105-12-91Q18-115 43-83Q79-87 82-55Q98-34 64-18Q39-12 22-41Q-5-19-38-33L-44 12Z"/>
+    <path fill="#334569" d="M-59-50Q-52-81-12-76Q-4-94 22-83Q-6-81-7-59Q-30-70-59-50M22-66Q59-84 67-46Q51-65 22-66"/>
+  </g>
+  <path fill="#a1c9f4" d="M351 266l-1 42 35-27 40 33 37-68-24-15-50 41-19-32Z"/>
+  <path fill="#fff" d="M370 230l-20 26 2 40 33-22ZM385 274l43 23 33-54-21-18Z"/>
+  <path fill="#81b2e6" d="M461 305l-21 63-56 41h116Z"/>
+  <path fill="url(#shirt)" d="M497 283Q469 269 463 315L451 366L403 377L411 419H511Q545 415 529 370Z"/>
+  <path fill="#ee966c" d="M444 381l-56-5-29 22 12 20h80Z"/>
+  <path fill="#a9cff7" d="M431 373l12 46h24l-13-51Z"/>
+  <!-- Desk and laptop -->
+  <ellipse fill="#254d91" opacity=".25" cx="300" cy="435" rx="286" ry="18"/>
+  <rect x="29" y="417" width="544" height="14" rx="7" fill="#eaf7ff"/>
+  <path fill="#182e58" d="M160 296Q158 283 171 283H365Q376 283 378 296L401 408H182Z"/>
+  <path fill="url(#lid)" stroke="#739ae0" stroke-width="3" d="M154 296Q152 283 165 283H359Q370 283 372 296L395 408H176Z"/>
+  <path fill="#c6ebff" d="M253 338l21-10 26 10-21 11ZM259 344l20 9 16-8v12l-16 8-17-8Z"/>
+  <rect fill="#182e58" x="174" y="404" width="270" height="13" rx="6"/>
+  <rect fill="#6d95d1" x="174" y="404" width="219" height="9" rx="4"/>
+  <rect fill="#ffba49" x="58" y="395" width="101" height="22" rx="6"/>
+  <path stroke="#fff7dc" stroke-width="11" d="M69 406h90"/>
+  <path stroke="#3467ca" stroke-width="12" stroke-linecap="round" d="M76 389h82"/>
+</svg>

@@ -82,7 +82,7 @@
   /* ======================= payment core ======================= */
   const P = App.pay = {};
   const METHODS = ["bkash", "nagad", "rocket", "card"];
-  const M_INFO = { bkash: ["bKash", "#D12053", "b"], nagad: ["Nagad", "#E8590C", "N"], rocket: ["Rocket", "#7B2D8B", "R"] };
+  const M_INFO = { bkash: "bKash", nagad: "Nagad", rocket: "Rocket" };
   const PAID = ["CONFIRMED", "REFUND_REQUESTED", "REFUNDED"];
   function paymentArt(status) {
     if (status === "CONFIRMED") return "paySuccess";
@@ -90,10 +90,10 @@
     if (status === "REFUNDED" || status === "INITIATED") return "safeEnrollment";
     return "payPending";
   }
-  P.methodName = m => { const k = String(m || "").toLowerCase(); if (k === "card") return t("gw.card"); return (M_INFO[k] || [])[0] || m || "—"; };
+  P.methodName = m => { const k = String(m || "").toLowerCase(); if (k === "card") return t("gw.card"); return M_INFO[k] || m || "—"; };
   P.methodIcon = m => {
-    const k = String(m || "").toLowerCase(), i = M_INFO[k];
-    return '<span class="pay-mi" style="background:' + (i ? i[1] : "var(--b3)") + '" aria-hidden="true">' + (i ? i[2] : ic("card")) + '</span>';
+    const k = String(m || "").toLowerCase();
+    return '<span class="pay-mi" aria-hidden="true">' + (METHODS.includes(k) ? App.paymentLogos[k] : ic("card")) + '</span>';
   };
   P.when = when;
   P.byId = id => DB.payments.find(p => p.id === id);

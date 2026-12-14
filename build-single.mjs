@@ -52,9 +52,12 @@ let out = html
   });
 
 out = out.split("assets/hero-mobile.webp").join(dataUri);
-// Source: https://invoice.sslcommerz.com/images/logo.png
-out = out.replaceAll("assets/sslcommerz.png", "data:image/png;base64," +
-  readFileSync(path.join(ROOT, "assets", "sslcommerz.png")).toString("base64"));
+out = out.replace(/(assets\/(?:favicon|ict-golpo|ict-study|img\/courses\/[\w-]+)\.svg)(?:\?v=\d+)?/g, (_, src) =>
+  "data:image/svg+xml;base64," + readFileSync(path.join(ROOT, src)).toString("base64"));
+// Payment images: invoice.sslcommerz.com/images/logo.png, securepay.sslcommerz.com/gwprocess/v4/image/gw/
+// and www.dutchbanglabank.com/img/mlogo.png (Rocket).
+out = out.replace(/assets\/(?:sslcommerz|img\/payments\/[\w-]+)\.png/g, src =>
+  "data:image/png;base64," + readFileSync(path.join(ROOT, src)).toString("base64"));
 
 if (out.includes("assets/css/app.css") || out.includes("assets/js/")) {
   throw new Error("bundle incomplete — a local asset reference survived inlining");
