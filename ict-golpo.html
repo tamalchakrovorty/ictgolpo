@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T16:43:32Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T16:48:30Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3689,32 +3689,45 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
     font-size:var(--text-secondary);font-weight:600}
   #root:has(>main>.home-page) :is(.foot-hours,.foot-brand small,.foot-bottom){font-size:var(--text-meta)}
   #root:has(>main>.home-page) .pub-drawer .btn{font-size:var(--text-button);font-weight:600}
-  .pub-wrap.home-page{padding-inline:16px}
-  .home-page .hero{margin-inline:-16px;padding:28px 16px 48px}
+  #root:has(>main>.home-page) :is(.pub-header .inner,.pub-footer .inner,.pub-wrap.home-page){padding-inline:16px}
+  #root:has(>main>.home-page) .pub-footer .inner{max-width:none}
+  #root:has(>main>.home-page) .foot-contact{padding-bottom:16px}
+  #root:has(>main>.home-page) .foot-brand{margin-bottom:8px}
+  #root:has(>main>.home-page) .foot-folds summary{min-height:48px}
+  #root:has(>main>.home-page) .foot-bottom{padding-top:16px;gap:12px}
+  .home-page .hero{margin-inline:-16px;padding:24px 16px 44px}
   .home-page .hero-copy h1{font-weight:700;margin:14px auto 0;max-width:24ch}
   .home-page .hero-copy p{font-weight:500;max-width:46ch;text-wrap:balance;margin-top:10px;letter-spacing:0}
   .home-page :is(.badge,.bc-meta,.bc-bar-foot,.review>b,.hero-chip small){font-size:var(--text-meta);font-weight:500}
-  .home-page .hero-chip{gap:6px;padding:8px 12px}
+  .home-page .hero-copy .hero-mobile-actions{margin-top:16px;gap:8px}
+  .home-page .hero-chip{gap:6px;padding:8px 12px;min-height:var(--touch)}
   .home-page .hero-chip b{font-size:var(--text-body);font-weight:700}
   .home-page :is(.hero-mobile-actions .btn,.section-head .link,.bc-view){font-size:var(--text-button);font-weight:600}
   .home-page .hero-mobile-actions .btn{padding-inline:16px}
-  .home-page .section-head{margin-block:28px 14px}
+  .home-page .section-head{margin-block:32px 14px}
   .home-page .section-head h2{font-size:var(--text-section);font-weight:700}
   .home-page .section-head .link{flex:none}
   .home-page :is(.why-card,.batch-card,.review){border-radius:var(--r)}
-  .home-page .why-cell{padding:14px 10px;gap:8px}
+  .home-page .why-card{grid-auto-rows:1fr}
+  .home-page .why-cell{padding:12px 10px;gap:8px;min-height:64px}
   .home-page .why-cell .tile.sm{width:34px;height:34px}
   .home-page .why-cell b{font-size:var(--text-secondary);font-weight:600;text-wrap:balance}
+  .home-page :is(.course-slider,.review-slider){align-items:stretch;gap:12px;padding-bottom:24px}
+  .home-page :is(.course-slider>.batch-card,.review-slider>.review){flex-basis:88%}
+  .home-page .bc-cover{padding-inline:16px;--art-center:35px}
+  .home-page .bc-body{padding:16px}
   .home-page .bc-name{font-size:var(--text-card);font-weight:700;text-wrap:pretty}
   .home-page .bc-bar-foot b,.home-page .bc-cover b{font-weight:600}
   .home-page .bc-price{font-weight:700}
   .home-page .review{padding:16px}
-  .home-page .review p{font-size:var(--text-body);font-weight:400}
+  .home-page .review p{font-size:var(--text-body);font-weight:400;margin-block:8px 0}
+  .home-page .review-slider+.spacer{display:none}
 }
 @media(max-width:350px){
+  .home-page .hero-mobile-actions .btn{padding-inline:8px;gap:6px}
+  .home-page .hero-chip{padding-inline:7px;gap:4px}
   .home-page .why-cell{padding-inline:6px;gap:6px}
   .home-page .why-cell .tile.sm{width:30px;height:30px}
-  .home-page .course-slider>.batch-card{flex-basis:84%}
 }
 /* Desktop home: full-width bands, with one shared inset for the content. */
 @media(min-width:1025px){
@@ -3821,7 +3834,6 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 @media(max-width:600px){
   .shell:is([data-view=exam-oversight],[data-view=evaluation],[data-view=live]) .list>.li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
   .shell:is([data-view=exam-oversight],[data-view=evaluation],[data-view=live]) .list>.li>:is(.badge,.btn){grid-column:2;justify-self:start;white-space:normal}
-  .home-page .hero-copy .hero-mobile-actions{margin-top:18px}
 }
 @media(max-width:760px){
   .shell:not([data-role=STUDENT]) .grid-2,.public-info .grid-2,.catalog .grid-2{grid-template-columns:minmax(0,1fr)}
