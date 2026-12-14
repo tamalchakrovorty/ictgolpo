@@ -626,6 +626,7 @@
     "nt.pwT": "Password changed", "nt.pwB": "Your password was changed. If this wasn't you, contact support.",
     "ft.payVia": "SSLCommerz · bKash · Nagad · Rocket · Card",
     "ft.top": "Back to top",
+    "ft.helpPolicies": "Support & policies",
     /* ---- Phase 3: course page, lesson page, player ---- */
     "cl.chapter": "Chapter", "cl.ch": "Ch", "cl.min": "min", "cl.minVideo": "min video", "cl.notes": "Notes", "cl.practice": "Practice", "cl.questions": "Questions", "cl.resources": "Resources",
     "cl.yourProgress": "Your progress", "cl.doneWord": "done", "cl.ringLabel": "{n}% of the course done", "cl.lessonsDone": "{d} of {n} lessons done",
@@ -1822,6 +1823,7 @@
     "nt.pwT": "পাসওয়ার্ড বদলানো হয়েছে", "nt.pwB": "আপনার পাসওয়ার্ড বদলানো হয়েছে। এটি আপনি না করলে সাপোর্টে যোগাযোগ করুন।",
     "ft.payVia": "SSLCommerz · বিকাশ · নগদ · রকেট · কার্ড",
     "ft.top": "উপরে ফিরে যান",
+    "ft.helpPolicies": "সহায়তা ও নীতিমালা",
     /* ---- Phase 3: কোর্স পেজ, লেসন পেজ, প্লেয়ার ---- */
     "cl.chapter": "অধ্যায়", "cl.ch": "অধ্যায়", "cl.min": "মিনিট", "cl.minVideo": "মিনিট ভিডিও", "cl.notes": "নোট", "cl.practice": "অনুশীলন", "cl.questions": "প্রশ্ন", "cl.resources": "রিসোর্স",
     "cl.yourProgress": "আপনার অগ্রগতি", "cl.doneWord": "শেষ", "cl.ringLabel": "কোর্সের {n}% শেষ", "cl.lessonsDone": "{n}টি লেসনের {d}টি শেষ",

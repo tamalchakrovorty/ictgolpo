@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T16:17:47Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T16:23:43Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -940,47 +940,59 @@ table.data tr:hover td{background:var(--surface-2)}
 @media(max-width:760px){
   .hero{padding:30px}.hero h1{font-size:27px}
 }
-/* Public footer: a shallow crest mirrors the home hero. */
-.pub-footer{--crest:clamp(22px,2.4vw,44px);--foot-bg:linear-gradient(90deg,#f4f8fe,#e5f0fc);
-  --ink:#153b65;--ink-2:#304f70;--line-2:#d5e4f5;--action:#124d80;--ring:#ffffff24;
+/* Public footer: a layered crest bridges the page and the quiet link area. */
+.pub-footer{--crest:64px;--foot-bg:#f5f9fe;--wave-back:#d5e7fa;--wave-front:#e8f2fc;
+  --ink:#17365d;--ink-2:#526783;--line:#dfe9f4;--action:#17568e;
   position:relative;margin-top:calc(24px + var(--crest));background:var(--foot-bg);color:var(--ink-2)}
-[data-theme=dark] .pub-footer{--foot-bg:linear-gradient(90deg,#18263c,#142137);
-  --ink:#e5f1ff;--ink-2:#bcd2eb;--line-2:#304561;--action:#99d6ff;--ring:#80b9ff0a}
-.pub-footer::before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:var(--crest);background:var(--foot-bg);
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q15 1 32 5T68 5T100 7V10H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.pub-footer::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-radial-gradient(circle at 100% 100%,transparent 0 52px,var(--ring) 53px 54px,transparent 55px 86px);
-  mask:radial-gradient(circle at 100% 100%,#000,transparent 420px)}
-.pub-footer .inner{position:relative;z-index:1;max-width:1200px;margin:auto;padding-inline:20px}
-.foot-grid{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr)) minmax(200px,1.4fr);gap:var(--space-6);padding-block:40px 28px}
-.foot-brand,.foot-hours,.foot-col a,.foot-top{display:flex;align-items:center;gap:10px}
-.foot-brand,.foot-col a{width:fit-content;max-width:100%;min-height:40px}
-.foot-brand b{font-size:17px;font-weight:800;color:var(--ink)}
-.foot-brand small,.foot-copy span{display:block;font-size:13px;margin-top:3px}
-.foot-hours{align-items:flex-start;max-width:32ch;font-size:13px;margin-top:16px;line-height:1.65}
-.foot-col h2{font-size:14px;color:var(--ink);margin:8px 0 10px}
-.foot-col a{font-size:14px;font-weight:550;overflow-wrap:anywhere}
-.foot-col a:hover,.foot-top:hover{color:var(--action);text-decoration:underline;text-underline-offset:4px}
-.pub-footer svg{width:17px;height:17px;flex:none;color:var(--action)}
+[data-theme=dark] .pub-footer{--foot-bg:#142137;--wave-back:#294d77;--wave-front:#1c3453;
+  --ink:#e5f1ff;--ink-2:#bcd2eb;--line:#304561;--action:#99d6ff}
+.pub-footer .foot-wave{position:absolute;bottom:calc(100% - 1px);left:0;width:100%;height:var(--crest);pointer-events:none}
+.pub-footer .inner{max-width:1200px;margin:auto;padding-inline:20px}
+.foot-grid{display:grid;grid-template-columns:1.25fr .8fr 1fr 1.2fr;gap:var(--space-6);padding-block:28px}
+.foot-grid>*{min-width:0}
+.foot-grid h2{font-size:15px;color:var(--ink);margin:6px 0 12px}
+.foot-folds{display:none}
+.foot-brand,.foot-hours,.foot-contact a,.foot-top,.foot-folds summary{display:flex;align-items:center;gap:10px}
+.foot-brand{width:fit-content;color:var(--ink)}
+.foot-brand b{font-size:17px;font-weight:800}
+.foot-brand small{display:block;font-size:13px;margin-top:3px;color:var(--ink-2)}
+.foot-brandcol p{margin:16px 0 0;font-size:14px;max-width:28ch}
+.foot-grid a:not(.foot-brand){width:fit-content;max-width:100%;padding-block:6px;font-size:14px;font-weight:550;overflow-wrap:anywhere}
+.foot-col a,.foot-folds a{display:block}
+.foot-hours{align-items:flex-start;font-size:13px;margin-top:8px;line-height:1.65}
 .foot-hours svg{margin-top:2px}
-.foot-bottom,.foot-pay{display:flex;align-items:center;flex-wrap:wrap}
-.foot-bottom{justify-content:space-between;gap:16px;padding-block:20px;border-top:1px solid var(--line-2);font-size:13px}
-.foot-pay{list-style:none;margin:0;padding:0;gap:6px}
-.foot-pay li{font-size:12px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xs);padding:5px 9px}
+.foot-grid a:not(.foot-brand):hover,.foot-top:hover{color:var(--action);text-decoration:underline;text-underline-offset:4px}
+.pub-footer .inner svg{width:17px;height:17px;flex:none;color:var(--action)}
+.foot-bottom,.foot-pay{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.foot-bottom{justify-content:space-between;gap:12px;padding-block:14px;border-top:1px solid var(--line);font-size:13px}
+.foot-pay{list-style:none;margin:0;padding:0;gap:4px 0;font-weight:700;color:var(--ink-2)}
+.foot-pay li{padding-inline:10px;line-height:1.3}
+.foot-pay li+li{border-left:1px solid var(--line-2)}
 .foot-top{border:0;background:none;min-height:var(--touch);padding:0;color:var(--action);font-weight:750;cursor:pointer}
 .foot-top svg{transform:rotate(-90deg)}
 @media(max-width:960px){
-  .foot-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-block:24px}
-  .foot-brandcol,.foot-contact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
-  .foot-hours{max-width:none;margin:0}.foot-col a{min-height:var(--touch)}
+  .pub-footer{--crest:48px}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+  .foot-brandcol{grid-row:1}.foot-contact{grid-area:1/2}
   .foot-pay{order:-1;width:100%}
 }
-@media(max-width:600px){
-  .pub-footer .inner{padding-inline:16px}
-  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .foot-brandcol{display:grid}.foot-contact{grid-column:auto;display:block}
-  .foot-contact a{align-items:flex-start;padding-top:8px}.foot-contact svg{display:none}
-  .foot-bottom{gap:10px}.foot-pay li{padding:4px 6px}
+@media(max-width:760px){
+  .pub-footer{--crest:36px;margin-top:calc(12px + var(--crest))}
+  .pub-footer .inner{max-width:540px;padding-inline:20px}
+  .foot-grid{display:block;padding-block:14px 20px}
+  .foot-brand{margin:0 auto 20px}
+  .foot-col,.foot-contact h2,.foot-brandcol p{display:none}
+  .foot-folds{display:block;border-block:1px solid var(--line)}
+  .foot-folds details+details{border-top:1px solid var(--line)}
+  .foot-folds summary{min-height:50px;justify-content:space-between;list-style:none;cursor:pointer;color:var(--ink);font-size:15px;font-weight:750}
+  .foot-folds summary::-webkit-details-marker{display:none}
+  .foot-folds details[open] svg{transform:rotate(180deg)}
+  .foot-folds details[open]{padding-bottom:8px}
+  .foot-grid .foot-folds a{display:flex;align-items:center;min-height:var(--touch);padding-inline:10px}
+  .foot-contact{padding-top:12px}.foot-contact a{min-height:var(--touch)}.foot-hours{margin-top:0}
+  .foot-bottom{padding-block:18px max(12px,env(safe-area-inset-bottom));gap:10px;font-size:12px}
+  .foot-pay li{padding-inline:6px}
+  .foot-pay li:first-child{padding-left:0}.foot-pay li:last-child{padding-right:0}
 }
 @media(min-width:1280px){
   .pub-wrap,.pub-header .inner,.pub-footer .inner{max-width:1280px}
@@ -5005,6 +5017,7 @@ a.card{display:block;color:inherit}
     "nt.pwT": "Password changed", "nt.pwB": "Your password was changed. If this wasn't you, contact support.",
     "ft.payVia": "SSLCommerz · bKash · Nagad · Rocket · Card",
     "ft.top": "Back to top",
+    "ft.helpPolicies": "Support & policies",
     /* ---- Phase 3: course page, lesson page, player ---- */
     "cl.chapter": "Chapter", "cl.ch": "Ch", "cl.min": "min", "cl.minVideo": "min video", "cl.notes": "Notes", "cl.practice": "Practice", "cl.questions": "Questions", "cl.resources": "Resources",
     "cl.yourProgress": "Your progress", "cl.doneWord": "done", "cl.ringLabel": "{n}% of the course done", "cl.lessonsDone": "{d} of {n} lessons done",
@@ -6201,6 +6214,7 @@ a.card{display:block;color:inherit}
     "nt.pwT": "পাসওয়ার্ড বদলানো হয়েছে", "nt.pwB": "আপনার পাসওয়ার্ড বদলানো হয়েছে। এটি আপনি না করলে সাপোর্টে যোগাযোগ করুন।",
     "ft.payVia": "SSLCommerz · বিকাশ · নগদ · রকেট · কার্ড",
     "ft.top": "উপরে ফিরে যান",
+    "ft.helpPolicies": "সহায়তা ও নীতিমালা",
     /* ---- Phase 3: কোর্স পেজ, লেসন পেজ, প্লেয়ার ---- */
     "cl.chapter": "অধ্যায়", "cl.ch": "অধ্যায়", "cl.min": "মিনিট", "cl.minVideo": "মিনিট ভিডিও", "cl.notes": "নোট", "cl.practice": "অনুশীলন", "cl.questions": "প্রশ্ন", "cl.resources": "রিসোর্স",
     "cl.yourProgress": "আপনার অগ্রগতি", "cl.doneWord": "শেষ", "cl.ringLabel": "কোর্সের {n}% শেষ", "cl.lessonsDone": "{n}টি লেসনের {d}টি শেষ",
@@ -8157,20 +8171,27 @@ a.card{display:block;color:inherit}
   };
   function publicFooter() {
     const s = DB.settings || {}, pay = s.payments || {};
-    const col = (title, links) => '<div class="foot-col"><h2>' + t(title) + '</h2>' +
-      links.map(([route, key]) => '<a href="#/' + route + '">' + t(key) + '</a>').join("") + '</div>';
+    const links = items => items.map(([route, key]) => '<a href="#/' + route + '">' + t(key) + '</a>').join("");
+    const explore = links([["home", "nav.home"], ["courses", "nav.courses"], ["about", "nav.about"]]);
+    const help = links([["faq", "nav.faq"], ["contact", "nav.contact"]]);
+    const policies = links([["privacy", "ft.privacy"], ["terms", "ft.terms"], ["refund", "ft.refund"]]);
+    const group = (title, items) => '<details><summary>' + t(title) + ic("chevronDown") + '</summary>' + items + '</details>';
     const methods = pay.gateway ? '<ul class="foot-pay" aria-label="' + t("ft.payments") + '">' +
       t("ft.payVia").split(" · ").map(method => '<li>' + method + '</li>').join("") + '</ul>' : '';
-    return '<footer class="pub-footer"><div class="inner"><div class="foot-grid">' +
-      '<div class="foot-brandcol"><a class="foot-brand" href="#/home">' + brand() + '</a>' +
-      (s.supportHours ? '<div class="foot-hours">' + ic("clock") + I18N.hours(s.supportHours) + '</div>' : '') + '</div>' +
-      col("ft.explore", [["home", "nav.home"], ["courses", "nav.courses"], ["about", "nav.about"]]) +
-      col("ft.support", [["faq", "nav.faq"], ["contact", "nav.contact"]]) +
-      col("ft.policies", [["privacy", "ft.privacy"], ["terms", "ft.terms"], ["refund", "ft.refund"]]) +
-      '<div class="foot-col foot-contact"><h2>' + t("ft.contact") + '</h2>' +
-      '<a href="mailto:' + (s.supportEmail || "") + '">' + ic("mail") + (s.supportEmail || "") + '</a></div></div>' +
-      '<div class="foot-bottom"><div class="foot-copy">© ' + new Date().getFullYear() + ' ' + t("brand.name") +
-      '<span>' + t("ft.rights") + '</span></div>' + methods +
+    return '<footer class="pub-footer">' +
+      '<svg class="foot-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+      '<path fill="var(--wave-back)" d="M0 30Q216 -18 460 14T980 18T1440 22V64H0Z"/>' +
+      '<path fill="var(--wave-front)" d="M0 20Q216 62 460 34T980 32T1440 38V64H0Z"/>' +
+      '<path fill="var(--foot-bg)" d="M0 44Q216 70 460 50T980 48T1440 46V64H0Z"/></svg>' +
+      '<div class="inner"><div class="foot-grid">' +
+      '<div class="foot-brandcol"><a class="foot-brand" href="#/home">' + brand() + '</a><p>' + t("ft.rights") + '</p></div>' +
+      '<div class="foot-col"><h2>' + t("ft.explore") + '</h2>' + explore + '</div>' +
+      '<div class="foot-col"><h2>' + t("ft.helpPolicies") + '</h2>' + help + policies + '</div>' +
+      '<div class="foot-folds">' + group("ft.explore", explore) + group("ft.support", help) + group("ft.policies", policies) + '</div>' +
+      '<div class="foot-contact"><h2>' + t("ft.contact") + '</h2>' +
+      (s.supportEmail ? '<a href="mailto:' + s.supportEmail + '">' + ic("mail") + s.supportEmail + '</a>' : '') +
+      (s.supportHours ? '<div class="foot-hours">' + ic("clock") + I18N.hours(s.supportHours) + '</div>' : '') + '</div></div>' +
+      '<div class="foot-bottom"><div class="foot-copy">© ' + window.n_(new Date().getFullYear()) + ' ' + t("brand.name") + '</div>' + methods +
       '<button type="button" class="foot-top" onclick="App.backToTop()">' + t("ft.top") + ic("arrowRight") + '</button>' +
       '</div></div></footer>';
   }
