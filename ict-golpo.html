@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T19:10:01Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T19:14:25Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -4542,7 +4542,7 @@ html[data-lang="bn"] .translatable-content *{letter-spacing:0 !important}
 /* Segmented বাংলা | English switch (interface chrome — never translated). */
 .lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
   background:var(--gl-fill-card,var(--surface-2));border:1px solid var(--line);flex:none;box-shadow:var(--shadow-xs)}
-.lang-switch .lang-opt{appearance:none;border:0;background:transparent;cursor:pointer;white-space:nowrap;
+.lang-switch .lang-opt{appearance:none;border:0;background:transparent;cursor:pointer;white-space:nowrap;position:relative;
   padding:6px 12px;border-radius:999px;min-height:34px;font:700 13px/1 var(--font);color:var(--muted);
   transition:background .18s var(--ease),color .18s var(--ease)}
 .lang-switch .lang-opt:hover{color:var(--ink)}
@@ -4552,6 +4552,9 @@ html[data-lang=bn] .lang-switch .lang-opt{font-size:14px}
 @media(max-width:600px){
   .lang-switch{padding:2px;gap:1px}
   .lang-switch .lang-opt{padding:5px 8px;min-height:30px;font-size:11.5px}
+  /* 44px touch target without changing the 30px visual pill: silently extend the
+     hit area vertically (no ancestor clips, no horizontal overlap). */
+  .lang-switch .lang-opt::after{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}
   html[data-lang=bn] .lang-switch .lang-opt{font-size:12.5px}
   /* keep the two-button switch in the header without pushing it past the viewport:
      the wordmark shrinks and truncates instead of overflowing. */
@@ -8100,8 +8103,8 @@ html[data-lang=bn] .lang-switch .lang-opt{font-size:14px}
   function langSwitch(cls) {
     const bn = I18N.getLang() === "bn";
     return '<div class="lang-switch notranslate' + (cls ? " " + cls : "") + '" role="group" translate="no" aria-label="' + t("x.language") + '">' +
-      '<button type="button" class="lang-opt' + (bn ? " on" : "") + '" aria-pressed="' + bn + '" onclick="App.setLang(\'bn\')">বাংলা</button>' +
-      '<button type="button" class="lang-opt' + (bn ? "" : " on") + '" aria-pressed="' + (!bn) + '" onclick="App.setLang(\'en\')">English</button>' +
+      '<button type="button" lang="bn" class="lang-opt' + (bn ? " on" : "") + '" aria-pressed="' + bn + '" onclick="App.setLang(\'bn\')">বাংলা</button>' +
+      '<button type="button" lang="en" class="lang-opt' + (bn ? "" : " on") + '" aria-pressed="' + (!bn) + '" onclick="App.setLang(\'en\')">English</button>' +
       '</div>';
   }
   const t = (k, f) => window.t(k, f);

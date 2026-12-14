@@ -262,8 +262,8 @@
   function langSwitch(cls) {
     const bn = I18N.getLang() === "bn";
     return '<div class="lang-switch notranslate' + (cls ? " " + cls : "") + '" role="group" translate="no" aria-label="' + t("x.language") + '">' +
-      '<button type="button" class="lang-opt' + (bn ? " on" : "") + '" aria-pressed="' + bn + '" onclick="App.setLang(\'bn\')">বাংলা</button>' +
-      '<button type="button" class="lang-opt' + (bn ? "" : " on") + '" aria-pressed="' + (!bn) + '" onclick="App.setLang(\'en\')">English</button>' +
+      '<button type="button" lang="bn" class="lang-opt' + (bn ? " on" : "") + '" aria-pressed="' + bn + '" onclick="App.setLang(\'bn\')">বাংলা</button>' +
+      '<button type="button" lang="en" class="lang-opt' + (bn ? "" : " on") + '" aria-pressed="' + (!bn) + '" onclick="App.setLang(\'en\')">English</button>' +
       '</div>';
   }
   const t = (k, f) => window.t(k, f);
