@@ -102,10 +102,12 @@
   window.addEventListener("online", function () { if (target && target !== "off") setTarget(target); });
 
   window.GT = {
-    /* `fallback` keeps the widget aligned with the native toggle on first visit. */
+    /* The native language is the source of truth: init follows I18N.getLang()
+       (passed as `fallback`). A saved gtLang is honored only when it is "off",
+       i.e. the visitor explicitly turned machine translation off. */
     init: function (fallback) {
       var s = readSaved();
-      target = (s === "bn" || s === "en" || s === "off") ? s : (fallback === "en" ? "en" : "bn");
+      target = (s === "off") ? "off" : (fallback === "en" ? "en" : "bn");
       save(target);
       if (target !== "off") { loadScript(); push(12); }
       /* Google rewrites <html lang> to the translation source language; keep it
