@@ -113,22 +113,6 @@
     const all = Object.keys(dates).sort().map(k => [k, dates[k]]).filter(x => D(x[1]).getTime() > Date.now());
     return all.find(x => x[0] >= y) || all[0] || null;
   }
-  function heat(u) {
-    const days = {}, key = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-    const mark = iso => { if (!iso) return; const d = new Date(iso); if (!isNaN(d)) days[key(d)] = (days[key(d)] || 0) + 1; };
-    DB.lessonProgress.filter(p => p.userId === u).forEach(p => { mark(p.at); if (p.doneAt && p.doneAt !== p.at) mark(p.doneAt); });
-    DB.practiceAttempts.filter(a => a.userId === u).forEach(a => mark(a.at));
-    DB.results.filter(r => r.studentId === u).forEach(r => mark(r.submittedAt));
-    DB.threads.filter(th => th.authorId === u).forEach(th => mark(th.createdAt));
-    let h = "", active = 0;
-    const today = new Date(); today.setHours(12, 0, 0, 0);
-    for (let i = 83; i >= 0; i--) {
-      const d = new Date(today); d.setDate(d.getDate() - i);
-      const n = days[key(d)] || 0; if (n) active++;
-      h += '<i class="' + (n >= 4 ? "l4" : n === 3 ? "l3" : n === 2 ? "l2" : n === 1 ? "l1" : "") + '" title="' + esc(d.toLocaleDateString(loc(), { day: "numeric", month: "short" }) + " · " + n) + '"></i>';
-    }
-    return { h, active };
-  }
   function weekXp(u) {
     const since = Date.now() - 7 * 864e5, xp = DB.settings.xp || {};
     const lessons = DB.lessonProgress.filter(p => p.userId === u && p.done && p.doneAt && new Date(p.doneAt).getTime() > since).length * (xp.lesson || 0);
@@ -363,11 +347,10 @@
     const chs = App.chaptersOf(c.id).slice().sort((a, b2) => a.n - b2.n);
     const chDone = chs.filter(ch => { const ls = App.lessonsOf(ch.id).filter(l => l.status === "published"); return ls.length && ls.every(l => App.cl.stateOf(l, S.cur, S.all) === "done"); }).length;
     const best = Math.max(u.bestStreak || 0, u.streak || 0);
-    const pub = myPublished(u.id).filter(r => !r.practice);
     const last = DB.results.filter(r => r.studentId === u.id && !r.practice).sort((a, b2) => new Date(b2.submittedAt || 0) - new Date(a.submittedAt || 0))[0];
     const weak = App.learn ? App.learn.weakTopics(u.id, c.id, 3) : [];
     const mis = App.learn ? App.learn.mistakes(u.id, c.id) : [];
-    const hsc = hscTarget(u), ht = heat(u.id);
+    const hsc = hscTarget(u);
 
     const stats = '<div class="stat-grid">' +
       App.stat(t("d.streak"), num(u.streak || 0) + " 🔥", fill(t("dh.best"), { n: best }), "up") +
@@ -410,41 +393,9 @@
       }).join("") : '<p class="small mt-s">' + t("dh.noWeak") + '</p>') +
       '<div class="row wrap mt" style="gap:8px">' + (mis.length ? '<button class="btn btn-primary btn-sm" onclick="App.pr.start(\'mistakes\')">' + ic("refresh") + fill(t("dh.reviseMistakes"), { n: Math.min(20, mis.length) }) + '</button>' : '') +
       '<button class="btn btn-ghost btn-sm" onclick="App.go(\'practice\')">' + t("s.practice") + '</button></div></div>';
-    /* top 3 + my row */
-    const top = lbr.slice(0, 3);
-    const lbBox = '<div class="card p"><div class="between"><h3>' + t("s.leaderboard") + '</h3><button class="link" onclick="App.go(\'leaderboard\')">' + t("a.seeAll") + ' →</button></div><div class="list mt-s">' +
-      top.concat(mine && mine.rank > 3 ? [mine] : []).map(r => '<div class="li" style="' + (r.studentId === u.id ? "border-color:var(--b2);background:rgba(96,143,251,.06)" : "") + '"><b style="width:26px;text-align:center">' + num(r.rank) + '</b>' +
-        '<div class="grow"><div class="li-t">' + (r.studentId === u.id ? t("lb.you") + " · " : "") + esc(displayName(r)) + '</div><div class="li-s">' + esc(r.college || "") + '</div></div><b>' + num(r.score) + '%</b>' + move(r) + '</div>').join("") + '</div></div>';
-    /* chapter progress */
-    const chBox = '<div class="card p"><div class="between"><h3>' + t("dh.chProgress") + '</h3><button class="link" onclick="App.go(\'chapters/' + c.id + '\')">' + t("a.seeAll") + ' →</button></div><div class="list mt-s">' +
-      chs.map(ch => {
-        const ls = App.lessonsOf(ch.id).filter(l => l.status === "published"), dn = ls.filter(l => App.cl.stateOf(l, S.cur, S.all) === "done").length, open = App.cl.chOpen(ch);
-        const pc = ls.length ? Math.round(dn / ls.length * 100) : 0;
-        return '<div class="li' + (open ? ' clickable" onclick="App.go(\'chapter/' + ch.id + '\')"' : '" style="opacity:.6"') + '><span class="tile sm ' + (!open ? "slate" : pc === 100 ? "green" : "") + '">' + (open ? num(ch.n) : ic("lock")) + '</span>' +
-          '<div class="grow"><div class="li-t">' + esc(I18N.field(ch)) + '</div>' + (open ? '<div class="progress thin mt-s"><i class="' + (pc === 100 ? "green" : "") + '" style="width:' + pc + '%"></i></div>' : '') +
-          '<div class="li-s">' + (open ? fill(t("cl.doneOf"), { d: dn, n: ls.length }) : ch.opensAt ? fill(t("cl.opensOn"), { date: fmtDay(ch.opensAt) }) : t("c.comingSoon")) + '</div></div></div>';
-      }).join("") + '</div></div>';
-    /* HSC countdown */
-    const hscBox = hsc ? (function () {
-      const days = Math.ceil((D(hsc[1]).getTime() - Date.now()) / 864e5);
-      return '<div class="card p"><div class="between"><h3>' + fill(t("dh.hscT"), { y: hsc[0] }) + '</h3><span class="tile sm amber">' + ic("graduation") + '</span></div>' +
-        '<div class="mt-s"><b style="font-size:32px;color:var(--b2)">' + num(days) + '</b> <span class="small muted">' + t("dh.daysLeft") + '</span></div>' +
-        '<div class="small muted">' + fill(t("dh.hscOn"), { date: fmtDate(hsc[1]) }) + ' · ' + fill(t("dh.weeksLeft"), { n: Math.floor(days / 7) }) + '</div></div>';
-    })() : '';
-    /* trend (real weekly results) + heatmap (real activity) */
-    const trend = pub.filter(r => !r.demo).slice(0, 6).reverse();
-    const trendBox = '<div class="card p"><div class="between"><h3>' + t("d.weeklyTrend") + '</h3><span class="badge blue">' + fill(t("dh.lastN"), { n: trend.length }) + '</span></div>' +
-      (trend.length ? '<div class="bar-chart mt">' + trend.map(r => { const v = Math.round(r.total / r.maxTotal * 100), e = App.exam(r.examId) || {};
-        return '<div class="b" title="' + esc(I18N.field(e)) + '"><small>' + num(v) + '</small><i style="height:' + Math.max(4, v) + '%"></i><small>' + esc((e.title || "").split(" · ")[0].replace(/^Week\s*/i, "W")) + '</small></div>'; }).join("") + '</div>'
-        : '<p class="small muted mt">' + t("dh.noTrend") + '</p>') + '</div>';
-    const heatBox = '<div class="card p"><div class="between"><h3>' + t("d.heat") + '</h3><span class="small muted">' + fill(t("dh.activeDays"), { n: ht.active }) + '</span></div><div class="heat mt">' + ht.h + '</div>' +
-      '<div class="row small muted mt-s"><span>' + t("dh.less") + '</span><i style="width:11px;height:11px;border-radius:3px;background:var(--surface-3);display:inline-block"></i><i style="width:11px;height:11px;border-radius:3px;background:var(--b2);display:inline-block"></i><span>' + t("dh.more") + '</span></div></div>';
     return '<div class="dash-page dsh desk-dash">' + dashboardOverview(u, c, b, cids, stats) +
-      '<div class="grid grid-2 mt dash-next">' + examBox + liveBox + '</div>' +
-      '<div class="grid grid-2 mt">' + lastBox + weakBox + '</div>' +
-      '<div class="grid grid-2 mt">' + lbBox + chBox + '</div>' +
-      '<div class="grid grid-2 mt dash-charts">' + trendBox + heatBox + '</div>' +
-      (hscBox ? '<div class="grid grid-2 mt">' + hscBox + '<div class="card p"><h3>' + t("s.notifications") + '</h3><p class="small mt-s">' + fill(t("dh.unread"), { n: App.unreadCount() }) + '</p><button class="btn btn-outline btn-sm" onclick="App.go(\'notifications\')">' + ic("bell") + t("a.view") + '</button></div></div>' : '') +
+      '<div class="grid dash-grid">' + examBox + liveBox + '</div>' +
+      '<div class="grid dash-grid">' + lastBox + weakBox + '</div>' +
       '</div>';
   };
 

@@ -128,8 +128,11 @@ and typography stay the same; only the layout changes.
   carries `aria-expanded`. Below 1025px the sidebar is not rendered; the dock owns
   navigation.
 - **Dashboard:** the greeting band, progress strip and illustrated shortcut row
-  are shared by every width. ≥1025px adds the four figures inside the band and
-  eight shortcuts in one row; lower widths keep the 4×2 grid and the drawer tile.
+  are shared by every width. ≥1025px adds the four figures inside the band, eight
+  shortcuts in one row and a 2×2 card grid (next exam, live class, last result,
+  weak topics) that fills the viewport height; ≥1280px puts the greeting and the
+  figures on one band row so the whole dashboard fits a 900px-tall screen. Lower
+  widths keep the 4×2 grid and the drawer tile.
 - **Practice and exam destinations:** three study cards stay stacked on phones,
   become three columns on desktop. Weekly Exams keeps exactly two cards.
 - **Dense pages:** data tables stay in `.table-wrap`, prose stays near 60–75ch,
