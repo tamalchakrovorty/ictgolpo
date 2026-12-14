@@ -159,8 +159,7 @@
   const MODES = ["chapter", "book", "board-chapter", "board-book"];
   const modeSub = s => t(s === "chapter" ? "p.subChapter" : s === "book" ? "p.subBook"
     : s === "board-chapter" ? "p.subBoardChapter" : "p.subBoardBook");
-  const MODE_ICON = { chapter: "layers", book: "book", "board-chapter": "clipboard", "board-book": "award" };
-  const MODE_TONE = { chapter: "blue", book: "teal", "board-chapter": "purple", "board-book": "amber" };
+  const MODE_ART = { chapter: "practiceChapter", book: "practiceBook", "board-chapter": "practiceBoard", "board-book": "practiceArchive" };
   function word(section) { return section === "cq" ? t("p.cqWord") : t("p.mcqWord"); }
   function modeTitle(section, m) {
     const base = { chapter: "p.modeChapter", book: "p.modeBook", "board-chapter": "p.modeBoardChapter", "board-book": "p.modeBoardBook" }[m];
@@ -172,7 +171,7 @@
   function modeCard(section, m) {
     const n = countOf(section, isBoard(m), null);
     return '<div class="opt-card card hover" onclick="App.go(\'practice-set/' + section + '/' + m + '\')">' +
-      '<span class="tile ' + MODE_TONE[m] + '">' + ic(MODE_ICON[m]) + '</span>' +
+      '<span class="tile">' + App.art(MODE_ART[m]) + '</span>' +
       '<div class="grow"><b>' + modeTitle(section, m) + '</b><small>' + modeSub(m) + '</small></div>' +
       '<span class="opt-count">' + qCount(n) + '</span>' +
       '<span class="opt-arrow">' + ic("chevronRight") + '</span></div>';
@@ -447,13 +446,13 @@
   }
 
   /* course cards — the Q&A "categories" */
-  const QA_TONES = ["blue", "teal", "purple", "amber", "green", "slate"];
+  const QA_ART = ["questionBank", "notesPractice", "exams"];
   function qaCourseCards() {
     const list = qaCourses(), cur = qcourse();
     return '<div class="qa-cats">' + list.map((c, i) => {
       const s = qaStats(c.id);
       return '<a class="card hover qa-cat' + (c.id === cur ? " on" : "") + '" href="#/qa/c/' + c.id + '">' +
-        '<div class="row"><span class="tile ' + QA_TONES[i % QA_TONES.length] + '">' + App.art("courses") + '</span>' +
+        '<div class="row"><span class="tile">' + App.art(QA_ART[i % QA_ART.length]) + '</span>' +
         '<div class="grow"><b>' + qaEsc(I18N.field(c)) + '</b><div class="tiny muted">' + qaEsc(c.code || "") + (c.level ? ' · ' + qaEsc(c.level) : "") + '</div></div>' +
         (c.id === cur ? '<span class="badge blue">' + t("f.selected") + '</span>' : '') + '</div>' +
         '<p class="qa-cat-desc">' + qaEsc(I18N.field(c, "description") || I18N.field(c, "tagline") || "") + '</p>' +

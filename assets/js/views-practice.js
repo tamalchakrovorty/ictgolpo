@@ -174,10 +174,10 @@
   }
 
   const plRow = (icon, title, sub, action, extra) => '<button type="button" class="pl-row"' + (action ? ' onclick="' + action + '"' : '') + '>' +
-    '<span class="pl-ic">' + ic(icon) + '</span><span class="pl-row-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' +
+    '<span class="pl-ic">' + App.art(icon) + '</span><span class="pl-row-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' +
     (extra || '') + '<span class="pl-chev" aria-hidden="true">' + ic("chevronRight") + '</span></button>';
   const plTile = (icon, title, sub, action, extra, dim) => '<button type="button" class="pl-tile' + (dim ? ' is-dim' : '') + '"' + (action ? ' onclick="' + action + '"' : '') + '>' +
-    '<span class="pl-tile-top"><span class="pl-tile-ic">' + ic(icon) + '</span>' + (extra || '') + '</span>' +
+    '<span class="pl-tile-top"><span class="pl-tile-ic">' + App.art(icon) + '</span>' + (extra || '') + '</span>' +
     '<span class="pl-tile-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></button>';
   const plTag = label => '<span class="tag pl-tag">' + esc(label) + '</span>';
 
@@ -229,11 +229,11 @@
   function bankBrowse() {
     const cid = pcourse(), all = poolAll(cid);
     const chs = App.chaptersOf(cid).slice().sort((a, b) => a.n - b.n);
-    const full = plRow("layers", t("pl.fullSyllabus"), fill(t("pl.nQ"), { n: all.length }), "App.go('qbank/syllabus')");
+    const full = plRow("practiceBook", t("pl.fullSyllabus"), fill(t("pl.nQ"), { n: all.length }), "App.go('qbank/syllabus')");
     const tiles = chs.map(ch => {
       const n = all.filter(x => x.chapterId === ch.id).length, open = App.cl && App.cl.chOpen(ch);
       const action = open && n ? "App.go('qbank/chapter/" + ch.id + "')" : "App.toast(window.t('" + (open ? "pr.noQs" : "c.comingSoon") + "'))";
-      return plTile(open ? "grid" : "lock", esc(I18N.field(ch)),
+      return plTile(open ? "practiceChapter" : "lockedContent", esc(I18N.field(ch)),
         fill(t("pl.chapterLabel"), { n: ch.n }) + " · " + num(ch.lessons) + " " + t("s.lessons"),
         action, '<span class="badge ' + (open && n ? "blue" : "gray") + '">' + fill(t("pl.nQ"), { n }) + '</span>', !(open && n));
     }).join("");
@@ -244,7 +244,7 @@
   function boardBrowse() {
     const cid = pcourse(), bq = poolAll(cid).filter(x => x.src === "board");
     const boards = [...new Set(bq.map(x => x.boardName).filter(Boolean))].sort();
-    const tiles = boards.map(b => plTile("award", t("bd." + b), "",
+    const tiles = boards.map(b => plTile("practiceBoard", t("bd." + b), "",
       "App.go('qbank/board/" + encodeURIComponent(b) + "')",
       '<span class="badge blue">' + fill(t("pl.nQ"), { n: bq.filter(x => x.boardName === b).length }) + '</span>')).join("");
     return '<div class="pl-center-head">' + App.pageHead(t("pl.boardT"), t("pl.boardHeadSub")) + '</div>' +
@@ -256,9 +256,9 @@
     const un = poolAll(cid).filter(x => !att[x.id]).length;
     return '<div class="pl-center-head">' + App.pageHead(t("pl.revisionT"), t("pl.revisionHeadSub")) + '</div>' +
       '<div class="pl-grid">' +
-      plTile("refresh", t("pl.mistakes"), t("pl.mistakesS"), "App.go('qbank/status/mistakes')", '<span class="badge red">' + num(mis.length) + '</span>') +
-      plTile("bookmark", t("pl.bookmarks"), t("pl.bookmarksS"), "App.go('qbank/status/bookmarked')", '<span class="badge amber">' + num(sav.length) + '</span>') +
-      plTile("zap", t("pl.unattempted"), t("pl.unattemptedS"), "App.go('qbank/status/unattempted')", '<span class="badge gray">' + num(un) + '</span>') +
+      plTile("notesPractice", t("pl.mistakes"), t("pl.mistakesS"), "App.go('qbank/status/mistakes')", '<span class="badge red">' + num(mis.length) + '</span>') +
+      plTile("practiceArchive", t("pl.bookmarks"), t("pl.bookmarksS"), "App.go('qbank/status/bookmarked')", '<span class="badge amber">' + num(sav.length) + '</span>') +
+      plTile("questionBank", t("pl.unattempted"), t("pl.unattemptedS"), "App.go('qbank/status/unattempted')", '<span class="badge gray">' + num(un) + '</span>') +
       '</div>';
   }
 

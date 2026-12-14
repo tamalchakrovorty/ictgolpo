@@ -76,7 +76,7 @@
   App.icon = function (name, cls) {
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (P[name] || P.info) + '</svg>';
   };
-  // Dimensional illustrations are reserved for destinations and course artwork.
+  // Labelled destinations, course artwork and prominent status messages.
   App.art = name => '<svg class="golpo-art" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use href="#i-' + name + '"/></svg>';
   const ic = App.icon;
 
@@ -1227,7 +1227,7 @@
   };
   App.tile = function (icon, tone, cls) { return '<span class="tile ' + (tone || "") + ' ' + (cls || "") + '">' + ic(icon) + '</span>'; };
   App.empty = function (msg, action) {
-    return '<div class="empty">' + ic("info") + '<h3>' + (msg || t("z.empty")) + '</h3>' +
+    return '<div class="empty">' + App.art("emptyState") + '<h3>' + (msg || t("z.empty")) + '</h3>' +
       (action ? '<div class="mt">' + action + '</div>' : '') + '</div>';
   };
   App.badgeFor = function (status) {

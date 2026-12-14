@@ -100,10 +100,10 @@
 
       /* trust strip (desktop only) */
       '<div class="hero-trust">' +
-      trust("users", num(enCourse.students) + '+', t("c.students")) +
-      trust("star", num(enCourse.rating), t("home.rating")) +
-      trust("layers", num(chapters), t("c.chapters")) +
-      trust("globe", I18N.field(enCourse, "language"), t("c.language")) +
+      trust("students", num(enCourse.students) + '+', t("c.students")) +
+      trust("rating", num(enCourse.rating), t("home.rating")) +
+      trust("practiceChapter", num(chapters), t("c.chapters")) +
+      trust("language", I18N.field(enCourse, "language"), t("c.language")) +
       '</div>' +
 
       '<div class="section-head"><h2>' + t("home.why") + '</h2></div>' +
@@ -127,7 +127,7 @@
       return '<div class="why-cell"><span class="tile sm">' + App.art(art) + '</span><b>' + ttl + '</b></div>';
     }
     function trust(i, v, k) {
-      return '<div class="ht-cell"><span class="tile sm">' + ic(i) + '</span>' +
+      return '<div class="ht-cell"><span class="tile sm">' + App.art(i) + '</span>' +
         '<div class="ht-txt"><b>' + v + '</b><small>' + k + '</small></div></div>';
     }
   };
@@ -297,7 +297,7 @@
 
   /* ---------------- Auth ---------------- */
   App.authCard = function (title, sub, body, kick) {
-    return '<main class="auth-form">' + (kick ? '<div class="eyebrow">' + kick + '</div>' : '') +
+    return '<main class="auth-form">' + App.art("safeEnrollment") + (kick ? '<div class="eyebrow">' + kick + '</div>' : '') +
       '<h1>' + title + '</h1><p>' + sub + '</p>' + body + '</main>';
   };
   V.login = function () {

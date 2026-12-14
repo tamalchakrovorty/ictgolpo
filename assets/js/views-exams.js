@@ -133,10 +133,10 @@
       head += '<div class="notice mb">' + ic("info") + ' ' + t("dm.set").replace("{n}", sets[tries.length]) + ' · ' + t("dm.bestCounts") + '</div>';
     }
     const w = examWindow(e), res = myResult(e.id, false);
-    if (!practice && res) return back + head + '<div class="card p pad-l"><div class="row" style="gap:14px"><span class="tile green">' + ic("check") + '</span><div class="grow"><h3>' + t("xm.taken") + '</h3>' +
+    if (!practice && res) return back + head + '<div class="card p pad-l"><div class="row" style="gap:14px"><span class="tile">' + App.art("examDone") + '</span><div class="grow"><h3>' + t("xm.taken") + '</h3>' +
       '<p class="small mt-s">' + t("xm.takenSub") + '</p></div></div><div class="row wrap mt" style="gap:10px"><button class="btn btn-primary" onclick="App.go(\'result/' + res.id + '\')">' + t("xm.viewResult") + '</button>' +
       '<button class="btn btn-outline" onclick="App.go(\'exam/' + e.id + '/practice\')">' + t("xm.practiceTry") + '</button></div></div>';
-    if (!practice && !w.open) return back + head + '<div class="card p pad-l"><div class="row" style="gap:14px"><span class="tile amber">' + ic("lock") + '</span><div class="grow"><h3>' +
+    if (!practice && !w.open) return back + head + '<div class="card p pad-l"><div class="row" style="gap:14px"><span class="tile">' + App.art("examLocked") + '</span><div class="grow"><h3>' +
       fill(t(w.before ? "xm.opensAt" : "xm.closed"), { day: fmtDay(e.windowFrom), time: fmtTime(e.windowFrom) }) + '</h3><p class="small mt-s">' + t(w.before ? "xm.lockedSub" : "xm.closedSub") + '</p></div></div>' +
       '<div class="row wrap mt" style="gap:10px"><button class="btn btn-primary" onclick="App.go(\'exam/' + e.id + '/practice\')">' + t("xm.practiceTry") + '</button>' +
       '<button class="btn btn-outline" onclick="App.go(\'weekly-exams\')">' + t("s.weekly") + '</button></div></div>';
@@ -205,7 +205,7 @@
       (scriptOf(res) ? ic("check") + ' ' : '') + t("xm.part2") + '</span></div>';
     const s = scriptOf(res);
     if (s) return steps + App.pageHead(t("xm.cqSentT"), esc(I18N.field(e))) +
-      '<div class="card p pad-l" style="max-width:820px"><div class="row" style="gap:14px;align-items:flex-start"><span class="tile green lg">' + ic("check") + '</span><div class="grow"><h3>' +
+      '<div class="card p pad-l" style="max-width:820px"><div class="row" style="gap:14px;align-items:flex-start"><span class="tile lg">' + App.art("examDone") + '</span><div class="grow"><h3>' +
         fill(t("xm.cqSentSub"), { n: (s.pages || []).length || s.pageCount || 0 }) + '</h3><p class="small mt-s">' + t(res.practice ? "xm.cqTutor" : "xm.cqSunday") + '</p></div></div>' +
         ((s.pages || []).length ? pageThumbs(s.pages, false, s.id) : '') +
         '<div class="row wrap mt" style="gap:10px"><button class="btn btn-primary" onclick="App.go(\'result/' + res.id + '\')">' + t("xm.seeMcq") + '</button>' +
@@ -459,7 +459,7 @@
     const e = examOf(r.examId), cq = CQ(e.cqId), s = scriptOf(r);
     const back = backBtn("result/" + r.id, t("xm.backResult"));
     if (!cq || r.state !== "PUBLISHED" || r.cqScore == null) return back + App.pageHead(t("xm.cqResultT"), esc(I18N.field(e))) +
-      '<div class="card p pad-l"><div class="row" style="gap:14px"><span class="tile amber">' + ic("clock") + '</span><div class="grow"><h3>' + t("xm.notMarked") + '</h3><p class="small mt-s">' +
+      '<div class="card p pad-l"><div class="row" style="gap:14px"><span class="tile">' + App.art("examMarking") + '</span><div class="grow"><h3>' + t("xm.notMarked") + '</h3><p class="small mt-s">' +
       t(r.state === "MCQ_GRADED" ? "xm.cqNotDone" : r.state === "AWAITING_APPROVAL" ? "xm.cqApproval" : "xm.cqSunday") + '</p></div></div></div>';
     const avgArr = e.cqScores || [], avg = avgArr.length ? avgArr.reduce((a, b) => a + b, 0) / avgArr.length : null;
     const parts = r.cqParts || [];

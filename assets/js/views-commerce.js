@@ -84,6 +84,12 @@
   const METHODS = ["bkash", "nagad", "rocket", "card"];
   const M_INFO = { bkash: ["bKash", "#D12053", "b"], nagad: ["Nagad", "#E8590C", "N"], rocket: ["Rocket", "#7B2D8B", "R"] };
   const PAID = ["CONFIRMED", "REFUND_REQUESTED", "REFUNDED"];
+  function paymentArt(status) {
+    if (status === "CONFIRMED") return "paySuccess";
+    if (status === "FAILED" || status === "REJECTED") return "payProblem";
+    if (status === "REFUNDED" || status === "INITIATED") return "safeEnrollment";
+    return "payPending";
+  }
   P.methodName = m => { const k = String(m || "").toLowerCase(); if (k === "card") return t("gw.card"); return (M_INFO[k] || [])[0] || m || "—"; };
   P.methodIcon = m => {
     const k = String(m || "").toLowerCase(), i = M_INFO[k];
@@ -135,14 +141,14 @@
     if (co.cid !== c.id) co = { cid: c.id, bid: null, coupon: null, agree: false };
     const back = backBtn("course/" + c.id, esc(I18N.field(c)));
     const head = App.pageHead(t("co.title") + " · " + esc(I18N.field(c)), t("co.sub"));
-    const stateCard = (tone, icon, title, sub, btns) => back + head + '<div class="card p pad-l" style="max-width:760px"><div class="row" style="gap:14px;align-items:flex-start">' +
-      '<span class="tile ' + tone + '">' + ic(icon) + '</span><div class="grow"><h3>' + title + '</h3><p class="small mt-s">' + sub + '</p></div></div>' +
+    const stateCard = (art, title, sub, btns) => back + head + '<div class="card p pad-l" style="max-width:760px"><div class="row" style="gap:14px;align-items:flex-start">' +
+      '<span class="tile">' + App.art(art) + '</span><div class="grow"><h3>' + title + '</h3><p class="small mt-s">' + sub + '</p></div></div>' +
       '<div class="row wrap mt" style="gap:10px">' + btns + '</div></div>';
-    if (activeEnrollment(u.id, c.id)) return stateCard("green", "check", t("co.already"), t("co.alreadySub"),
+    if (activeEnrollment(u.id, c.id)) return stateCard("safeEnrollment", t("co.already"), t("co.alreadySub"),
       '<button class="btn btn-primary" onclick="App.go(\'chapters/' + c.id + '\')">' + t("co.goCourse") + ' ' + ic("arrowRight") + '</button>' +
       '<button class="btn btn-outline" onclick="App.go(\'payments\')">' + t("s.payments") + '</button>');
     const pend = DB.payments.find(x => x.studentId === u.id && x.courseId === c.id && x.status === "PENDING");
-    if (pend) return stateCard("amber", "clock", t("co.pendingT"), t("co.pendingSub"),
+    if (pend) return stateCard("payPending", t("co.pendingT"), t("co.pendingSub"),
       '<button class="btn btn-primary" onclick="App.go(\'payment/pending/' + pend.id + '\')">' + ic("refresh") + t("co.checkStatus") + '</button>' +
       '<button class="btn btn-outline" onclick="App.go(\'payments\')">' + t("s.payments") + '</button>');
 
@@ -226,9 +232,9 @@
   }
   V.gateway = function (p) {
     const pay = P.byId(p[0]);
-    if (!pay || pay.studentId !== me().id) return gwShell('<div class="pad-l center"><span class="tile red lg" style="margin:0 auto">' + ic("alert") + '</span>' +
+    if (!pay || pay.studentId !== me().id) return gwShell('<div class="pad-l center"><span class="tile lg" style="margin:0 auto">' + App.art("payProblem") + '</span>' +
       '<h2 class="mt">' + t("gw.notFound") + '</h2><button class="btn btn-primary mt" onclick="App.go(\'payments\')">' + t("s.payments") + '</button></div>');
-    if (pay.status !== "INITIATED") return gwShell('<div class="pad-l center"><span class="tile lg" style="margin:0 auto">' + ic("info") + '</span>' +
+    if (pay.status !== "INITIATED") return gwShell('<div class="pad-l center"><span class="tile lg" style="margin:0 auto">' + App.art(paymentArt(pay.status)) + '</span>' +
       '<h2 class="mt">' + t("gw.done") + '</h2><button class="btn btn-primary mt" onclick="App.go(\'' + P.resultRoute(pay) + '\')">' + t("gw.seeResult") + '</button></div>');
     if (gw.id !== pay.id) gw = { id: pay.id, m: "bkash", busy: false };
     const mName = P.methodName(gw.m);
@@ -299,8 +305,6 @@
       App.empty(t("pay.none"), '<button class="btn btn-primary" onclick="App.go(\'courses\')">' + t("d.browseCourses") + '</button>');
     const c = App.course(pay.courseId) || {}, b = DB.batches.find(x => x.id === pay.batchId) || {}, st = pay.status;
     const kind = PAID.indexOf(st) > -1 ? "success" : (st === "FAILED" || st === "REJECTED") ? "failed" : st === "INITIATED" ? "init" : "pending";
-    const tone = { success: "green", failed: "red", pending: "amber", init: "slate" }[kind];
-    const icn = { success: "check", failed: "x", pending: "clock", init: "card" }[kind];
     const title = t({ success: "pay.okT", failed: "pay.failT", pending: "pay.pendT", init: "pay.initT" }[kind]);
     const sub = kind === "success" ? fill(t("pay.okSub"), { course: I18N.field(c) }) : kind === "pending" ? t("pay.pendSub")
       : kind === "init" ? t("pay.initSub") : failText(pay) + " " + t("pay.failSub");
@@ -315,7 +319,7 @@
     else btns = '<button class="btn btn-primary" onclick="App.go(\'gateway/' + pay.id + '\')">' + t("pay.continue") + ' ' + ic("arrowRight") + '</button>' +
       '<button class="btn btn-outline" onclick="App.pay.abandon(\'' + pay.id + '\')">' + t("pay.abandon") + '</button>';
     return '<div class="payment-detail" style="max-width:760px"><div class="card p pad-l"><div class="row" style="gap:16px;align-items:flex-start">' +
-      '<span class="tile ' + tone + ' lg">' + ic(icn) + '</span><div class="grow"><div class="between wrap" style="gap:8px"><h1 class="page-title">' + title + '</h1>' + P.badge(pay) + '</div>' +
+      '<span class="tile lg">' + App.art(paymentArt(st)) + '</span><div class="grow"><div class="between wrap" style="gap:8px"><h1 class="page-title">' + title + '</h1>' + P.badge(pay) + '</div>' +
       '<p class="mt-s">' + sub + '</p></div></div><div class="divider"></div>' +
       factRows([[t("e.amount"), tk(pay.amount)], [t("e.method"), P.methodName(pay.method)], [t("e.trx"), pay.trxId || "—", 1], [t("pay.order"), pay.orderNo || pay.id, 1],
         [t("c.course"), I18N.field(c) || ""], [t("c.batch"), I18N.field(b, "name") || "—"], [t("pay.date"), when(pay.verifiedAt || pay.submittedAt)]]) +
@@ -673,19 +677,19 @@
   };
   V.done = function () {
     const d = App.sess.get(DONE, null) || {};
-    const shell = (tone, icon, badge, title, sub, btns) => '<div class="card pad-l mt-l center" style="padding:30px 24px;text-align:center">' +
-      '<span class="tile ' + tone + ' lg" style="margin:0 auto">' + ic(icon) + '</span>' + (badge ? '<div class="mt"><span class="badge green">' + badge + '</span></div>' : '') +
+    const shell = (art, badge, title, sub, btns) => '<div class="card pad-l mt-l center" style="padding:30px 24px;text-align:center">' +
+      '<span class="tile lg" style="margin:0 auto">' + App.art(art) + '</span>' + (badge ? '<div class="mt"><span class="badge green">' + badge + '</span></div>' : '') +
       '<h1 style="font-size:24px;margin-top:12px">' + title + '</h1><p class="mt-s">' + sub + '</p>' + btns + '</div>';
     if (d.flow === "signup") {
       const next = d.next || "course/c1";
-      return shell("green", "graduation", t("done.readyBadge"), t("done.readyT"), t("done.readySub"),
+      return shell("courses", t("done.readyBadge"), t("done.readyT"), t("done.readySub"),
         '<button class="btn btn-primary btn-block btn-lg mt" onclick="App.go(\'' + next + '\')">' + t(next.indexOf("checkout") === 0 ? "done.toCheckout" : "done.toCourse") + ' ' + ic("arrowRight") + '</button>' +
         '<button class="btn btn-outline btn-block mt-s" onclick="App.go(\'dashboard\')">' + t("done.toDash") + '</button>');
     }
-    if (d.flow === "reset") return shell("green", "check", "", t("done.pwT"), t("done.pwSub"),
+    if (d.flow === "reset") return shell("safeEnrollment", "", t("done.pwT"), t("done.pwSub"),
       App.state.user ? '<button class="btn btn-primary btn-block btn-lg mt" onclick="App.go(App.dashRoute())">' + t("nav.dashboard") + '</button>'
         : '<button class="btn btn-primary btn-block btn-lg mt" onclick="App.go(\'login\')">' + t("done.login") + '</button>');
-    return shell("", "info", "", t("done.noneT"), t("done.noneS"),
+    return shell("emptyState", "", t("done.noneT"), t("done.noneS"),
       '<button class="btn btn-primary btn-block mt" onclick="App.go(\'' + (App.state.user ? App.dashRoute() : "login") + '\')">' + t(App.state.user ? "nav.dashboard" : "nav.login") + '</button>');
   };
   App.auth = {

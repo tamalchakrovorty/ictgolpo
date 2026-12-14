@@ -624,7 +624,7 @@
   function lockedLesson(l, ch) {
     return backBtn("chapters/" + l.courseId, t("cl.backCourse")) +
       App.pageHead(esc(I18N.field(l)), t("cl.chapter") + ' ' + num(ch.n) + ' · ' + esc(I18N.field(ch))) +
-      '<div class="card p pad-l" style="max-width:640px"><span class="tile lg slate">' + ic("lock") + '</span><h3 class="mt">' + t("cl.lockedT") + '</h3>' +
+      '<div class="card p pad-l" style="max-width:640px"><span class="tile lg">' + App.art("lockedContent") + '</span><h3 class="mt">' + t("cl.lockedT") + '</h3>' +
       '<p class="muted mt-s">' + (l.status !== "published" ? t("cl.lockedDraft") : fill(t("cl.lockedNote"), { when: chLockText(ch) })) + '</p>' +
       '<div class="row wrap mt" style="gap:8px"><button class="btn btn-primary" onclick="App.go(\'chapters/' + l.courseId + '\')">' + t("cl.backCourse") + '</button></div></div>';
   }

@@ -744,7 +744,7 @@ table.data tr:hover td{background:var(--surface-2)}
 
 /* ------------------------- Misc ------------------------- */
 .empty{text-align:center;padding:46px 20px;color:var(--muted)}
-.empty svg{width:46px;height:46px;opacity:.4;margin:0 auto 12px}
+.empty>.golpo-art{display:block;width:58px;height:58px;margin:0 auto 12px}
 .notice{padding:13px 15px;border-radius:var(--r);background:rgba(99,113,173,.10);border:1px solid rgba(99,113,173,.25);font-size:13px;color:var(--ink-2);line-height:1.6}
 .notice.warn{background:rgba(192,138,34,.12);border-color:rgba(192,138,34,.3)}
 .notice.ok{background:rgba(22,163,74,.10);border-color:rgba(22,163,74,.28)}
@@ -2429,7 +2429,10 @@ html[data-textsize="l"] .content{--content-scale:1.12;zoom:var(--content-scale)}
  }
 .golpo-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 .golpo-art{stroke:none;fill:none;filter:drop-shadow(0 2px 1px #28396626);pointer-events:none}
-.why-cell .tile svg.golpo-art,.qa-cat .tile svg.golpo-art{width:90%;height:90%}
+[data-theme=dark] .golpo-art{filter:drop-shadow(0 2px 2px #07152766)}
+.tile:has(>.golpo-art){background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+:is(.tile.sm,.tile,.pl-tile-ic,.pl-ic)>svg.golpo-art{width:max(32px,90%);height:max(32px,90%)}
+.auth-form>.golpo-art{float:right;width:44px;height:44px;margin-left:12px}
 .pub-header,.topbar,.sidebar{background:var(--gl-chrome);border-color:var(--line)}
 .logo{background:linear-gradient(145deg,#6371AD,#283966 76%);box-shadow:inset 0 0 0 1.5px #B9C2E699,0 2px 6px #28396622}
 .card:not(.on-grad),.qa-reply-card,.dsh-panel.glassy,.modal,.sheet{border-width:1px}

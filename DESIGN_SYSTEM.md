@@ -116,10 +116,13 @@ review in both languages during page migration.
 One identity, three arrangements. Illustrations, sky-blue bands, card surfaces
 and typography stay the same; only the layout changes.
 
-- **Icons have one job each.** Illustrations (`App.art`) belong to content:
-  dashboard shortcuts, study actions and course covers. Navigation chrome uses
-  the single outline icon set (`ic()`), including the desktop sidebar. Do not mix
-  illustrations and line icons inside one navigation group.
+- **Icons have one job each.** Use 64×64 illustrations (`App.art`) for course
+  covers, learning shortcuts, marketing tiles, authentication and prominent
+  status or empty states. Always pair them with text. The student dock keeps its
+  own raised treatment and 24×24 outline sprite, including the Practice circle.
+  Use `ic()` for the sidebar, drawers, staff tools, list rows and inline controls.
+  Reuse gradients and shared objects in `index.html`; keep the inline sprite
+  under 30 KiB, including definitions and navigation symbols.
 - **Wavy hero:** one band implementation everywhere. It is never a card —
   no border, radius or shadow. On desktop the band bleeds to the workspace edges
   even when the sidebar is collapsed (`--band-bleed`).
