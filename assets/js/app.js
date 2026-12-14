@@ -946,16 +946,14 @@
   function publicLayout(route, body) {
     const authed = !!App.state.user;
     const u = App.state.user;
+    const links = [["home", "nav.home"], ["courses", "nav.courses"], ["about", "nav.about"], ["contact", "nav.contact"]];
+    const active = route === "course" ? "courses" : route;
     return '<header class="pub-header"><div class="inner">' +
-      '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" href="#/home">' + brand(true) + '</a>' +
-      '<nav class="pub-nav grow" style="margin-left:22px">' +
-      '<a class="' + (route === "home" ? "on" : "") + '" href="#/home">' + t("nav.home") + '</a>' +
-      '<a class="' + (route === "courses" || route === "course" ? "on" : "") + '" href="#/courses">' + t("nav.courses") + '</a>' +
-      '<a class="' + (route === "about" ? "on" : "") + '" href="#/about">' + t("nav.about") + '</a>' +
-      '<a class="' + (route === "contact" ? "on" : "") + '" href="#/contact">' + t("nav.contact") + '</a>' +
-      '</nav>' +
-      '<div class="row pub-head-actions" style="gap:8px">' +
-      '<button class="btn-icon pub-lang" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" title="' + t("x.language") + '" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang() === 'bn' ? 'EN' : 'বাং') + '</span></button>' +
+      '<a class="brand" href="#/home" aria-label="' + t("brand.name") + '">' + brand(true) + '</a>' +
+      '<nav class="pub-nav">' + links.map(([key, label]) => '<a href="#/' + key + '"' +
+        (active === key ? ' aria-current="page"' : '') + '>' + t(label) + '</a>').join("") + '</nav>' +
+      '<div class="row pub-head-actions">' +
+      '<button class="btn-icon pub-lang" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" title="' + t("x.language") + '" aria-label="' + t("x.language") + '">' + (I18N.getLang() === 'bn' ? 'EN' : 'বাং') + '</button>' +
       '<button class="btn-icon pub-theme" onclick="App.toggleTheme()" title="' + t("x.theme") + '" aria-label="' + t("x.theme") + '">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
       (authed
         ? '<div class="relative"><button class="avatar-btn" onclick="App.toggleDD(event)" aria-label="' + t("nav.dashboard") + '">' + u.name[0] + '</button>' +
