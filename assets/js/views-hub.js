@@ -340,7 +340,7 @@
     const en = ens[0], c = App.course(en.courseId) || {}, b = DB.batches.find(x => x.id === en.batchId) || {};
     const cids = ens.map(e => e.courseId);
     if (window.matchMedia(DASH_MQ).matches) return dashboardOverview(u, c, b, cids);
-    const S = App.cl.stats(c.id), cur = App.lesson(S.cur);
+    const S = App.cl.stats(c.id);
     const ended = b.end && D(b.end).getTime() + 864e5 < Date.now();
     const exam = nextExam(cids), live = upcomingLive(cids)[0];
     const lbr = rows(), mine = lbr.find(r => r.studentId === u.id);
@@ -348,9 +348,6 @@
     const chDone = chs.filter(ch => { const ls = App.lessonsOf(ch.id).filter(l => l.status === "published"); return ls.length && ls.every(l => App.cl.stateOf(l, S.cur, S.all) === "done"); }).length;
     const best = Math.max(u.bestStreak || 0, u.streak || 0);
     const last = DB.results.filter(r => r.studentId === u.id && !r.practice).sort((a, b2) => new Date(b2.submittedAt || 0) - new Date(a.submittedAt || 0))[0];
-    const weak = App.learn ? App.learn.weakTopics(u.id, c.id, 3) : [];
-    const mis = App.learn ? App.learn.mistakes(u.id, c.id) : [];
-    const hsc = hscTarget(u);
 
     const stats = '<div class="stat-grid">' +
       App.stat(t("d.streak"), num(u.streak || 0) + " 🔥", fill(t("dh.best"), { n: best }), "up") +
@@ -385,17 +382,19 @@
           (d != null ? ' <span class="badge ' + (d > 0 ? "green" : d < 0 ? "red" : "gray") + '">' + (d > 0 ? "▲ " + num(d) : d < 0 ? "▼ " + num(-d) : "—") + '</span>' : '') + '<div class="tiny muted">' + t("xm.batchRank") + '</div></div>' : '') +
         '</div>' + (!ok ? '<div class="small muted mt-s">' + t("xm.cqSunday") + '</div>' : '') + '</a>';
     }
-    /* weak topics */
-    const weakBox = '<div class="card p"><h3>' + t("dh.weak") + '</h3>' + (weak.length ? weak.map(s => {
-        const l = App.lesson(s.lid);
-        return '<div class="between small mt"><a href="#/lesson/' + l.id + '">' + esc(I18N.field(l)) + '</a><b>' + num(s.pct) + '%</b></div>' +
-          '<div class="progress thin mt-s"><i class="' + (s.pct < 50 ? "coral" : "amber") + '" style="width:' + s.pct + '%"></i></div>';
-      }).join("") : '<p class="small mt-s">' + t("dh.noWeak") + '</p>') +
-      '<div class="row wrap mt" style="gap:8px">' + (mis.length ? '<button class="btn btn-primary btn-sm" onclick="App.pr.start(\'mistakes\')">' + ic("refresh") + fill(t("dh.reviseMistakes"), { n: Math.min(20, mis.length) }) + '</button>' : '') +
-      '<button class="btn btn-ghost btn-sm" onclick="App.go(\'practice\')">' + t("s.practice") + '</button></div></div>';
+    const leaders = lbr.slice(0, 3);
+    if (mine && !leaders.includes(mine)) leaders.push(mine);
+    const board = '<div class="card p dash-board"><div class="between"><h3>' + t("s.leaderboard") + '</h3>' +
+      '<button class="btn btn-ghost btn-sm" onclick="App.live.openOverall()">' + t("lb.overall") + ic("arrowRight") + '</button></div>' +
+      leaders.map(r => {
+        const name = r === mine ? t("lb.you") : displayName(r);
+        return '<div class="dash-score small' + (r === mine ? ' is-me' : '') + '"><b>#' + num(r.rank) + '</b>' +
+          '<span title="' + esc(name) + '">' + esc(name) + '</span><div class="progress" aria-hidden="true"><i style="width:' +
+          Math.min(100, Math.max(0, r.score)) + '%"></i></div><b>' + num(r.score) + '%</b></div>';
+      }).join("") + '</div>';
     return '<div class="dash-page dsh desk-dash">' + dashboardOverview(u, c, b, cids, stats) +
       '<div class="grid dash-grid">' + examBox + liveBox + '</div>' +
-      '<div class="grid dash-grid">' + lastBox + weakBox + '</div>' +
+      '<div class="grid dash-grid">' + lastBox + board + '</div>' +
       '</div>';
   };
 
@@ -499,6 +498,7 @@
       const l = DB.liveClasses.find(x => x.id === id);
       if (App.qa && App.qa.ask) App.qa.ask(l ? l.courseId : null, l ? l.chapter : null); else App.go("qa");
     },
+    openOverall() { lbTab = "overall"; App.go("leaderboard"); },
     lbTab(k) { lbTab = ["week", "overall", "improved"].indexOf(k) > -1 ? k : "week"; App.render(); }
   };
 })();

@@ -130,7 +130,8 @@ and typography stay the same; only the layout changes.
 - **Dashboard:** the greeting band, progress strip and illustrated shortcut row
   are shared by every width. ≥1025px adds the four figures inside the band, eight
   shortcuts in one row and a 2×2 card grid (next exam, live class, last result,
-  weak topics) that fills the viewport height; ≥1280px puts the greeting and the
+  overall leaderboard with the student's rank) that fills the viewport height;
+  ≥1280px puts the greeting and the
   figures on one band row so the whole dashboard fits a 900px-tall screen. Lower
   widths keep the 4×2 grid and the drawer tile.
 - **Practice and exam destinations:** three study cards stay stacked on phones,

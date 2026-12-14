@@ -3640,4 +3640,10 @@ a.card{display:block;color:inherit}
     min-height:calc(100dvh - var(--topbar-h) - 44px)}
   .desk-dash>.grid{flex:1 1 auto;min-height:min-content;margin:0}
   .desk-dash>.grid>.card{height:100%}
+  .dash-board{display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+  .dash-score{display:grid;grid-template-columns:4ch minmax(0,1fr) minmax(0,1.2fr) 5ch;align-items:center;gap:10px;padding:3px 8px;font-variant-numeric:tabular-nums}
+  .dash-score span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-score b:last-child{text-align:right}
+  .dash-score.is-me{background:var(--surface);border-radius:var(--r-sm);font-weight:800;color:var(--action)}
+  .dash-score.is-me i{background:var(--action)}
 }
