@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T17:10:17Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T17:28:05Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -838,14 +838,16 @@ Public License instead of this License.
 @media(min-width:601px){
   :root{--text-hero:34px;--text-page:26px;--text-section:21px;--text-card:18px;
     --text-body:15px;--text-secondary:14px;--text-meta:13.5px;--text-button:15px;--text-reading:17px}
-  :root[lang=bn]{--text-hero:44px;--text-page:31px;--text-section:26px;--text-card:21px;
-    --text-body:20px;--text-secondary:17.5px;--text-meta:16px;--text-button:18.5px;--text-reading:22px;
+  :root[lang=bn]{--text-hero:46px;--text-page:32px;--text-section:27px;--text-card:22px;
+    --text-body:21px;--text-secondary:18.5px;--text-meta:17px;--text-button:19.5px;--text-reading:23px;
     --leading:1.65;--heading-leading:1.48}
 }
 @media(min-width:1025px){
   :root{--text-hero:clamp(40px,3.2vw,44px);--text-page:30px;--text-section:22px;--text-card:17px;
     --text-body:16px;--text-reading:18px}
-  :root[lang=bn]{--text-hero:52px;--text-page:36px;--text-section:28px;--text-card:22px;--text-reading:23px;--heading-leading:1.45}
+  :root[lang=bn]{--text-hero:56px;--text-page:38px;--text-section:30px;--text-card:23px;
+    --text-body:22px;--text-secondary:19px;--text-meta:17px;--text-button:20px;--text-reading:24px;
+    --heading-leading:1.45}
 }
 
 /* ------------------------- Reset ------------------------- */
@@ -3942,6 +3944,28 @@ html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:16px}
 @media(min-width:601px){
   html[lang=bn] .bottom-nav .bn>span:last-child{font-size:16px}
   html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:17px}
+}
+/* Tablet and desktop: compact Bangla labels need a larger optical step. */
+@media(min-width:601px){
+  html[lang=bn] :is(.nav-group,.cf-group-label){font-size:13px}
+  html[lang=bn] :is(.eyebrow,.cf-label){font-size:13.5px}
+  html[lang=bn] :is(.stat .k,.opt-card small,.dsh-sc>span:last-child){font-size:14px}
+  html[lang=bn] .stat .d{font-size:13.5px}
+  html[lang=bn] :is(table.data th,.opt .key,.opt-count,.ch-card-s){font-size:13.5px}
+  html[lang=bn] .ch-card-t{font-size:15.5px}
+  html[lang=bn] :is(.breadcrumb,.course-meta-item,.dsh-sub,.dsh-num span){font-size:14.5px}
+  html[lang=bn] :is(.dsh-strip-txt small,.batch-row .br-foot){font-size:13px}
+  html[lang=bn] :is(.dsh-strip-txt span,.batch-row .br-name){font-size:15px}
+  html[lang=bn] .batch-row .br-dates{font-size:13.5px}
+  html[lang=bn] :is(.hero-count-label,.hero-count .unit i){font-size:13px}
+  html[lang=bn] :is(.pill,.check,.radio-card b,.row-ok){font-size:15px}
+  html[lang=bn] :is(.pub-header .brand small,.sidebar .brand small){font-size:13.5px}
+  html[lang=bn] .foot-col h2{font-size:18px}
+  html[lang=bn] :is(.foot-col a,.foot-grid a:not(.foot-brand)){font-size:17px}
+  html[lang=bn] :is(.foot-copy,.foot-hours,.foot-bottom){font-size:15px}
+}
+@media(min-width:1025px){
+  html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:18px}
 }
 
 /* Public entry, course discovery and reading */
