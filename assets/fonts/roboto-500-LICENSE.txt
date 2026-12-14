@@ -1,0 +1,10 @@
+Roboto
+Copyright 2011 Google Inc. All Rights Reserved.
+Licensed under the Apache License, Version 2.0.
+https://www.apache.org/licenses/LICENSE-2.0
+
+Additional notice supplied with the font files:
+"You may use the materials in this file without restriction to develop your
+ apps and to use in your apps."
+
+Subset for ICT GOLPO: Latin + symbols, weight 400.

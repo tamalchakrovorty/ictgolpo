@@ -265,7 +265,7 @@
   // PDF's standard Helvetica cannot shape Bengali conjuncts. Render with the
   // browser's local Bengali font, one A4 page at a time, at 144 dpi.
   async function bengaliPdf(lines) {
-    await Promise.all([400, 700].map(weight => document.fonts.load(weight + ' 16px "Noto Sans Bengali"', "প্রশ্ন")));
+    await document.fonts.load('500 16px "Akaash"', "প্রশ্ন");
     const canvas = document.createElement("canvas");
     canvas.width = 1190;
     canvas.height = 1684;
@@ -281,7 +281,7 @@
     }
     function finish() {
       ctx.save();
-      ctx.font = '10px "Noto Sans Bengali", sans-serif';
+      ctx.font = '10px "Akaash", sans-serif';
       ctx.fillText("ICT GOLPO · " + num(kids.length + 1), 50, 810);
       ctx.restore();
       const jpeg = atob(canvas.toDataURL("image/jpeg", .94).split(",")[1]);
@@ -295,7 +295,7 @@
     }
     clear();
     for (const { text, size, bold, gap } of lines) {
-      ctx.font = `${bold ? 700 : 400} ${size}px "Noto Sans Bengali", sans-serif`;
+      ctx.font = `${bold ? 700 : 400} ${size}px "Akaash", sans-serif`;
       y += gap || 0;
       const write = line => {
         if (y + size > 785) { finish(); clear(); }

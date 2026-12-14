@@ -362,7 +362,7 @@
     const u = userOf(p.studentId);
     const rows = receiptRows(p).map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join("");
     const html = '<!doctype html><html lang="' + I18N.getLang() + '"><head><meta charset="utf-8"><title>' + esc(t("pay.receipt") + " " + (p.orderNo || p.id)) + '</title>' +
-      '<style>body{font-family:system-ui,"Noto Sans Bengali",sans-serif;max-width:560px;margin:40px auto;padding:0 20px;color:#12233D}h1{font-size:22px;margin:0}' +
+      '<style>body{font-family:"Roboto","Akaash",system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 20px;color:#12233D}h1{font-size:22px;margin:0}' +
       'table{width:100%;border-collapse:collapse;margin-top:16px}td{padding:9px 0;border-bottom:1px solid #E4EBF6;font-size:14px}td:last-child{text-align:right;font-weight:700}' +
       'small{color:#5C6E85}</style></head><body><h1>' + esc(t("brand.name")) + '</h1><small>' + esc(t("pay.receiptSub")) + '</small>' +
       '<p><small>' + esc(t("pay.billedTo")) + '</small><br><b>' + esc(u.name) + '</b><br><small>' + esc(u.email) + '</small></p><table>' + rows + '</table>' +

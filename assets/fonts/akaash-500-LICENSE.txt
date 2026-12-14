@@ -1,0 +1,9 @@
+Akaash (AkaashNormal)
+Designed by Majantali. Glyph design by Deepayan Sarkar.
+
+Supplied by the project owner for ICT GOLPO. No license text was embedded in the
+source TTF; the file is used here for the Bangla script at weight 500.
+
+Subset for ICT GOLPO: Bengali block + danda (।), weight 500.
+The source font's empty GDEF placeholder table was dropped during subsetting;
+Bengali shaping is provided by the GSUB table.
