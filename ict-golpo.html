@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T15:44:33Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T16:00:58Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -3696,6 +3696,42 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 .public-info .card>p+h3{margin-top:var(--space-6)}
 .public-info button.acc-h{width:100%;border:0;background:transparent;font:700 var(--text-card)/var(--heading-leading) var(--font);color:var(--ink);text-align:left;gap:12px}
 .public-info .accordion{box-shadow:none;border:1px solid var(--line);background:var(--surface)}
+/* Desktop home: full-width bands, with one shared inset for the content. */
+@media(min-width:1025px){
+  #root:has(>main>.home-page){
+    --pub-max:1320px;
+    --home-inset:max(32px,calc((100% - var(--pub-max)) / 2 + 32px));
+    --home-gap:clamp(72px,5vw,96px);
+    background:var(--bg)
+  }
+  #root:has(>main>.home-page) :is(.pub-header,.pub-footer) .inner{
+    max-width:var(--pub-max);padding-inline:32px
+  }
+  .pub-wrap.home-page{max-width:none;padding-inline:0}
+  .home-page>:not(.hero){margin-inline:var(--home-inset)}
+  .home-page .hero{
+    margin-inline:0;padding-inline:var(--home-inset);
+    grid-template-columns:minmax(0,1fr) minmax(360px,420px);
+    gap:clamp(40px,5vw,88px)
+  }
+  .home-page .hero-copy h1{max-width:740px;font-size:clamp(42px,3.8vw,58px)}
+  .home-page .hero-copy p{max-width:60ch;font-size:clamp(17px,1.25vw,20px);margin-top:20px}
+  .home-page .hero-trust{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(260px,1fr);background:var(--line)}
+  .home-page .ht-cell{justify-content:center;gap:16px;padding:22px 12px;box-shadow:none;background:var(--surface)}
+  .home-page .ht-txt b{font-size:var(--text-section)}
+  .home-page .ht-txt small,.home-page .why-cell b{font-size:var(--text-secondary)}
+  .home-page .section-head{margin-block:var(--home-gap) var(--space-5)}
+  .home-page .section-head h2{font-size:var(--text-page)}
+  .home-page :is(.course-slider,.review-slider){gap:var(--space-5)}
+  .home-page .bc-body,.home-page .review{padding:var(--space-5)}
+  .home-page .bc-meta,.home-page .bc-view,.home-page .review p{font-size:var(--text-secondary)}
+  .home-page>.spacer{display:none}
+  #root:has(>main>.home-page) .pub-footer{background:var(--surface);margin-top:var(--home-gap)}
+  #root:has(>main>.home-page) :is(.foot-grid,.foot-bottom){padding-inline:0}
+}
+@media(min-width:1600px){
+  #root:has(>main>.home-page){--pub-max:1440px}
+}
 @media(min-width:761px){.home-page .hero-mobile-actions,.home-page .hero-copy>.batch-status{display:none}.home-page .hero-copy h1{margin-top:0}}
 @media(max-width:760px){.home-page .hero-copy{text-align:center}.home-page .hero-copy :is(p,.hero-count){margin-inline:auto}.home-page :is(.hero-mobile-actions,.hero-count-row){justify-content:center}}
 
