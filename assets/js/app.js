@@ -953,7 +953,7 @@
       '<nav class="pub-nav">' + links.map(([key, label]) => '<a href="#/' + key + '"' +
         (active === key ? ' aria-current="page"' : '') + '>' + t(label) + '</a>').join("") + '</nav>' +
       '<div class="row pub-head-actions">' +
-      '<button class="btn-icon pub-lang" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" title="' + t("x.language") + '" aria-label="' + t("x.language") + '">' + (I18N.getLang() === 'bn' ? 'EN' : 'বাং') + '</button>' +
+      '<button class="btn-icon pub-lang" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" title="' + t("x.language") + '" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang() === 'bn' ? 'EN' : 'বাং') + '</span></button>' +
       '<button class="btn-icon pub-theme" onclick="App.toggleTheme()" title="' + t("x.theme") + '" aria-label="' + t("x.theme") + '">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
       (authed
         ? '<div class="relative"><button class="avatar-btn" onclick="App.toggleDD(event)" aria-label="' + t("nav.dashboard") + '">' + u.name[0] + '</button>' +
@@ -972,6 +972,15 @@
       pubDrawer(route, authed) +
       '<main>' + body + '</main>' + publicFooter();
   }
+  function drawerThemeLabel() {
+    return ic(App.state.theme === "dark" ? "moon" : "sun") + t("x.theme") +
+      '<span>' + t(App.state.theme === "dark" ? "x.dark" : "x.light") + '</span>';
+  }
+  App.toggleDrawerTheme = function (button) {
+    App.setTheme(App.state.theme === "dark" ? "light" : "dark");
+    button.innerHTML = drawerThemeLabel();
+    document.querySelector(".pub-theme").innerHTML = ic(App.state.theme === "dark" ? "sun" : "moon");
+  };
   function pubDrawer(route, authed) {
     const links = [
       ["home", "nav.home", "home"], ["courses", "nav.courses", "book"],
@@ -984,6 +993,7 @@
       '<button class="btn-icon" onclick="App.togglePubDrawer()" aria-label="' + t("a.close") + '">' + ic("close") + '</button></div>' +
       '<nav class="drawer-nav">' + links.map(l =>
         '<a class="' + (route === l[0] ? "on" : "") + '" href="#/' + l[0] + '">' + ic(l[2]) + t(l[1]) + '</a>').join("") + '</nav>' +
+      '<button class="drawer-theme mt-s" onclick="App.toggleDrawerTheme(this)">' + drawerThemeLabel() + '</button>' +
       '<div class="divider"></div>' +
       (authed
         ? '<button class="btn btn-primary btn-block" onclick="App.go(\'dashboard\')">' + ic("home") + t("nav.dashboard") + '</button>' +

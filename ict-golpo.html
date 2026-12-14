@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T16:33:08Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T16:36:58Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -899,14 +899,16 @@ table.data tr:hover td{background:var(--surface-2)}
 @media(min-width:961px){.menu-btn{display:none!important}}
 
 /* ------------------------- Public site ------------------------- */
-.pub-header{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
-.pub-header .inner{max-width:1200px;margin:auto;height:68px;display:flex;align-items:center;gap:clamp(20px,4vw,64px);padding-inline:20px}
+.pub-header{position:sticky;top:0;z-index:50;background:var(--gl-chrome);backdrop-filter:blur(18px);border-bottom:1px solid var(--gl-rim);
+  box-shadow:0 12px 30px -22px var(--neu-lo-card)}
+.pub-header .inner{max-width:1200px;margin:0 auto;height:68px;display:flex;align-items:center;gap:16px;padding:0 20px}
+.pub-nav{margin-left:22px;display:flex;gap:4px;align-items:center}
+.pub-nav a{padding:9px 13px;border-radius:var(--r-sm);font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.pub-nav a:hover{background:var(--surface-3)}
+.pub-nav a[aria-current]{color:var(--b2)}
 .pub-header .brand{display:flex;align-items:center;gap:10px;min-height:var(--touch);white-space:nowrap}
-.pub-header .brand small{display:none}
-.pub-nav{display:flex;gap:clamp(16px,2vw,32px);align-items:center}
-.pub-nav a{display:flex;align-items:center;position:relative;min-height:var(--touch);font-size:14px;font-weight:650;color:var(--ink-2);white-space:nowrap}
-.pub-nav a:hover,.pub-nav a[aria-current]{color:var(--action)}
-.pub-nav a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:2px;border-radius:2px;background:currentColor}
+.pub-header .btn-ghost{border-color:var(--line-2)}
+.pub-header .btn-ghost:hover{border-color:var(--b1)}
 .pub-wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:46px;color:#fff;
   background:var(--scrim),radial-gradient(circle at 88% 8%,rgba(255,255,255,.22),transparent 42%),linear-gradient(135deg,#2C53C4 0%,#3F6DE4 55%,#0F8A7F 100%);
@@ -1313,29 +1315,28 @@ table.data tr:hover td{background:var(--surface-2)}
 .avatar-btn:hover{transform:translateY(-1px);
   box-shadow:var(--neu-out-btn),inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.26)}
 .avatar-btn:active{transform:translateY(1px);box-shadow:var(--neu-in-c)}
-.pub-head-actions{margin-left:auto;flex:none;gap:4px}
-.pub-header .btn-icon,.pub-header .pub-auth{min-width:var(--touch);min-height:var(--touch);border-radius:var(--r-sm);box-shadow:none}
-.pub-header .btn-icon,.pub-header .btn-ghost{border:0;color:var(--ink-2);background:none}
-.pub-header .btn-icon:hover,.pub-header .btn-ghost:hover{color:var(--action);background:var(--surface-2);box-shadow:none}
-.pub-header .btn-icon svg{width:20px;height:20px}
-.pub-header .pub-lang{font-size:14px;font-weight:800}
-.pub-header .pub-auth{font-size:14px;padding-inline:16px}
-.pub-header .btn-primary{margin-left:4px}
+.pub-head-actions{margin-left:auto;flex:none;gap:8px}
 .pub-burger{display:none}
 .pub-drawer,.pub-backdrop{display:none}
 @media(max-width:900px){
   .pub-burger{display:grid;place-items:center}
   .pub-nav{display:none}
   .pub-header .inner{height:60px;gap:8px}
-  .pub-header .pub-auth.btn-primary{display:none}
-  .pub-header .pub-auth.btn-ghost{color:var(--action);background:var(--surface-brand);padding-inline:12px}
+  .pub-header .pub-auth,.pub-header .pub-theme,.pub-header .pub-lang svg{display:none}
+  .pub-header .pub-lang .lang-badge{display:block;position:static;padding:0;background:none;color:inherit;box-shadow:none;font-size:14px}
+  .pub-header .btn-icon{min-width:var(--touch);min-height:var(--touch)}
   .pub-backdrop{display:block;position:fixed;inset:0;background:rgba(10,20,40,.5);z-index:65;
     opacity:0;pointer-events:none;transition:opacity .22s}
   .pub-backdrop.show{opacity:1;pointer-events:auto}
-  .pub-drawer{display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;
+  .pub-drawer{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;
     width:min(302px,86vw);z-index:70;background:var(--surface);padding:18px 16px 24px;
-    box-shadow:var(--shadow-lg);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto}
-  .pub-drawer.show{transform:none}
+    box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .25s ease;overflow-y:auto;visibility:hidden}
+  .pub-drawer:not(.show){transition:transform .25s ease,visibility 0s .25s}
+  .pub-drawer.show{transform:none;visibility:visible}
+  .pub-drawer .drawer-theme{display:flex;align-items:center;gap:12px;padding:0 12px;min-height:var(--touch);border:0;
+    border-radius:var(--r);background:var(--surface-2);color:var(--ink-2);font:700 14px var(--font);cursor:pointer}
+  .drawer-theme svg{width:19px;height:19px}
+  .drawer-theme span{margin-left:auto;color:var(--action)}
 }
 .drawer-nav{display:flex;flex-direction:column;gap:2px}
 .drawer-nav a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:var(--r);
@@ -1347,10 +1348,8 @@ table.data tr:hover td{background:var(--surface-2)}
 @media(max-width:480px){
   .pub-header .inner{padding-inline:12px;gap:4px}
   .pub-header .brand{gap:7px}
-  .pub-header .pub-head-actions{gap:0}
-  .pub-header .pub-auth.btn-ghost{padding-inline:8px}
+  .pub-header .brand small{display:none}
 }
-@media(max-width:359px){.pub-header .brand>span:last-child{display:none}}
 /* ============ Mobile polish ============ */
 /* --- home page sections --- */
 /* "Why students choose us" — one card, hairline dividers between cells
@@ -8083,7 +8082,7 @@ a.card{display:block;color:inherit}
       '<nav class="pub-nav">' + links.map(([key, label]) => '<a href="#/' + key + '"' +
         (active === key ? ' aria-current="page"' : '') + '>' + t(label) + '</a>').join("") + '</nav>' +
       '<div class="row pub-head-actions">' +
-      '<button class="btn-icon pub-lang" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" title="' + t("x.language") + '" aria-label="' + t("x.language") + '">' + (I18N.getLang() === 'bn' ? 'EN' : 'বাং') + '</button>' +
+      '<button class="btn-icon pub-lang" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" title="' + t("x.language") + '" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang() === 'bn' ? 'EN' : 'বাং') + '</span></button>' +
       '<button class="btn-icon pub-theme" onclick="App.toggleTheme()" title="' + t("x.theme") + '" aria-label="' + t("x.theme") + '">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
       (authed
         ? '<div class="relative"><button class="avatar-btn" onclick="App.toggleDD(event)" aria-label="' + t("nav.dashboard") + '">' + u.name[0] + '</button>' +
@@ -8102,6 +8101,15 @@ a.card{display:block;color:inherit}
       pubDrawer(route, authed) +
       '<main>' + body + '</main>' + publicFooter();
   }
+  function drawerThemeLabel() {
+    return ic(App.state.theme === "dark" ? "moon" : "sun") + t("x.theme") +
+      '<span>' + t(App.state.theme === "dark" ? "x.dark" : "x.light") + '</span>';
+  }
+  App.toggleDrawerTheme = function (button) {
+    App.setTheme(App.state.theme === "dark" ? "light" : "dark");
+    button.innerHTML = drawerThemeLabel();
+    document.querySelector(".pub-theme").innerHTML = ic(App.state.theme === "dark" ? "sun" : "moon");
+  };
   function pubDrawer(route, authed) {
     const links = [
       ["home", "nav.home", "home"], ["courses", "nav.courses", "book"],
@@ -8114,6 +8122,7 @@ a.card{display:block;color:inherit}
       '<button class="btn-icon" onclick="App.togglePubDrawer()" aria-label="' + t("a.close") + '">' + ic("close") + '</button></div>' +
       '<nav class="drawer-nav">' + links.map(l =>
         '<a class="' + (route === l[0] ? "on" : "") + '" href="#/' + l[0] + '">' + ic(l[2]) + t(l[1]) + '</a>').join("") + '</nav>' +
+      '<button class="drawer-theme mt-s" onclick="App.toggleDrawerTheme(this)">' + drawerThemeLabel() + '</button>' +
       '<div class="divider"></div>' +
       (authed
         ? '<button class="btn btn-primary btn-block" onclick="App.go(\'dashboard\')">' + ic("home") + t("nav.dashboard") + '</button>' +
