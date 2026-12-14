@@ -8,17 +8,15 @@
 @font-face{font-family:"Roboto";src:url("../fonts/roboto-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Roboto";src:url("../fonts/roboto-500.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Roboto";src:url("../fonts/roboto-700.woff2") format("woff2");font-weight:700;font-display:swap}
-/* Bangla: Akaash (weight 500). unicode-range keeps Latin/digits on Roboto, so
-   mixed-script labels fall through to the Latin face. size-adjust tunes the
-   Bengali optical size against Roboto. */
-@font-face{font-family:"Akaash";src:url("../fonts/akaash-500.woff2") format("woff2");font-weight:500;font-display:swap;size-adjust:100%;
-  unicode-range:U+0980-09FF,U+0964,U+200C-200D,U+25CC}
+/* BenSen Regular for Bengali; Latin characters stay on Roboto. */
+@font-face{font-family:"BenSen";src:url("../fonts/bensen-400.woff2") format("woff2");font-weight:400;font-display:swap;size-adjust:100%;
+  unicode-range:U+0980-09FF,U+0964-0965,U+200C-200D,U+25CC}
 @font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono.woff2") format("woff2");font-weight:100 800;font-display:swap}
 
 /* ------------------------- Tokens ------------------------- */
 :root{
-  --font:"Roboto","Akaash",system-ui,sans-serif;
-  --font-code:"JetBrains Mono","Akaash",ui-monospace,monospace;
+  --font:"Roboto","BenSen",system-ui,sans-serif;
+  --font-code:"JetBrains Mono","BenSen",ui-monospace,monospace;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;
   --touch:44px;--column:720px;--workspace:1240px;
   --text-hero:26px;--text-page:22px;--text-section:18px;--text-card:15.5px;
@@ -3410,7 +3408,6 @@ html[data-lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:16px}
 .public-info .card>p+h3{margin-top:var(--space-6)}
 .public-info button.acc-h{width:100%;border:0;background:transparent;font:700 var(--text-card)/var(--heading-leading) var(--font);color:var(--ink);text-align:left;gap:12px}
 .public-info .accordion{box-shadow:none;border:1px solid var(--line);background:var(--surface)}
-/* Bangla text uses the Akaash face site-wide; Latin keeps Roboto. */
 #root:has(>main>.home-page){background:var(--bg)}
 .home-page .why-cell b{white-space:normal;overflow:visible;line-height:var(--heading-leading)}
 .home-page .review p{line-height:var(--leading);text-wrap:pretty}
