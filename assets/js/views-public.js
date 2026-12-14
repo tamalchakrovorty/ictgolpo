@@ -85,12 +85,14 @@
       '<small>' + num(enCourse.students) + '+ ' + t("c.students") + '</small></div>' +
       '</div>' +
       '</div>' +
-      '<aside class="hero-side"><div class="enroll-card glass">' +
+      '<aside class="hero-side"><div class="enroll-card">' +
+      '<div class="ec-intro"><div>' +
       '<div class="ec-head">' + t(enrolling ? "home.enrollingNow" : "pub.batch") + '</div>' +
-      '<div class="ec-batch">' + I18N.field(enBatch, "name") + '</div>' +
+      '<h2 class="ec-batch">' + courseText(I18N.field(enBatch, "name")) + '</h2></div>' +
+      App.art(enCourse.id === "c2" ? "lessons" : "practiceBook") + '</div>' +
       '<div class="ec-row"><b class="ec-price">৳' + num(enBatch.price) + '</b>' +
       '<span class="ec-rating">' + ic("star") + num(enCourse.rating) + ' ' + t("home.rating") + '</span></div>' +
-      '<div class="ec-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="ec-bar" aria-hidden="true"><i style="width:' + Math.min(100, pct) + '%"></i></div>' +
       '<div class="ec-bar-foot"><span>' + num(enBatch.enrolled) + '/' + num(enBatch.seats) + ' ' + t("c.seatsFilled") + '</span>' +
       '<span class="ec-left">' + num(left) + ' ' + t("b.seatsLeft") + '</span></div>' +
       '<button class="btn btn-primary btn-block mt" onclick="App.go(\'course/' + enBatch.courseId + '\')">' + cta + ' ' + ic("arrowRight") + '</button>' +
