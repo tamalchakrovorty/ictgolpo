@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn" data-theme="light">
 <head>
-<!-- single-file build: 2026-12-14T16:54:43Z · source: index.html + assets/ (this snapshot is self-contained) -->
+<!-- single-file build: 2026-12-14T17:04:17Z · source: index.html + assets/ (this snapshot is self-contained) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#EEF3F9">
@@ -649,7 +649,7 @@ Public License instead of this License.
 /* ------------------------- Tokens ------------------------- */
 :root{
   --font:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,sans-serif;
-  --font-code:"JetBrains Mono","Noto Sans Bengali",ui-monospace,monospace;
+  --font-code:"JetBrains Mono","Bangla","Noto Sans Bengali",ui-monospace,monospace;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;
   --touch:44px;--column:720px;--workspace:1240px;
   --text-hero:26px;--text-page:22px;--text-section:18px;--text-card:15.5px;
@@ -830,21 +830,21 @@ Public License instead of this License.
 
 /* Script and viewport are independent: changing the UI language updates the scale live. */
 :root[lang=bn]{
-  --font:"Noto Sans Bengali","Plus Jakarta Sans",system-ui,sans-serif;
-  --text-hero:28px;--text-page:24px;--text-section:20px;--text-card:17px;
-  --text-body:16px;--text-secondary:14px;--text-meta:13px;--text-button:15px;--text-reading:18px;
-  --leading:1.65;--heading-leading:1.4;--tracking:0;
+  --font:"Bangla","Noto Sans Bengali","Plus Jakarta Sans",system-ui,sans-serif;
+  --text-hero:31px;--text-page:26px;--text-section:22px;--text-card:19px;
+  --text-body:18px;--text-secondary:15.5px;--text-meta:14.5px;--text-button:16.5px;--text-reading:20px;
+  --leading:1.6;--heading-leading:1.45;--tracking:0;
 }
 @media(min-width:601px){
   :root{--text-hero:34px;--text-page:26px;--text-section:21px;--text-card:18px;
     --text-body:15px;--text-secondary:14px;--text-meta:13.5px;--text-button:15px;--text-reading:17px}
-  :root[lang=bn]{--text-hero:36px;--text-page:28px;--text-section:23px;--text-card:19px;
-    --text-body:17px;--text-secondary:15px;--text-meta:14px;--text-button:16px;--text-reading:19px}
+  :root[lang=bn]{--text-hero:40px;--text-page:31px;--text-section:25px;--text-card:21px;
+    --text-body:19px;--text-secondary:16.5px;--text-meta:15px;--text-button:17.5px;--text-reading:21px}
 }
 @media(min-width:1025px){
   :root{--text-hero:clamp(40px,3.2vw,44px);--text-page:30px;--text-section:22px;--text-card:17px;
     --text-body:16px;--text-reading:18px}
-  :root[lang=bn]{--text-hero:44px;--text-page:32px;--text-section:24px;--text-card:18px;--text-reading:20px}
+  :root[lang=bn]{--text-hero:48px;--text-page:35px;--text-section:26px;--text-card:20px;--text-reading:22px}
 }
 
 /* ------------------------- Reset ------------------------- */
@@ -3934,9 +3934,13 @@ html[lang=bn] :is(h1,h2,h3,h4,h5,b,strong,button,.eyebrow,.badge,.nav-group,.md-
 html[lang=bn] :is(h1,h2,h3,h4,h5,.li-t,.pl-study-t b,.dsh-strip-txt b,.btn,.badge,.nav,.md-item){line-height:var(--heading-leading)}
 html[lang=bn] .dsh-id h1{font-size:var(--text-hero)}
 html[lang=bn] .dsh .dsh-sc>span:last-child{font-size:var(--text-meta);line-height:1.4;white-space:normal}
-html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
+html[lang=bn] .bottom-nav .bn>span:last-child{font-size:13px;line-height:1.4}
+/* The Bangla face runs smaller, so a few compact labels use a slightly larger step. */
+html[lang=bn] :is(.brand small,.pub-header .pub-auth,.foot-pay span){font-size:var(--text-meta)}
+html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:15px}
 @media(min-width:601px){
-  html[lang=bn] .bottom-nav .bn>span:last-child{font-size:14px}
+  html[lang=bn] .bottom-nav .bn>span:last-child{font-size:15px}
+  html[lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:16px}
 }
 
 /* Public entry, course discovery and reading */
@@ -4012,8 +4016,7 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 .public-info .card>p+h3{margin-top:var(--space-6)}
 .public-info button.acc-h{width:100%;border:0;background:transparent;font:700 var(--text-card)/var(--heading-leading) var(--font);color:var(--ink);text-align:left;gap:12px}
 .public-info .accordion{box-shadow:none;border:1px solid var(--line);background:var(--surface)}
-/* Preview: Bangla Medium as the Bangla face on the public home (English keeps Plus Jakarta Sans). */
-html[lang=bn] #root:has(>main>.home-page){--font:"Bangla","Noto Sans Bengali","Plus Jakarta Sans",system-ui,sans-serif;font-family:var(--font)}
+/* Bangla text uses the supplied Bangla Medium face site-wide (English keeps Plus Jakarta Sans). */
 #root:has(>main>.home-page){background:var(--bg)}
 .home-page .why-cell b{white-space:normal;overflow:visible;line-height:var(--heading-leading)}
 .home-page .review p{line-height:var(--leading);text-wrap:pretty}
@@ -4027,11 +4030,6 @@ html[lang=bn] #root:has(>main>.home-page){--font:"Bangla","Noto Sans Bengali","P
     --text-hero:26px;--text-section:20px;--text-card:16px;--text-body:15px;
     --text-button:14px;--text-secondary:14px;--text-meta:13px;
     --leading:1.55;--heading-leading:1.25
-  }
-  html[lang=bn] #root:has(>main>.home-page){
-    --text-hero:28px;--text-section:22px;--text-card:17px;--text-body:16px;
-    --text-button:15px;--text-secondary:15px;--text-meta:14px;
-    --leading:1.65;--heading-leading:1.4
   }
   #root:has(>main>.home-page) :is(.pub-header .brand b,.foot-brand b){font-size:var(--text-body);font-weight:700}
   #root:has(>main>.home-page) :is(.foot-folds summary,.foot-grid a:not(.foot-brand),.drawer-nav a,.drawer-theme){
