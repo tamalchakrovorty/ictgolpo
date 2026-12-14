@@ -6,16 +6,15 @@
 
 /* Variable subsets; mixed-script labels retain the Latin face for ICT, MCQ, etc. */
 @font-face{font-family:"Plus Jakarta Sans";src:url("../fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Noto Sans Bengali";src:url("../fonts/noto-sans-bengali.woff2") format("woff2");font-weight:100 900;font-display:swap;
-  unicode-range:U+0951-0952,U+0964-0965,U+0980-09FF,U+200C-200D,U+20B9,U+25CC}
+/* Noto Sans Bengali — real 400/700 static subsets (Bengali block + danda, used 578x
+   in copy). unicode-range keeps Latin/digits on Plus Jakarta Sans; size-adjust tunes
+   Bengali optical size to match the Latin face. */
+@font-face{font-family:"Noto Sans Bengali";src:url("../fonts/noto-sans-bengali-400.woff2") format("woff2");font-weight:400;font-display:swap;size-adjust:100%;
+  unicode-range:U+0980-09FF,U+0964,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Bengali";src:url("../fonts/noto-sans-bengali-700.woff2") format("woff2");font-weight:700;font-display:swap;size-adjust:100%;
+  unicode-range:U+0980-09FF,U+0964,U+200C-200D,U+25CC}
 @font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono.woff2") format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:"Bangla";src:url("../fonts/bangla.woff2") format("woff2");font-weight:500;font-display:swap}
-/* RobotoBenSen — Bengali face with true 400/700 faces (Bangla Medium has only 500).
-   unicode-range keeps it to Bengali so Latin/digits stay on Plus Jakarta Sans. */
-@font-face{font-family:"RobotoBenSen";src:url("../fonts/roboto-bensen-400.woff2") format("woff2");font-weight:400;font-display:swap;
-  unicode-range:U+0980-09FF,U+200C-200D,U+0964-0965,U+09F3}
-@font-face{font-family:"RobotoBenSen";src:url("../fonts/roboto-bensen-700.woff2") format("woff2");font-weight:700;font-display:swap;
-  unicode-range:U+0980-09FF,U+200C-200D,U+0964-0965,U+09F3}
 
 /* ------------------------- Tokens ------------------------- */
 :root{
@@ -199,9 +198,9 @@
   --nav-fill:linear-gradient(180deg,rgba(26,34,54,.96),rgba(14,20,36,.94));
 }
 
-/* Script and viewport are independent: changing the UI language updates the scale live. */
+/* Script and viewport are independent: changing the UI language updates the scale live.
+   One font stack serves both languages now (--font), so only sizes/leading differ here. */
 :root[data-lang=bn]{
-  --font:"Plus Jakarta Sans","RobotoBenSen","Bangla","Noto Sans Bengali",system-ui,sans-serif;
   --text-hero:33px;--text-page:27px;--text-section:23px;--text-card:20px;
   --text-body:19px;--text-secondary:16.5px;--text-meta:15px;--text-button:17.5px;--text-reading:21px;
   --leading:1.68;--heading-leading:1.5;--tracking:0;
@@ -3447,7 +3446,7 @@ html[data-lang=bn] :is(.pub-nav a,.drawer-nav a){font-size:16px}
   .home-page .hero-copy h1{font-weight:700;margin:14px auto 0;max-width:24ch}
   .home-page .hero-copy p{font-weight:500;max-width:46ch;text-wrap:balance;margin-top:10px;letter-spacing:0}
   .home-page :is(.badge,.bc-meta,.bc-bar-foot,.review>b,.hero-chip small){font-size:var(--text-meta);font-weight:500}
-  .home-page .hero-copy .hero-mobile-actions{margin-top:16px;gap:8px}
+  .home-page .hero-copy .hero-mobile-actions{margin-top:16px;gap:6px}
   .home-page .hero-chip{gap:6px;padding:8px 12px;min-height:var(--touch)}
   .home-page .hero-chip b{font-size:var(--text-body);font-weight:700}
   .home-page :is(.hero-mobile-actions .btn,.section-head .link,.bc-view){font-size:var(--text-button);font-weight:600}
@@ -3797,17 +3796,15 @@ body.notranslate,html{font-family:var(--font) !important}
 
 /* Force our fonts onto translated content. Google wraps translated text in
    <font>/<span> nodes carrying inline styles, so these rules use !important.
-   Selectors key off our own data-lang attribute, never Google's html lang. */
-html[data-lang="bn"] .translatable-content,
-html[data-lang="bn"] .translatable-content :not(code):not(pre):not(kbd):not(samp),
-html[data-lang="bn"] .translatable-content font{
-  font-family:"Plus Jakarta Sans","RobotoBenSen","Bangla","Noto Sans Bengali",system-ui,sans-serif !important;
+   A single stack (var(--font)) now serves both languages, and Bengali keeps
+   0 letter-spacing + the roomier leading in either mode. */
+.translatable-content,
+.translatable-content :not(code):not(pre):not(kbd):not(samp),
+.translatable-content font{
+  font-family:var(--font) !important;
   letter-spacing:0 !important;line-height:1.68 !important}
-html[data-lang="en"] .translatable-content,
-html[data-lang="en"] .translatable-content :not(code):not(pre):not(kbd):not(samp),
-html[data-lang="en"] .translatable-content font{
-  font-family:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,sans-serif !important;
-  line-height:1.6 !important}
+/* Google's <font> wrappers must not change the font at all. */
+.translatable-content font{font:inherit}
 /* Code blocks stay monospace even when they sit inside translatable content. */
 .translatable-content :is(code,pre,kbd,samp){font-family:var(--font-code) !important;letter-spacing:0 !important}
 /* Bengali never uses letter-spacing — it breaks conjuncts. */
