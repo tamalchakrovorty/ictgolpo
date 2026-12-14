@@ -9,6 +9,7 @@
 @font-face{font-family:"Noto Sans Bengali";src:url("../fonts/noto-sans-bengali.woff2") format("woff2");font-weight:100 900;font-display:swap;
   unicode-range:U+0951-0952,U+0964-0965,U+0980-09FF,U+200C-200D,U+20B9,U+25CC}
 @font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono.woff2") format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Bangla";src:url("../fonts/bangla.woff2") format("woff2");font-weight:500;font-display:swap}
 
 /* ------------------------- Tokens ------------------------- */
 :root{
@@ -3376,6 +3377,8 @@ html[lang=bn] .bottom-nav .bn>span:last-child{font-size:12px;line-height:1.4}
 .public-info .card>p+h3{margin-top:var(--space-6)}
 .public-info button.acc-h{width:100%;border:0;background:transparent;font:700 var(--text-card)/var(--heading-leading) var(--font);color:var(--ink);text-align:left;gap:12px}
 .public-info .accordion{box-shadow:none;border:1px solid var(--line);background:var(--surface)}
+/* Preview: Bangla Medium as the Bangla face on the public home (English keeps Plus Jakarta Sans). */
+html[lang=bn] #root:has(>main>.home-page){--font:"Bangla","Noto Sans Bengali","Plus Jakarta Sans",system-ui,sans-serif;font-family:var(--font)}
 #root:has(>main>.home-page){background:var(--bg)}
 .home-page .why-cell b{white-space:normal;overflow:visible;line-height:var(--heading-leading)}
 .home-page .review p{line-height:var(--leading);text-wrap:pretty}

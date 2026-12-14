@@ -12,7 +12,7 @@
  *   node build-single.mjs ict-golpo-share-2026-11-23.html
  * The original index.html / assets are never modified.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import "./scripts/check-i18n.mjs";
@@ -35,7 +35,8 @@ const fontDir = path.join(ROOT, "assets", "fonts");
 const css = read(path.join(ROOT, "assets", "css", "app.css"))
   .replace(/url\("\.\.\/fonts\/([\w-]+)\.woff2"\)/g, (_, family) => {
     const data = readFileSync(path.join(fontDir, family + ".woff2"));
-    return `/* ${read(path.join(fontDir, family + "-OFL.txt"))} */url("data:font/woff2;base64,${data.toString("base64")}")`;
+    const lic = [family + "-OFL.txt", family + "-GPL.txt"].find(f => existsSync(path.join(fontDir, f)));
+    return `/* ${read(path.join(fontDir, lic))} */url("data:font/woff2;base64,${data.toString("base64")}")`;
   });
 const js = JS_ORDER.map(name => read(path.join(ROOT, "assets", "js", name + ".js")));
 
