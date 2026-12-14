@@ -1045,42 +1045,28 @@
       (e.shiftKey ? last : first).focus();
     }
   }, true);
+  App.backToTop = function () {
+    document.querySelector(".pub-header .brand").focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
   function publicFooter() {
-    const y = new Date().getFullYear();
-    const links = [
-      ["courses", "nav.courses"], ["about", "nav.about"],
-      ["contact", "nav.contact"], ["faq", "nav.faq"], ["privacy", "ft.privacy"], ["terms", "ft.terms"]
-    ];
     const s = DB.settings || {}, pay = s.payments || {};
-    const col = (title, arr) => '<div class="foot-col"><h4>' + title + '</h4>' +
-      arr.map(l => '<a href="#/' + l[0] + '">' + t(l[1]) + '</a>').join("") + '</div>';
-    return '<footer class="pub-footer">' +
-      /* mobile: slim single row */
-      '<div class="inner foot-mobile">' +
-      '<a class="foot-brand" href="#/home">' + brand(true) + '</a>' +
-      '<nav class="foot-links">' + links.map(l => '<a href="#/' + l[0] + '">' + t(l[1]) + '</a>').join("") + '</nav>' +
-      '<div class="foot-copy">© ' + y + ' ' + t("brand.name") + '</div>' +
-      '</div>' +
-      /* desktop: multi-column */
-      '<div class="inner foot-desktop">' +
-      '<div class="foot-grid">' +
-      '<div class="foot-brandcol">' +
-      '<a class="foot-brand" href="#/home">' + brand() + '</a>' +
-      '<div class="foot-chips">' +
-      (s.supportHours ? '<span class="foot-chip">' + ic("clock") + I18N.hours(s.supportHours) + '</span>' : '') +
-      '</div></div>' +
-      col(t("ft.explore"), [["home", "nav.home"], ["courses", "nav.courses"]]) +
-      col(t("ft.support"), [["faq", "nav.faq"], ["contact", "nav.contact"]]) +
-      col(t("ft.policies"), [["privacy", "ft.privacy"], ["terms", "ft.terms"], ["refund", "ft.refund"]]) +
-      '<div class="foot-col foot-contact"><h4>' + t("ft.contact") + '</h4>' +
-      '<a href="mailto:' + (s.supportEmail || "") + '">' + ic("mail") + (s.supportEmail || "") + '</a>' +
-      (pay.gateway ? '<span class="foot-pay">' + ic("card") + t("ft.payVia") + '</span>' : '') +
-      '</div>' +
-      '</div>' +
-      '<div class="foot-bottom"><span>© ' + y + ' ' + t("brand.name") + '</span>' +
-      '<span class="foot-rights">' + t("ft.rights") + '</span></div>' +
-      '</div>' +
-      '</footer>';
+    const col = (title, links) => '<div class="foot-col"><h2>' + t(title) + '</h2>' +
+      links.map(([route, key]) => '<a href="#/' + route + '">' + t(key) + '</a>').join("") + '</div>';
+    const methods = pay.gateway ? '<ul class="foot-pay" aria-label="' + t("ft.payments") + '">' +
+      t("ft.payVia").split(" · ").map(method => '<li>' + method + '</li>').join("") + '</ul>' : '';
+    return '<footer class="pub-footer"><div class="inner"><div class="foot-grid">' +
+      '<div class="foot-brandcol"><a class="foot-brand" href="#/home">' + brand() + '</a>' +
+      (s.supportHours ? '<div class="foot-hours">' + ic("clock") + I18N.hours(s.supportHours) + '</div>' : '') + '</div>' +
+      col("ft.explore", [["home", "nav.home"], ["courses", "nav.courses"], ["about", "nav.about"]]) +
+      col("ft.support", [["faq", "nav.faq"], ["contact", "nav.contact"]]) +
+      col("ft.policies", [["privacy", "ft.privacy"], ["terms", "ft.terms"], ["refund", "ft.refund"]]) +
+      '<div class="foot-col foot-contact"><h2>' + t("ft.contact") + '</h2>' +
+      '<a href="mailto:' + (s.supportEmail || "") + '">' + ic("mail") + (s.supportEmail || "") + '</a></div></div>' +
+      '<div class="foot-bottom"><div class="foot-copy">© ' + new Date().getFullYear() + ' ' + t("brand.name") +
+      '<span>' + t("ft.rights") + '</span></div>' + methods +
+      '<button type="button" class="foot-top" onclick="App.backToTop()">' + t("ft.top") + ic("arrowRight") + '</button>' +
+      '</div></div></footer>';
   }
 
   function authLayout(route, body) {

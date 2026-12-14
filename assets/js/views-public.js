@@ -20,19 +20,19 @@
   function batchCard(b) {
     const left = Math.max(0, b.seats - b.enrolled);
     const tone = b.status === "running" ? "blue" : left < 10 ? "amber" : "green";
-    const pct = Math.round(b.enrolled / Math.max(1, b.seats) * 100);
+    const pct = Math.min(100, Math.round(b.enrolled / Math.max(1, b.seats) * 100));
     const c = App.course(b.courseId) || {};
+    const art = c.id === "c2" ? "lessons" : b.id === "b2" || c.id === "c3" ? "practiceArchive" : "courses";
     return '<a class="card batch-card hover" href="#/course/' + b.courseId + '">' +
-      '<div class="bc-cover on-grad' + (b.courseId === "c2" ? " teal" : "") + '">' + App.art(c.id==="c2"?"lessons":"courses") + '<b>' + (c.code || "") + '</b></div>' +
+      '<div class="bc-cover"><b>' + courseText(c.code) + '</b>' + App.art(art) + '</div>' +
       '<div class="bc-body">' +
-      '<div class="between"><span class="badge ' + tone + '">' + t(b.status === "running" ? "b.running" : "st.open") + '</span>' +
-      '<b class="bc-price">৳' + num(b.price) + '</b></div>' +
-      '<h3 class="bc-name">' + I18N.field(b, "name") + '</h3>' +
-      '<div class="bc-meta">' + t("b.starts") + ' ' + shortDate(b.start) + ' · ' + num(left) + ' ' + t("b.seatsLeft") + '</div>' +
-      '<div class="bc-bar"><div class="progress thin"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="bc-bar-foot"><span>' + num(b.enrolled) + '/' + num(b.seats) + ' ' + t("c.seatsFilled") + '</span>' +
-      '<span class="bc-bar-left">' + num(left) + ' ' + t("b.seatsLeft") + '</span></div></div>' +
-      '<div class="bc-foot"><span class="bc-view">' + t("b.view") + ic("arrowRight") + '</span></div>' +
+      '<h3 class="bc-name">' + courseText(I18N.field(b, "name")) + '</h3>' +
+      '<div class="bc-meta"><span class="badge ' + tone + '">' + t(b.status === "running" ? "b.running" : "st.open") + '</span>' +
+      '<span>' + t("b.starts") + ' ' + shortDate(b.start) + '</span></div>' +
+      '<div class="bc-bar"><div class="progress thin" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="bc-bar-foot"><b>' + num(left) + ' ' + t("b.seatsLeft") + '</b>' +
+      '<span>' + num(b.enrolled) + '/' + num(b.seats) + ' ' + t("c.seatsFilled") + '</span></div></div>' +
+      '<div class="bc-foot"><b class="bc-price">৳' + num(b.price) + '</b><span class="bc-view">' + t("b.view") + ic("arrowRight") + '</span></div>' +
       '</div></a>';
   }
 
