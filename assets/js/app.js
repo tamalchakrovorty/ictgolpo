@@ -255,14 +255,6 @@
     window.I18N.setLang(l);
     App.render();
   };
-  /* Segmented বাংলা | English control. */
-  function langSwitch(cls) {
-    const bn = I18N.getLang() === "bn";
-    return '<div class="lang-switch' + (cls ? " " + cls : "") + '" role="group" aria-label="' + t("x.language") + '">' +
-      '<button type="button" lang="bn" class="lang-opt' + (bn ? " on" : "") + '" aria-pressed="' + bn + '" onclick="App.setLang(\'bn\')">বাংলা</button>' +
-      '<button type="button" lang="en" class="lang-opt' + (bn ? "" : " on") + '" aria-pressed="' + (!bn) + '" onclick="App.setLang(\'en\')">English</button>' +
-      '</div>';
-  }
   const t = (k, f) => window.t(k, f);
 
   /* ---------------------- Toast / modal ---------------------- */
@@ -387,10 +379,13 @@
     if (!path) path = "home";
     if (("" + path).startsWith("#")) path = path.slice(1);
     const target = "#/" + ("" + path).replace(/^\//, "");
-    const same = location.hash === target;
-    location.hash = target;
-    window.scrollTo({ top: 0, behavior: "instant" });
-    if (same) App.render(); /* no hashchange fires for the same address */
+    // Let hashchange reset scroll after rendering, so the outgoing page never jumps.
+    if (location.hash === target) {
+      App.render(); /* no hashchange fires for the same address */
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      location.hash = target;
+    }
     App._last = location.hash;
   };
   App.back = function () { history.length > 1 ? history.back() : App.go("home"); };
@@ -455,11 +450,16 @@
   App.courseTab = function(name) {
     const tabs = [...document.querySelectorAll(".course-switch [role=tab]")];
     if (!tabs.some(tab=>tab.dataset.tab===name)) return;
+    const bar = tabs[0].parentElement;
+    const sections = bar.parentElement;
+    const pinned = sections.getBoundingClientRect().top < parseFloat(getComputedStyle(bar).top);
     tabs.forEach(tab=>{
       const active=tab.dataset.tab===name;
       tab.setAttribute("aria-selected",String(active)); tab.tabIndex=active?0:-1;
       document.getElementById(tab.getAttribute("aria-controls")).hidden=!active;
     });
+    // Start the new panel below the sticky tabs, even after reading a long panel.
+    if (pinned) sections.scrollIntoView({block:"start",behavior:"instant"});
   };
   App.courseTabKey = function(event) {
     const tabs=[...event.currentTarget.parentElement.children], i=tabs.indexOf(event.currentTarget);
@@ -502,16 +502,320 @@
   };
 
   /* ---------------------- Home sliders (auto-advance) ---------------------- */
+  /* Featured batches coverflow (phones): the reference discrete-state slider
+     transplanted — center card flat/large, side cards turn away in 3D and
+     fade back; click a side card, arrows, swipe, arrow keys or dots move;
+     it loops. layout() writes final transforms on state change only.
+     Adaptations for batch cards (links, variable height): uniform item
+     height fitted in fitHeight(), center-card tap still opens the course,
+     and a swipe-then-click is suppressed so a swipe never navigates. */
+  function initCoverflow(el) {
+    const track = el.querySelector(".cf-track") || el;
+    const kids = Array.prototype.slice.call(track.children);
+    if (kids.length < 2) return;
+    const n = kids.length;
+    const mq = window.matchMedia("(max-width:760px)");
+    const rec = { id: null, resume: null, fallback: null, cleanup: null };
+    App._sliders.push(rec);
+    const DEPTH = 140, ANGLE = 42, SHOW = 1;
+    let cur = 0, startX = null, suppressUntil = 0;
+
+    const controls = el.nextElementSibling && el.nextElementSibling.classList.contains("coverflow-controls")
+      ? el.nextElementSibling : null;
+    const dotsBox = controls ? controls.querySelector(".coverflow-dots") : null;
+    const dots = kids.map(function (kid, i) {
+      const b = document.createElement("button");
+      const name = kid.querySelector(".bc-name");
+      b.type = "button"; b.className = "cf-dot";
+      b.setAttribute("aria-label", name ? name.textContent.trim() : String(i + 1));
+      b.addEventListener("click", function () { startAuto(); go(i); });
+      if (dotsBox) dotsBox.appendChild(b);
+      return b;
+    });
+
+    function fitHeight() {
+      if (!mq.matches) return;
+      kids.forEach(function (k) { k.style.height = ""; });
+      let h = 0;
+      kids.forEach(function (k) { h = Math.max(h, k.offsetHeight); });
+      if (!h) return;
+      kids.forEach(function (k) { k.style.height = h + "px"; });
+      el.style.height = (h + 54) + "px"; /* top 34 + bottom room */
+    }
+    function clearAll() {
+      kids.forEach(function (k) {
+        k.style.transform = ""; k.style.opacity = ""; k.style.zIndex = "";
+        k.style.pointerEvents = ""; k.style.height = ""; k.style.transition = "";
+        k.classList.remove("cf-active");
+        k.removeAttribute("aria-hidden"); k.removeAttribute("tabindex"); k.removeAttribute("draggable");
+      });
+      el.style.height = "";
+      dots.forEach(function (d) { d.classList.remove("cf-on"); d.removeAttribute("aria-current"); });
+    }
+    function layout() {
+      if (!el.isConnected) return;
+      if (!mq.matches) { clearAll(); return; }
+      const step = Math.min(150, el.clientWidth * 0.28);
+      kids.forEach(function (kid, k) {
+        let o = ((k - cur) % n + n) % n;
+        if (o > n / 2) o -= n;
+        const a = Math.abs(o);
+        const turn = o === 0 ? 0 : (o > 0 ? -ANGLE : ANGLE);
+        kid.style.transform = "translateX(" + (o * step) + "px) translateZ(" + (-a * DEPTH) + "px) rotateY(" + turn + "deg)";
+        kid.style.opacity = a > SHOW ? "0" : String(1 - a * 0.50);
+        kid.style.zIndex = String(10 - a);
+        kid.style.pointerEvents = a > SHOW ? "none" : "auto";
+        kid.classList.toggle("cf-active", a === 0);
+        kid.setAttribute("aria-hidden", a === 0 ? "false" : "true");
+        if (a === 0) kid.removeAttribute("tabindex"); else kid.setAttribute("tabindex", "-1");
+      });
+      dots.forEach(function (d, k) {
+        d.classList.toggle("cf-on", k === cur);
+        if (k === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+    }
+    function go(i) { cur = ((i % n) + n) % n; layout(); }
+
+    /* Auto-slide: advance every 5s while idle on mobile; any pointer/key/
+       button/dot interaction restarts the 5s clock. Off for reduced motion. */
+    const reducedCf = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let autoTimer = null;
+    const stopAuto = function () { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } };
+    const startAuto = function () {
+      stopAuto();
+      if (reducedCf || !mq.matches) return;
+      autoTimer = setInterval(function () {
+        if (!el.isConnected || document.hidden || !mq.matches) return;
+        go(cur + 1);
+      }, 5000);
+    };
+
+    const prevBtn = controls ? controls.querySelector(".cf-prev") : null;
+    const nextBtn = controls ? controls.querySelector(".cf-next") : null;
+    const onPrev = function () { startAuto(); go(cur - 1); };
+    const onNext = function () { startAuto(); go(cur + 1); };
+    if (prevBtn) prevBtn.addEventListener("click", onPrev);
+    if (nextBtn) nextBtn.addEventListener("click", onNext);
+
+    const kidOf = function (e) {
+      const kid = e.target.closest ? e.target.closest(".batch-card") : null;
+      return kid ? kids.indexOf(kid) : -1;
+    };
+    const onClick = function (e) {
+      if (Date.now() < suppressUntil) { e.preventDefault(); suppressUntil = 0; return; }
+      if (!mq.matches) return;
+      const i = kidOf(e);
+      if (i > -1 && i !== cur) { e.preventDefault(); go(i); }
+    };
+    const onKeyDown = function (e) {
+      if (!mq.matches) return;
+      startAuto();
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+    };
+    const onPointerDown = function (e) { if (e.button === undefined || e.button === 0) startX = e.clientX; startAuto(); };
+    const onPointerUp = function (e) {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (dx < -40) { suppressUntil = Date.now() + 600; go(cur + 1); }
+      else if (dx > 40) { suppressUntil = Date.now() + 600; go(cur - 1); }
+    };
+    const onPointerCancel = function () { startX = null; };
+    const onResize = function () { fitHeight(); layout(); };
+    const onMq = function () { if (mq.matches) startAuto(); else stopAuto(); fitHeight(); layout(); };
+    el.addEventListener("click", onClick);
+    el.addEventListener("keydown", onKeyDown);
+    el.addEventListener("pointerdown", onPointerDown);
+    el.addEventListener("pointerup", onPointerUp);
+    el.addEventListener("pointercancel", onPointerCancel);
+    window.addEventListener("resize", onResize);
+    if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+
+    rec.cleanup = function () {
+      el.removeEventListener("click", onClick);
+      el.removeEventListener("keydown", onKeyDown);
+      el.removeEventListener("pointerdown", onPointerDown);
+      el.removeEventListener("pointerup", onPointerUp);
+      el.removeEventListener("pointercancel", onPointerCancel);
+      window.removeEventListener("resize", onResize);
+      if (mq.removeEventListener) mq.removeEventListener("change", onMq); else if (mq.removeListener) mq.removeListener(onMq);
+      if (prevBtn) prevBtn.removeEventListener("click", onPrev);
+      if (nextBtn) nextBtn.removeEventListener("click", onNext);
+      stopAuto();
+      clearAll();
+    };
+
+    kids.forEach(function (k) { k.style.transition = "none"; k.setAttribute("draggable", "false"); });
+    fitHeight();
+    layout();
+    startAuto();
+    requestAnimationFrame(function () {
+      if (el.isConnected) kids.forEach(function (k) { k.style.transition = ""; });
+    });
+  }
+  /* What students say card deck (phones): the reference deck slider
+     transplanted — the top card flies off on swipe/tap/Next/ArrowRight and
+     the cards behind move forward; Previous brings the last card back from
+     the left; it loops. layout() writes final transforms on state change
+     only. Adaptations for review cards: uniform height fitted in
+     fitHeight(), behind-cards get aria-hidden, count uses localized digits. */
+  function initDeck(el) {
+    const deck = el.querySelector(".deck");
+    if (!deck) return;
+    const cards = Array.prototype.slice.call(deck.children);
+    if (cards.length < 2) return;
+    const mq = window.matchMedia("(max-width:760px)");
+    const rec = { id: null, resume: null, fallback: null, cleanup: null, deckTimer: null };
+    App._sliders.push(rec);
+    const num = window.n_ || function (x) { return String(x); };
+    const controls = el.querySelector(".deck-controls");
+    const count = controls ? controls.querySelector(".deck-count") : null;
+    const VISIBLE = 3, OFFSET_Y = 16, SHRINK = 0.06, FLY_X = 300, TURN = 14, DURATION = 450;
+    let order = cards.slice();
+    let busy = false, startX = null;
+
+    function fitHeight() {
+      if (!mq.matches) return;
+      cards.forEach(function (c) { c.style.height = ""; });
+      let h = 0;
+      cards.forEach(function (c) { h = Math.max(h, c.offsetHeight); });
+      if (!h) return;
+      cards.forEach(function (c) { c.style.height = h + "px"; });
+      deck.style.height = (h + (VISIBLE - 1) * OFFSET_Y + 16) + "px";
+    }
+    function clearAll() {
+      clearTimeout(rec.deckTimer);
+      cards.forEach(function (c) {
+        c.style.transform = ""; c.style.opacity = ""; c.style.zIndex = "";
+        c.style.height = ""; c.style.transition = "";
+        c.removeAttribute("aria-hidden");
+      });
+      deck.style.height = "";
+      if (count) count.textContent = "";
+    }
+    function layout() {
+      if (!el.isConnected) return;
+      if (!mq.matches) { clearAll(); return; }
+      order.forEach(function (card, k) {
+        card.style.zIndex = String(10 - k);
+        if (k < VISIBLE) {
+          card.style.transform = "translateY(" + (k * OFFSET_Y) + "px) scale(" + (1 - k * SHRINK) + ")";
+          card.style.opacity = "1";
+        } else {
+          card.style.transform = "translateY(" + (VISIBLE * OFFSET_Y) + "px) scale(" + (1 - VISIBLE * SHRINK) + ")";
+          card.style.opacity = "0";
+        }
+        if (k >= VISIBLE) card.setAttribute("aria-hidden", "true"); else card.removeAttribute("aria-hidden");
+      });
+      if (count) count.textContent = num(cards.indexOf(order[0]) + 1) + " / " + num(cards.length);
+    }
+    function next() {
+      if (busy || !mq.matches) return;
+      busy = true;
+      const top = order.shift();
+      layout();                                   /* others move forward */
+      top.style.zIndex = "30";                    /* fly off above everything */
+      top.style.transform = "translateX(" + FLY_X + "px) rotate(" + TURN + "deg)";
+      top.style.opacity = "0";
+      rec.deckTimer = setTimeout(function () {
+        if (!el.isConnected) return;
+        top.style.transition = "none";            /* jump to the back without animating */
+        order.push(top);
+        layout();
+        void top.offsetWidth;                     /* force reflow */
+        top.style.transition = "";
+        busy = false;
+      }, DURATION);
+    }
+    function prev() {
+      if (busy || !mq.matches) return;
+      busy = true;
+      const back = order.pop();
+      back.style.transition = "none";             /* start off-screen on the left */
+      back.style.transform = "translateX(" + (-FLY_X) + "px) rotate(" + (-TURN) + "deg)";
+      back.style.opacity = "0";
+      order.unshift(back);
+      void back.offsetWidth;
+      back.style.transition = "";
+      layout();                                   /* fly in, others move back */
+      back.style.zIndex = "30";
+      rec.deckTimer = setTimeout(function () { if (el.isConnected) layout(); busy = false; }, DURATION);
+    }
+
+    /* Auto-slide: advance every 7s while idle on mobile; any pointer/key
+       interaction restarts the 7s clock. Off for reduced motion / desktop. */
+    const reducedDeck = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let autoTimer = null;
+    const stopAuto = function () { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } };
+    const startAuto = function () {
+      stopAuto();
+      if (reducedDeck || !mq.matches) return;
+      autoTimer = setInterval(function () {
+        if (!el.isConnected || document.hidden || !mq.matches || busy) return;
+        next();
+      }, 7000);
+    };
+    const onPointerDown = function (e) { if (e.button === undefined || e.button === 0) startX = e.clientX; startAuto(); };
+    const onPointerUp = function (e) {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (!mq.matches) return;
+      if (dx > 40) prev();                        /* swipe right: previous */
+      else next();                                /* swipe left or tap: next */
+    };
+    const onPointerCancel = function () { startX = null; };
+    const onKeyDown = function (e) {
+      if (!mq.matches) return;
+      startAuto();
+      if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+    };
+    const onResize = function () { fitHeight(); if (!busy) layout(); };
+    const onMq = function () { if (mq.matches) startAuto(); else stopAuto(); fitHeight(); layout(); };
+    deck.addEventListener("pointerdown", onPointerDown);
+    deck.addEventListener("pointerup", onPointerUp);
+    deck.addEventListener("pointercancel", onPointerCancel);
+    deck.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+
+    rec.cleanup = function () {
+      deck.removeEventListener("pointerdown", onPointerDown);
+      deck.removeEventListener("pointerup", onPointerUp);
+      deck.removeEventListener("pointercancel", onPointerCancel);
+      deck.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+      if (mq.removeEventListener) mq.removeEventListener("change", onMq); else if (mq.removeListener) mq.removeListener(onMq);
+      stopAuto();
+      clearAll();
+    };
+
+    cards.forEach(function (c) { c.style.transition = "none"; });
+    fitHeight();
+    layout();
+    startAuto();
+    requestAnimationFrame(function () {
+      if (el.isConnected) cards.forEach(function (c) { c.style.transition = ""; });
+    });
+  }
   App.stopSliders = function () {
-    (App._sliders || []).forEach(function (s) { clearInterval(s.id); clearTimeout(s.resume); clearTimeout(s.fallback); });
+    (App._sliders || []).forEach(function (s) { clearInterval(s.id); clearTimeout(s.resume); clearTimeout(s.fallback); if (s.cleanup) s.cleanup(); });
     App._sliders = [];
   };
   App.startSliders = function () {
     App.stopSliders();
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const cfMQ = window.matchMedia("(max-width:760px)");
+    document.querySelectorAll(".course-slider.coverflow").forEach(function (el) { initCoverflow(el, reduced); }); /* active ≤760px; mq listener toggles */
+    document.querySelectorAll(".review-slider.deck-slider").forEach(function (el) { initDeck(el); }); /* active ≤760px; mq listener toggles */
+    if (reduced) return;
     document.querySelectorAll(".course-slider, .review-slider, .crs-slider, .shelf-track").forEach(function (el) {
       const isSlider = function () { return el.scrollWidth > el.clientWidth + 4; };
       if (!isSlider()) return;                       /* desktop grid — not a slider */
+      if (el.classList.contains("coverflow")) return; /* handled by initCoverflow */
+      if (el.classList.contains("deck-slider") && cfMQ.matches) return; /* handled by initDeck */
       const rec = { id: null, resume: null, fallback: null };
       App._sliders.push(rec);
       const run = function () {
@@ -967,7 +1271,10 @@
       '<nav class="pub-nav">' + links.map(([key, label]) => '<a href="#/' + key + '"' +
         (active === key ? ' aria-current="page"' : '') + '>' + t(label) + '</a>').join("") + '</nav>' +
       '<div class="row pub-head-actions">' +
-      langSwitch("pub-lang") +
+      (authed
+        ? '<button class="btn btn-primary btn-sm pub-get-started" onclick="App.go(\'dashboard\')">' + t("nav.dashboard") + '</button>'
+        : '<button class="btn btn-primary btn-sm pub-get-started" onclick="App.go(\'signup\')">' + t("w.getStarted") + '</button>') +
+      '<button class="btn-icon pub-lang" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang()==='bn'?'EN':'বাং') + '</span></button>' +
       '<button class="btn-icon pub-theme" onclick="App.toggleTheme()" title="' + t("x.theme") + '" aria-label="' + t("x.theme") + '">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
       (authed
         ? '<div class="relative"><button class="avatar-btn" onclick="App.toggleDD(event)" aria-label="' + t("nav.dashboard") + '">' + u.name[0] + '</button>' +
@@ -1109,7 +1416,7 @@
       '<div class="row auth-bar">' +
       '<a class="brand" style="display:flex;align-items:center;gap:10px;cursor:pointer" href="#/home">' + brand(true) + '</a>' +
       '<div class="row" style="gap:8px">' +
-      '<button class="btn-icon" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')">' + ic("translate") + '</button>' +
+      '<button class="btn-icon" title="' + t("x.language") + '" onclick="App.setLang(I18N.getLang()===\'bn\'?\'en\':\'bn\')" aria-label="' + t("x.language") + '">' + ic("translate") + '<span class="lang-badge">' + (I18N.getLang()==='bn'?'EN':'বাং') + '</span></button>' +
       '<button class="btn-icon" title="' + t("x.theme") + '" onclick="App.toggleTheme()">' + ic(App.state.theme === "dark" ? "sun" : "moon") + '</button>' +
       '</div></div>' +
       '<div class="grow auth-body">' +

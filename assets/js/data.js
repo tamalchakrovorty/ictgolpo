@@ -47,13 +47,33 @@
       { id: "c2", title: "HSC ICT — Crash Batch", code: "HSC-CRASH", level: "HSC", price: 990, duration: "6 weeks",
         instructor: "Sharmeen Akter", language: "Bangla", status: "published", rating: 4.6, students: 138,
         tagline: "পরীক্ষার আগে দ্রুত রিভিশন।",
-        description: "Fast-track revision batch focusing on high-weight chapters, past-board questions and exam technique." }
+        description: "Fast-track revision batch focusing on high-weight chapters, past-board questions and exam technique." },
+      { id: "c3", title: "HSC ICT — English Medium", code: "HSC-ICT-EN", level: "HSC", price: 1290, duration: "3 months", banner: "english",
+        instructor: "Sharmeen Akter", language: "English", status: "published", rating: 4.7, students: 186,
+        tagline: "ইংরেজিতে এইচএসসি আইসিটির সম্পূর্ণ সিলেবাস — নোট, পরীক্ষা ও সাপোর্ট。",
+        description: "A three-month English-medium program covering the full HSC ICT syllabus, with recorded lessons, English notes, weekly exams and live doubt classes." },
+      { id: "c4", title: "SSC ICT — Complete Course", code: "SSC-ICT", level: "SSC", price: 790, duration: "2 months", banner: "ssc",
+        instructor: "Sharmeen Akter", language: "Bangla", status: "published", rating: 4.9, students: 524,
+        tagline: "এসএসসি আইসিটি সহজ করে — অধ্যায়ভিত্তিক ক্লাস, নোট ও এমসিকিউ অনুশীলন。",
+        description: "A two-month foundation course covering the SSC ICT syllabus chapter by chapter with recorded lessons, notes and MCQ practice." },
+      { id: "c5", title: "Programming with C — HSC", code: "HSC-PROG", level: "HSC", price: 1190, duration: "8 weeks", banner: "programming",
+        instructor: "Sharmeen Akter", language: "Bangla + English", status: "published", rating: 4.8, students: 243,
+        tagline: "শূন্য থেকে সি প্রোগ্রামিং — বোর্ড স্টাইলের সমস্যা সমাধানসহ。",
+        description: "An eight-week programming course that builds C skills from basics to board-style problem solving, flowcharts and code traces." },
+      { id: "c6", title: "Admission ICT — Crash Preparation", code: "ADM-ICT", level: "Admission", price: 690, duration: "4 weeks", banner: "target",
+        instructor: "Sharmeen Akter", language: "Bangla", status: "published", rating: 4.5, students: 97,
+        tagline: "ভর্তি পরীক্ষার আইসিটি প্রশ্নের জন্য দ্রুত এমসিকিউ প্রস্তুতি。",
+        description: "A four-week crash course focused on admission-test ICT MCQs: number systems, logic gates, HTML and databases with timed practice." }
     ],
 
     batches: [
       { id: "b1", courseId: "c1", name: "Batch 2026–27 · Morning", start: "2026-12-01", end: "2027-02-28", seats: 150, enrolled: 132, price: 1490, status: "open" },
       { id: "b2", courseId: "c1", name: "Batch 2026–27 · Evening", start: "2026-12-15", end: "2027-03-14", seats: 150, enrolled: 144, price: 1490, status: "open" },
-      { id: "b3", courseId: "c2", name: "Crash · Nov 2026", start: "2026-11-25", end: "2027-01-06", seats: 200, enrolled: 138, price: 990, status: "running" }
+      { id: "b3", courseId: "c2", name: "Crash · Nov 2026", start: "2026-11-25", end: "2027-01-06", seats: 200, enrolled: 138, price: 990, status: "running" },
+      { id: "b4", courseId: "c3", name: "HSC ICT · English Medium", start: "2027-01-01", end: "2027-03-31", seats: 120, enrolled: 84, price: 1290, status: "open" },
+      { id: "b5", courseId: "c4", name: "SSC ICT · Complete Course", start: "2027-01-05", end: "2027-03-04", seats: 160, enrolled: 128, price: 790, status: "open" },
+      { id: "b6", courseId: "c5", name: "HSC · Programming with C", start: "2027-01-08", end: "2027-03-04", seats: 100, enrolled: 92, price: 1190, status: "open" },
+      { id: "b7", courseId: "c6", name: "Admission ICT · Crash Batch", start: "2027-01-15", end: "2027-02-11", seats: 150, enrolled: 63, price: 690, status: "open" }
     ],
 
     chapters: [
@@ -62,7 +82,18 @@
       { id: "ch3", courseId: "c1", n: 3, title: "Number System & Digital Devices", lessons: 9, status: "published" },
       { id: "ch4", courseId: "c1", n: 4, title: "Web Design and HTML", lessons: 8, status: "published" },
       { id: "ch5", courseId: "c1", n: 5, title: "Programming Language", lessons: 10, status: "draft" },
-      { id: "ch6", courseId: "c1", n: 6, title: "Database Management", lessons: 8, status: "draft" }
+      { id: "ch6", courseId: "c1", n: 6, title: "Database Management", lessons: 8, status: "draft" },
+      { id: "ch7", courseId: "c3", n: 1, title: "Information and Communication Technology", lessons: 6, status: "published" },
+      { id: "ch8", courseId: "c3", n: 2, title: "Number Systems and Logic Gates", lessons: 8, status: "published" },
+      { id: "ch9", courseId: "c3", n: 3, title: "Introduction to Programming", lessons: 7, status: "published" },
+      { id: "ch10", courseId: "c4", n: 1, title: "Information and Communication Technology", lessons: 5, status: "published" },
+      { id: "ch11", courseId: "c4", n: 2, title: "Computer Hardware and Software", lessons: 6, status: "published" },
+      { id: "ch12", courseId: "c4", n: 3, title: "Programming and Problem Solving", lessons: 6, status: "published" },
+      { id: "ch13", courseId: "c5", n: 1, title: "Getting Started with C", lessons: 6, status: "published" },
+      { id: "ch14", courseId: "c5", n: 2, title: "Loops and Logic Building", lessons: 7, status: "published" },
+      { id: "ch15", courseId: "c5", n: 3, title: "Functions and Problem Solving", lessons: 7, status: "published" },
+      { id: "ch16", courseId: "c6", n: 1, title: "MCQ Fast Revision: Number Systems", lessons: 4, status: "published" },
+      { id: "ch17", courseId: "c6", n: 2, title: "MCQ Fast Revision: HTML and Database", lessons: 4, status: "published" }
     ],
 
     lessons: [

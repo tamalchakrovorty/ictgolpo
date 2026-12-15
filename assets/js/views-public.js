@@ -5,22 +5,28 @@
   const V = App.Views, t = k => window.t(k), ic = App.icon;
   const num = window.n_;
 
-  function courseBanner(c, batchId, heading = false) {
+  const COURSE_BANNERS = {
+    morning: "assets/img/courses/morning.svg", evening: "assets/img/courses/evening.svg",
+    crash: "assets/img/courses/crash.svg", english: "assets/img/courses/english.svg",
+    ssc: "assets/img/courses/ssc.svg", programming: "assets/img/courses/programming.svg",
+    target: "assets/img/courses/target.svg"
+  };
+  function courseBanner(c, batchId) {
     const evening = c.id !== "c2" && batchId === "b2";
-    const banner = c.id === "c2" ? "assets/img/courses/crash.svg" :
-      evening ? "assets/img/courses/evening.svg" : "assets/img/courses/morning.svg";
-    return '<div class="bc-cover' + (evening ? " evening" : c.id === "c2" ? " crash" : "") + '">' +
+    const key = c.banner || (c.id === "c2" ? "crash" : evening ? "evening" : "morning");
+    const banner = COURSE_BANNERS[key] || COURSE_BANNERS.morning;
+    const dark = key === "evening" || key === "programming";
+    return '<div class="bc-cover' + (dark ? " evening" : key === "crash" ? " crash" : "") + '">' +
       '<img src="' + banner + '" width="720" height="288" alt="">' +
-      '<div>' + (heading ? '<small>' + courseText(c.code) + '</small><h1>' + courseTitle(c) + '</h1>' :
-        '<b>' + courseText(c.code) + '</b><small>' + courseText(I18N.field(c, "duration")) + '</small>') + '</div></div>';
+      '<div><b>' + courseText(c.code) + '</b><small>' + courseText(I18N.field(c, "duration")) + '</small></div></div>';
   }
 
   function courseCard(c) {
-    return '<a class="card course-card hover" href="#/course/' + c.id + '">' +
+    return '<a class="card course-card" href="#/course/' + c.id + '">' +
       courseBanner(c) + '<div class="catalog-body">' +
       '<h2>' + courseText(I18N.field(c)) + '</h2><p>' + courseText(I18N.field(c, "tagline")) + '</p>' +
       '<div class="catalog-stats"><span>' + ic("star") + num(c.rating) + ' ' + t("home.rating") + '</span>' +
-      '<span>' + ic("users") + num(c.students) + '+ ' + t("c.students") + '</span></div>' +
+      '<span>' + ic("graduation") + num(c.students) + '+ ' + t("c.students") + '</span></div>' +
       '<div class="bc-foot"><b class="bc-price">৳' + num(c.price) + '</b>' +
       '<span class="bc-view">' + t("pub.viewCourse") + ic("arrowRight") + '</span></div></div></a>';
   }
@@ -76,12 +82,11 @@
     const enCourse = App.course(enBatch.courseId) || DB.courses[0];
     const chapters = App.chaptersOf(enCourse.id).length;
     const enrolling = enBatch.status === "open" && enBatch.enrolled < enBatch.seats && !countdownLeft(en.closesAt).closed;
-    const cta = t(enrolling ? "home.cta" : "pub.viewCourse");
     const left = Math.max(0, enBatch.seats - enBatch.enrolled);
     const pct = Math.round(enBatch.enrolled / Math.max(1, enBatch.seats) * 100);
     const reviews = DB.reviews.filter(r => r.approved).map(r =>
       '<div class="review"><div class="stars">' + "★".repeat(r.rating) + "☆".repeat(5 - r.rating) + '</div>' +
-      '<p class="mt-s" style="color:var(--ink-2)">“' + I18N.field(r, "text") + '”</p><b class="small">— ' + r.student + '</b></div>').join("");
+      '<p class="mt-s">“' + I18N.field(r, "text") + '”</p><b class="small">— ' + r.student + '</b></div>').join("");
     return '<div class="pub-wrap home-page">' +
 
       /* hero — copy, illustration and desktop enrollment card */
@@ -89,8 +94,11 @@
       '<div class="hero-copy">' +
       '<span class="badge batch-status">' + I18N.field(enBatch, "name") + (enrolling ? " · " + t("st.open") : "") + '</span>' +
       '<h1>' + t("home.hero.t") + '</h1><p>' + t("home.hero.s") + '</p>' +
+      '<div class="hero-cta-row">' +
+      '<button class="btn hero-preview" onclick="App.go(\'preview/' + enBatch.courseId + '\')">' + ic("play") + t("c.preview") + '</button>' +
+      '<button class="btn hero-courses" onclick="App.go(\'courses\')">' + t("home.explore") + ' ' + ic("arrowRight") + '</button></div>' +
       (enrolling ? heroCountdown(en) : "") +
-      '<div class="row wrap mt-l hero-mobile-actions"><button class="btn btn-lg btn-primary" onclick="App.go(\'course/' + enBatch.courseId + '\')">' + cta + ' ' + ic("arrowRight") + '</button>' +
+      '<div class="row wrap mt-l hero-mobile-actions"><button class="btn btn-lg btn-primary" onclick="App.go(\'courses\')">' + t("home.explore") + ' ' + ic("arrowRight") + '</button>' +
       '<div class="hero-chip" aria-hidden="true">' + ic("star") + '<b>' + num(enCourse.rating) + '</b>' +
       '<small>' + num(enCourse.students) + '+ ' + t("c.students") + '</small></div>' +
       '</div>' +
@@ -106,12 +114,12 @@
       '<div class="ec-bar" aria-hidden="true"><i style="width:' + Math.min(100, pct) + '%"></i></div>' +
       '<div class="ec-bar-foot"><span>' + num(enBatch.enrolled) + '/' + num(enBatch.seats) + ' ' + t("c.seatsFilled") + '</span>' +
       '<span class="ec-left">' + num(left) + ' ' + t("b.seatsLeft") + '</span></div>' +
-      '<button class="btn btn-primary btn-block mt" onclick="App.go(\'course/' + enBatch.courseId + '\')">' + cta + ' ' + ic("arrowRight") + '</button>' +
+      '<button class="btn btn-primary btn-block mt" onclick="App.go(\'course/' + enBatch.courseId + '\')">' + t("home.cta") + ' ' + ic("arrowRight") + '</button>' +
       '<button class="btn btn-ghost btn-block mt-s" onclick="App.go(\'preview/' + enBatch.courseId + '\')">' + t("c.preview") + ' ' + ic("play") + '</button>' +
       '</div></aside>' +
       '</section>' +
 
-      /* trust strip (desktop only) */
+      /* Statistics overlap the lower edge of the hero. */
       '<div class="hero-trust">' +
       trust("students", num(enCourse.students) + '+', t("c.students")) +
       trust("rating", num(enCourse.rating), t("home.rating")) +
@@ -119,28 +127,34 @@
       trust("language", I18N.field(enCourse, "language"), t("c.language")) +
       '</div>' +
 
-      '<div class="section-head"><h2>' + t("home.why") + '</h2></div>' +
+      '<div class="section-head why-heading"><h2>' + t("home.why") + '</h2></div>' +
       '<div class="why-card">' +
       benefitList().map(([art,label]) => why(art,label)).join("") +
       '</div>' +
 
       '<div class="section-head"><h2>' + t("home.featured") + '</h2><button class="link" onclick="App.go(\'courses\')">' + t("a.viewAll") + ' →</button></div>' +
-      '<div class="course-slider">' + DB.batches.map(batchCard).join("") + '</div>' +
+      '<div class="course-slider coverflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="' + t("home.featured") + '">' +
+      '<div class="cf-track">' + DB.batches.map(batchCard).join("") + '</div></div>' +
+      '<div class="coverflow-controls"><button type="button" class="cf-arrow cf-prev" aria-label="' + t("a.back") + '">' + ic("arrowLeft") + '</button>' +
+      '<div class="cf-dots coverflow-dots"></div>' +
+      '<button type="button" class="cf-arrow cf-next" aria-label="' + t("a.next") + '">' + ic("arrowRight") + '</button></div>' +
 
       '<div class="section-head"><h2>' + t("home.reviews") + '</h2></div>' +
-      '<div class="review-slider" role="region" tabindex="0" aria-label="' + t("home.reviews") + '">' +
+      '<div class="review-slider deck-slider">' +
       '<div class="review-sum"><div class="rs-avg">' + num(enCourse.rating) + '</div>' +
       '<div class="stars">' + "★".repeat(Math.round(enCourse.rating)) + '</div>' +
       '<div class="rs-count">' + num(enCourse.students) + '+ ' + t("c.students") + '</div>' +
       '<div class="rs-note">' + t("home.basedOn") + '</div></div>' +
-      reviews + '</div>' +
+      '<div class="deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="' + t("home.reviews") + '">' + reviews + '</div>' +
+      '<div class="deck-controls"><span class="deck-count" aria-live="polite"></span></div>' +
+      '</div>' +
 
       '<div class="spacer" style="height:32px"></div></div>';
     function why(art, ttl) {
-      return '<div class="why-cell"><span class="tile sm">' + App.art(art) + '</span><b>' + ttl + '</b></div>';
+      return '<div class="why-cell">' + App.art(art) + '<b>' + ttl + '</b></div>';
     }
     function trust(i, v, k) {
-      return '<div class="ht-cell"><span class="tile sm">' + App.art(i) + '</span>' +
+      return '<div class="ht-cell">' + App.art(i) +
         '<div class="ht-txt"><b>' + v + '</b><small>' + k + '</small></div></div>';
     }
   };
@@ -195,27 +209,28 @@
     const left = batches.reduce((count,b)=>count+seats(b),0);
     const dates = iso => new Date(iso+"T00:00:00").toLocaleDateString(I18N.getLang()==="bn"?"bn-BD":"en-GB",{day:"numeric",month:"short",year:"numeric"});
     const meta = (icon,value) => '<span>'+ic(icon)+courseText(value)+'</span>';
-    const time = String(c.duration).replace(/^(\d+) (months?|weeks?)$/,(_,n,unit)=>courseNumber(n)+" "+courseCopy(unit,unit.startsWith("month")?"মাস":"সপ্তাহ"));
-    const langs = c.language==="Bangla + English" ? courseCopy(c.language,"বাংলা ও ইংরেজি") : c.language==="Bangla" ? courseCopy(c.language,"বাংলা") : c.language;
+    const langs = I18N.field(c,"language");
     const seatLabel = courseNumber(left)+' '+t("b.seatsLeft");
     const progress = action.member ? '<div class="course-meter"><span>'+courseCopy("Course progress","কোর্সের অগ্রগতি")+'</span><b>'+courseNumber(action.progress)+'%</b><progress value="'+action.progress+'" max="100"></progress></div>' : "";
-    const controls = '<div class="course-controls"><div><small>'+ (action.member?t("cl.upNext"):action.pending?t("s.payments"):courseCopy("Course fee","কোর্স ফি"))+
-      '</small><b>'+courseText(action.title)+'</b>'+(!action.member&&!action.pending?'<small>'+seatLabel+'</small>':'')+'</div>'+courseActionButton(c,action)+'</div>';
     const sample = !action.member && !action.pending && c.id==="c1" ? '<a class="sample-link" href="'+courseHref("preview",c.id)+'">'+ic("book")+
-      courseCopy("Read a sample lesson","নমুনা লেসন পড়ুন")+'</a>' : "";
-    const cover = '<article class="course-hero">'+courseBanner(c,null,true)+'<div class="jacket-meta">'+meta("user",c.instructor)+meta("clock",time)+meta("globe",langs)+meta("star",courseNumber(c.rating))+
-      meta("users",courseNumber(c.students)+' '+t("c.students"))+'</div>'+progress+'</article>';
-    const tabs = [["syllabus",t("c.syllabus")],["details",courseCopy("Details","বিস্তারিত")],["reviews",t("c.reviews")]];
-    const tabbar = '<div class="course-switch" role="tablist" aria-label="'+courseCopy("Course sections","কোর্সের বিভাগ")+'">'+tabs.map(([id,title],i)=>
+      t("c.preview")+'</a>' : "";
+    const controls = '<div class="course-controls"><div class="course-summary"><small>'+ (action.member?t("cl.upNext"):action.pending?t("s.payments"):courseCopy("Course fee","কোর্স ফি"))+
+      '</small><b>'+courseText(action.title)+'</b>'+(!action.member&&!action.pending?'<small class="seat-count">'+seatLabel+'</small>':'')+'</div>'+
+      '<div class="course-actions">'+courseActionButton(c,action)+sample+'</div></div>';
+    const cover = '<article class="course-hero card">'+courseBanner(c)+'<div class="course-heading"><h1>'+courseTitle(c)+'</h1>'+
+      '<div class="jacket-meta">'+meta("user",c.instructor)+meta("globe",langs)+meta("star",courseNumber(c.rating))+
+      meta("graduation",courseNumber(c.students)+' '+t("c.students"))+'</div>'+progress+'</div></article>';
+    const tabs = [["syllabus",t("c.syllabus"),"courses"],["details",courseCopy("Details","বিস্তারিত"),"notesPractice"],["reviews",t("c.reviews"),"qa"]];
+    const tabbar = '<div class="course-switch" role="tablist" aria-label="'+courseCopy("Course sections","কোর্সের বিভাগ")+'">'+tabs.map(([id,title,art],i)=>
       '<button type="button" role="tab" id="ct-'+id+'" aria-controls="cp-'+id+'" aria-selected="'+(!i)+'" tabindex="'+(i?-1:0)+'" data-tab="'+id+
-      '" onclick="App.courseTab(this.dataset.tab)" onkeydown="App.courseTabKey(event)">'+title+'</button>').join("")+'</div>';
+      '" onclick="App.courseTab(this.dataset.tab)" onkeydown="App.courseTabKey(event)">'+App.art(art)+title+'</button>').join("")+'</div>';
     const panel = (id,body) => '<section class="course-pane" role="tabpanel" tabindex="0" id="cp-'+id+'" aria-labelledby="ct-'+id+'"'+(id==="syllabus"?"":" hidden")+'>'+body+'</section>';
-    const syllabus = '<h2>'+t("c.syllabus")+' <small>'+courseNumber(chapters.length)+' '+courseCopy("chapters","অধ্যায়")+'</small></h2><ol class="chapter-index">'+chapters.map((ch,i)=>{
+    const syllabus = '<details class="card syllabus-card"><summary><h2>'+t("c.syllabus")+' <small>'+courseNumber(chapters.length)+' '+courseCopy("chapters","অধ্যায়")+'</small>'+ic("chevronDown")+'</h2></summary><ol class="chapter-index">'+chapters.map((ch,i)=>{
       const ready = action.member && ch.status==="published" && App.cl.chOpen(ch);
       const contents='<span class="chapter-index-no">'+courseNumber(i+1)+'</span><div><b>'+courseText(I18N.field(ch))+'</b><small>'+courseNumber(ch.lessons)+' '+t("s.lessons")+'</small></div>'+
         (ch.status!=="published"?'<span class="badge gray">'+t("c.comingSoon")+'</span>':ready?ic("chevronRight"):'');
       return '<li>'+(ready?'<a href="'+courseHref("chapter",ch.id)+'">'+contents+'</a>':'<div>'+contents+'</div>')+'</li>';
-    }).join("")+'</ol>';
+    }).join("")+'</ol></details>';
     const includes=[["recordedLesson",t("home.w1")],["notesPractice",courseCopy("Topic notes & PDFs","বিষয়ভিত্তিক নোট ও পিডিএফ")],["weeklyExam",t("home.w3")],
       ["exams",courseCopy("CQ evaluation","সৃজনশীল প্রশ্নের মূল্যায়ন")],["liveClass",t("home.w4")],["qa",t("bn.qa")]];
     const batchList = batches.map(b => {
@@ -228,19 +243,19 @@
         (b.seats > 0 ? '<progress aria-hidden="true" max="' + b.seats + '" value="' + b.enrolled + '"></progress>' : '') + '</li>';
     }).join("");
     const schedule = '<h2>' + courseCopy("Batches","ব্যাচসমূহ") + '</h2>' +
-      (batchList ? '<ul class="batch-index">' + batchList + '</ul>' :
+      (batchList ? '<ul class="batch-index card">' + batchList + '</ul>' :
         '<p>' + courseCopy("No active batches.","এখন কোনো ব্যাচ চালু নেই।") + '</p>');
-    const details = '<div class="course-overview"><h2>' + t("c.about") + '</h2>' +
+    const details = '<div class="course-overview card"><h2>' + t("c.about") + '</h2>' +
       '<p>' + courseText(I18N.field(c, "description")) + '</p>' +
       '<h2>' + t("c.included") + '</h2><ul class="includes-grid">' +
       includes.map(([art,label]) => '<li>' + App.art(art) + courseText(label) + '</li>').join("") +
       '</ul></div><div class="course-schedule' + (action.member ? '' : ' in-aside') + '">' + schedule + '</div>';
     const reviews=DB.reviews.filter(r=>r.approved&&(!r.courseId||r.courseId===c.id));
-    const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote>'+courseText(I18N.field(r, "text"))+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
+    const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback card"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote>'+courseText(I18N.field(r, "text"))+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
       (!reviews.length?'<p>'+courseCopy("No reviews yet.","এখনও কোনো রিভিউ নেই।")+'</p>':'');
     return '<div class="pub-wrap course-sheet has-cta"><a class="course-back" href="'+(action.member?'#/my-courses':'#/courses')+'">'+ic("arrowLeft")+' '+(action.member?t("s.myCourses"):t("nav.courses"))+
-      '</a><div class="course-columns"><div>'+cover+'<div class="mobile-purchase">'+controls+sample+'</div><div class="course-sections">'+tabbar+panel("syllabus",syllabus)+panel("details",details)+panel("reviews",feedback)+'</div></div>'+
-      '<aside class="course-aside">'+controls+sample+(!action.member?schedule:'')+'</aside></div>'+
+      '</a><div class="course-columns"><div>'+cover+'<div class="mobile-purchase">'+controls+'</div><div class="course-sections">'+tabbar+panel("syllabus",syllabus)+panel("details",details)+panel("reviews",feedback)+'</div></div>'+
+      '<aside class="course-aside">'+controls+(!action.member?schedule:'')+'</aside></div>'+
       '<div class="course-cta" id="course-cta"><div class="cc-info"><b>'+courseText(action.title)+'</b><span>'+(action.member?t("cl.upNext"):action.pending?t("s.payments"):seatLabel)+'</span></div>'+courseActionButton(c,action)+'</div></div>';
   };
   V.preview = function (p) {
@@ -274,14 +289,14 @@
   }
 
   V.contact = function () {
-    return '<div class="pub-wrap public-info info-page">' +
-      App.pageHead(t("nav.contact"), t("pub.reply")) +
-      '<div class="info-layout"><form class="info-panel contact-form" novalidate onsubmit="event.preventDefault(); App.pub.contact(this)">' +
-      '<div class="field"><label class="label" for="ct-name">' + t("pub.name") + '</label><input class="input" id="ct-name" name="sender" autocomplete="name" required></div>' +
-      '<div class="field"><label class="label" for="ct-email">' + t("pub.email") + '</label><input class="input" type="email" id="ct-email" name="email" autocomplete="email" dir="ltr"></div>' +
-      '<div class="field"><label class="label" for="ct-sub">' + t("pub.subject") + '</label><input class="input" id="ct-sub" name="subject"></div>' +
-      '<div class="field"><label class="label" for="ct-msg">' + t("pub.message") + '</label><textarea class="textarea" id="ct-msg" name="message" rows="4"></textarea></div>' +
-      '<button class="btn btn-primary" type="submit">' + t("a.submit") + ic("send") + '</button></form>' +
+    return '<div class="pub-wrap public-info info-page contact-page">' +
+      '<header class="contact-heading"><div><h1>' + t("nav.contact") + '</h1><p>' + t("pub.reply") + '</p></div>' + App.art("qa") + '</header>' +
+      '<div class="info-layout"><form class="info-panel card contact-form" novalidate onsubmit="event.preventDefault(); App.pub.contact(this)">' +
+      '<div><div class="field"><label class="label" for="ct-name">' + t("pub.name") + '</label><input class="input" id="ct-name" name="sender" autocomplete="name" required></div></div>' +
+      '<div><div class="field"><label class="label" for="ct-email">' + t("pub.email") + '</label><input class="input" type="email" id="ct-email" name="email" autocomplete="email" dir="ltr" required></div></div>' +
+      '<div class="field"><label class="label" for="ct-sub">' + t("pub.contactSubject") + '</label><input class="input" id="ct-sub" name="subject"></div>' +
+      '<div><div class="field"><label class="label" for="ct-msg">' + t("pub.message") + '</label><textarea class="textarea" id="ct-msg" name="message" rows="4" required></textarea></div></div>' +
+      '<button class="btn btn-primary" type="submit">' + t("pub.sendMessage") + ic("send") + '</button></form>' +
       supportPanel(false) + '</div></div>';
   };
 
@@ -357,6 +372,7 @@
       const { sender, email, subject, message } = form.elements;
       if (!sender.value.trim()) return App.fieldError("ct-name", "pub.enterName");
       if (!email.validity.valid) return App.fieldError("ct-email", "su.needEmail");
+      if (!message.value.trim()) return App.fieldError("ct-msg", "pub.enterMessage");
       DB.contacts.unshift({ id: "m" + Date.now(), name: sender.value.trim(), email: email.value.trim(), subject: subject.value.trim() || "General", message: message.value.trim(), time: "just now", status: "open" });
       App.toast(t("pub.sent"));
       App.go("home");
