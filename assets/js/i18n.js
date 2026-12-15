@@ -332,6 +332,11 @@
     "staff.lesson": "Lesson",
     "staff.forum": "Forum",
     "staff.minute": "min",
+    "study.progress": "{n}% completed",
+    "study.search": "Search questions or topics", "study.mixed": "{n} mixed questions", "study.completed": "Completed",
+    "study.topics": "Covered topics", "study.topicN": "{n} topics", "study.minutes": "{n} min",
+    "study.startsIn": "Starts in", "study.endsIn": "Closes in", "study.uD": "days", "study.uH": "hours", "study.uM": "mins", "study.uS": "secs",
+    "study.empty": "No saved questions yet", "study.none": "No matching questions", "study.switch": "Switch course",
     "pl.note": "Note:",
     "bn.lessons": "Lessons", "bn.notes": "Notes", "bn.batches": "Batches", "bn.support": "Support",
     "bn.payments": "Payments", "bn.users": "Users", "bn.staff": "Staff",
@@ -339,7 +344,7 @@
     "brand.name": "ICT GOLPO", "brand.short": "ICT GOLPO", "brand.tag": "Learn · Practice · Excel",
     "brand.mark1": "ICT", "brand.mark2": "GOLPO",
     /* public nav */
-    "nav.home": "Home", "nav.courses": "Courses", "nav.about": "About Us", "nav.contact": "Contact",
+    "nav.home": "Home", "nav.courses": "Courses", "nav.explore": "Explore courses", "nav.about": "About Us", "nav.contact": "Contact",
     "nav.faq": "Help / FAQ", "nav.login": "Log in", "nav.signup": "Sign up", "nav.forum": "Forum",
     "nav.dashboard": "Dashboard", "nav.logout": "Log out", "nav.profile": "Profile",
     /* common actions */
@@ -425,7 +430,7 @@
     /* misc content */
     "c.price": "Price", "c.duration": "Duration", "c.language": "Language", "c.batch": "Batch", "c.chapters": "Chapters", "c.instructor": "Instructor", "c.course": "Course",
     "c.enrollNow": "Enroll now", "c.preview": "Free preview", "c.included": "What's included", "c.syllabus": "Syllabus",
-    "c.students": "students", "c.about": "About this course", "c.reviews": "Student reviews",
+    "c.students": "students", "c.about": "About this course", "c.reviews": "Student reviews", "c.reviewsShort": "Reviews",
     "c.comingSoon": "Coming soon", "c.seatsFilled": "seats filled", "c.seatsLeft": "seats left",
     "c.seats": "Seat available",
     "e.included": "Included", "e.trx": "Transaction ID", "e.method": "Payment method",
@@ -689,7 +694,7 @@
     "xm.mark1": "mark", "xm.movedLast": "{n} places since last exam", "xm.sameRankLast": "Same rank as last exam",
     /* ---- Phase 2: weekly exams, Part 2 CQ, results, CQ result, evaluation ---- */
     "xm.sub": "Every Friday at 8 PM · MCQ first, then a written CQ", "xm.weekly": "Weekly exam", "xm.practiceRun": "Practice run",
-    "xm.next": "Next exam", "xm.openNow": "Open now", "xm.today": "Today", "xm.tomorrow": "Tomorrow", "xm.inDays": "In {n} days",
+    "xm.next": "Next exam", "xm.openNow": "Open now", "xm.today": "Today", "xm.tomorrow": "Tomorrow",
     "xm.when": "When", "xm.questions": "Questions", "xm.time": "Time", "xm.marks": "Marks", "xm.attempts": "Attempts", "xm.unlimited": "Unlimited",
     "xm.qMix": "{n} MCQ + {m} CQ", "xm.timeMix": "{n} + {m} min",
     "xm.covers": "Covers: {topics}.", "xm.window": "Opens at {from}, closes at {to}.",
@@ -697,7 +702,7 @@
     "xm.lockedSub": "Come back when the window opens. Until then you can try a practice run.", "xm.closedSub": "The exam window has ended. You can still do a practice run.",
     "xm.viewResult": "View result", "xm.resume": "Resume exam", "xm.practiceTry": "Try a practice run",
     "xm.practiceNote": "A practice run uses the same questions and timer, but it is not counted in your rank.",
-    "xm.rules": "Exam rules", "xm.r1": "One attempt. Your answers save as you go.", "xm.r2": "No negative marking.",
+    "xm.rules": "Exam rules", "xm.ruleN": "{n} rules", "xm.r1": "One attempt. Your answers save as you go.", "xm.r2": "No negative marking.",
     "xm.r3": "If your internet drops, reopen the exam. Your answers are kept and the timer keeps running.",
     "xm.r4": "After the MCQ part, write the CQ on paper and upload a photo of each page (up to 6).",
     "xm.r5": "Results and your batch rank come on Sunday.", "xm.rPractice": "Practice runs can be repeated and do not count toward your rank.",
@@ -1545,12 +1550,17 @@
     "staff.lesson": "পাঠ",
     "staff.forum": "ফোরাম",
     "staff.minute": "মিনিট",
+    "study.progress": "{n}% সম্পন্ন",
+    "study.search": "প্রশ্ন বা টপিক খুঁজুন", "study.mixed": "বিভিন্ন টপিকের {n}টি প্রশ্ন", "study.completed": "সম্পন্ন",
+    "study.topics": "পরীক্ষার বিষয়সমূহ", "study.topicN": "{n}টি বিষয়", "study.minutes": "{n} মিনিট",
+    "study.startsIn": "শুরু হবে", "study.endsIn": "শেষ হবে", "study.uD": "দিন", "study.uH": "ঘণ্টা", "study.uM": "মিনিট", "study.uS": "সেকেন্ড",
+    "study.empty": "এখনো কোনো প্রশ্ন সেভ করা হয়নি", "study.none": "কোনো প্রশ্ন মেলেনি", "study.switch": "কোর্স পরিবর্তন করুন",
     "pl.note": "মনে রাখুন:",
     "bn.lessons": "পাঠ", "bn.notes": "নোট", "bn.batches": "ব্যাচ", "bn.support": "সহায়তা",
     "bn.payments": "পেমেন্ট", "bn.users": "ব্যবহারকারী", "bn.staff": "কর্মী",
     "brand.name": "ICT GOLPO", "brand.short": "ICT GOLPO", "brand.tag": "শিখুন · অনুশীলন · সাফল্য",
     "brand.mark1": "ICT", "brand.mark2": "GOLPO",
-    "nav.home": "হোম", "nav.courses": "কোর্স", "nav.about": "আমাদের সম্পর্কে", "nav.contact": "যোগাযোগ",
+    "nav.home": "হোম", "nav.courses": "কোর্স", "nav.explore": "সব কোর্স দেখুন", "nav.about": "আমাদের সম্পর্কে", "nav.contact": "যোগাযোগ",
     "nav.faq": "সহায়তা / প্রশ্ন", "nav.login": "লগ ইন", "nav.signup": "রেজিস্টার", "nav.forum": "ফোরাম",
     "nav.dashboard": "ড্যাশবোর্ড", "nav.logout": "লগ আউট", "nav.profile": "প্রোফাইল",
     "a.save": "সংরক্ষণ", "a.cancel": "বাতিল", "a.confirm": "নিশ্চিত করুন", "a.submit": "জমা দিন", "a.back": "ফিরে যান",
@@ -1625,7 +1635,7 @@
     "rs.PUBLISHED": "ফলাফল প্রকাশিত", "rs.MCQ_GRADED": "MCQ মূল্যায়িত", "rs.NOT_STARTED": "শুরু হয়নি",
     "c.price": "মূল্য", "c.duration": "মেয়াদ", "c.language": "ভাষা", "c.batch": "ব্যাচ", "c.chapters": "অধ্যায়", "c.instructor": "প্রশিক্ষক", "c.course": "কোর্স",
     "c.enrollNow": "এখনই ভর্তি হন", "c.preview": "ফ্রি প্রিভিউ", "c.included": "যা যা পাবেন", "c.syllabus": "সিলেবাস",
-    "c.students": "শিক্ষার্থী", "c.about": "কোর্স সম্পর্কে", "c.reviews": "শিক্ষার্থী রিভিউ",
+    "c.students": "শিক্ষার্থী", "c.about": "কোর্স সম্পর্কে", "c.reviews": "শিক্ষার্থী রিভিউ", "c.reviewsShort": "রিভিউ",
     "c.comingSoon": "শীঘ্রই আসছে", "c.seatsFilled": "আসন পূর্ণ", "c.seatsLeft": "আসন বাকি",
     "c.seats": "আসন খালি",
     "e.included": "অন্তর্ভুক্ত", "e.trx": "ট্রানজেকশন আইডি", "e.method": "পেমেন্ট মাধ্যম",
@@ -1889,7 +1899,7 @@
     "xm.mark1": "নম্বর", "xm.movedLast": "গত পরীক্ষা থেকে {n} ধাপ", "xm.sameRankLast": "গত পরীক্ষার মতোই র‍্যাঙ্ক",
     /* ---- Phase 2: সাপ্তাহিক পরীক্ষা, পর্ব ২ সৃজনশীল, ফলাফল, মূল্যায়ন ---- */
     "xm.sub": "প্রতি শুক্রবার রাত ৮টায় · আগে MCQ, তারপর লিখিত সৃজনশীল", "xm.weekly": "সাপ্তাহিক পরীক্ষা", "xm.practiceRun": "অনুশীলন পরীক্ষা",
-    "xm.next": "পরের পরীক্ষা", "xm.openNow": "এখন খোলা", "xm.today": "আজ", "xm.tomorrow": "আগামীকাল", "xm.inDays": "{n} দিন পর",
+    "xm.next": "পরের পরীক্ষা", "xm.openNow": "এখন খোলা", "xm.today": "আজ", "xm.tomorrow": "আগামীকাল",
     "xm.when": "কখন", "xm.questions": "প্রশ্ন", "xm.time": "সময়", "xm.marks": "নম্বর", "xm.attempts": "চেষ্টা", "xm.unlimited": "সীমাহীন",
     "xm.qMix": "{n}টি MCQ + {m}টি সৃজনশীল", "xm.timeMix": "{n} + {m} মিনিট",
     "xm.covers": "বিষয়: {topics}।", "xm.window": "খুলবে {from}-এ, বন্ধ হবে {to}-এ।",
@@ -1897,7 +1907,7 @@
     "xm.lockedSub": "সময় হলে ফিরে আসুন। ততক্ষণ অনুশীলন পরীক্ষা দিতে পারেন।", "xm.closedSub": "পরীক্ষার সময় শেষ। অনুশীলন পরীক্ষা এখনও দেওয়া যাবে।",
     "xm.viewResult": "ফলাফল দেখুন", "xm.resume": "পরীক্ষা চালিয়ে যান", "xm.practiceTry": "অনুশীলন পরীক্ষা দিন",
     "xm.practiceNote": "প্রশ্ন ও সময় একই। অনুশীলনের নম্বর মেধাতালিকায় যোগ হয় না।",
-    "xm.rules": "পরীক্ষার নিয়ম", "xm.r1": "সুযোগ একবার। উত্তর স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।", "xm.r2": "ভুল উত্তরে নম্বর কাটা হয় না।",
+    "xm.rules": "পরীক্ষার নিয়ম", "xm.ruleN": "{n}টি নিয়ম", "xm.r1": "সুযোগ একবার। উত্তর স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।", "xm.r2": "ভুল উত্তরে নম্বর কাটা হয় না।",
     "xm.r3": "সংযোগ বিচ্ছিন্ন হলে পরীক্ষা আবার খুলুন। উত্তর সংরক্ষিত থাকবে, সময় থামবে না।",
     "xm.r4": "MCQ শেষে সৃজনশীল উত্তর খাতায় লিখুন। প্রতি পাতার ছবি আপলোড করুন (সর্বোচ্চ ৬টি)।",
     "xm.r5": "রবিবার ফলাফল ও ব্যাচের মেধাতালিকা প্রকাশ হবে।", "xm.rPractice": "অনুশীলন পরীক্ষা বারবার দেওয়া যায় এবং র‍্যাঙ্কে গণ্য হয় না।",
@@ -2729,8 +2739,9 @@
     });
   }
   /* Bangla is the default; an explicit choice from either toggle is remembered. */
+  const LANG_KEY = "lang-v2";
   let lang = "bn";
-  try { const saved = localStorage.getItem("lang"); if (saved === "en" || saved === "bn") lang = saved; } catch (e) {}
+  try { const saved = localStorage.getItem(LANG_KEY); if (saved === "en" || saved === "bn") lang = saved; } catch (e) {}
   if (typeof document !== "undefined") {
     document.documentElement.lang = lang;
     document.documentElement.setAttribute("data-lang", lang);
@@ -2740,7 +2751,7 @@
     lang = l === "bn" ? "bn" : "en";
     document.documentElement.lang = lang;
     document.documentElement.setAttribute("data-lang", lang);
-    try { localStorage.setItem("lang", lang); } catch (e) {}
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
   }
   function getLang() { return lang; }
   function t(key, fallback) {

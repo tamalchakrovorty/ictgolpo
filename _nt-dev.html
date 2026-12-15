@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>seed</title>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  try {
+    localStorage.setItem("ictgolpo.session", JSON.stringify(q.get("u") || "u1"));
+    if (q.get("lang")) localStorage.setItem("lang", q.get("lang"));
+    if (q.get("theme")) localStorage.setItem("ictgolpo.theme", JSON.stringify(q.get("theme")));
+    sessionStorage.setItem("ictgolpo.welcomed", JSON.stringify(true));
+  } catch (e) {}
+  if (q.get("m") === "1") {
+    document.addEventListener("DOMContentLoaded", function () {
+      document.body.style.margin = "0";
+      document.body.innerHTML = '<iframe id="f" style="width:100%;height:100vh;border:0"></iframe>' +
+        '<pre id="measure-out" style="display:none"></pre>';
+      document.getElementById("f").src = "/#/" + (q.get("v") || "notifications");
+      setTimeout(function () {
+      var out = [];
+      try {
+        var d = document.getElementById("f").contentDocument;
+        var rows = d.querySelectorAll(".nt-row");
+        out.push("rows=" + rows.length);
+        Array.prototype.forEach.call(rows, function (r, i) {
+          var dot = r.querySelector(".nt-udot");
+          var cs = dot ? getComputedStyle(dot) : null;
+          out.push("row" + i + " unread=" + r.classList.contains("unread") +
+            " titleW=" + Math.round(r.querySelector(".nt-t").getBoundingClientRect().width) +
+            " dot=" + (cs ? cs.display + " " + cs.width + " " + cs.height + " " + cs.backgroundColor + " pos=" + cs.position : "MISSING") +
+            " chevron=" + !!r.querySelector(":scope>svg"));
+        });
+        var bell = d.querySelector(".topbar .nt-dot") || d.querySelector(".nt-dot");
+        out.push("bellBadge=" + (bell ? (function (c) { return c.position + " " + c.minWidth + " " + c.height + " " + c.backgroundColor; })(getComputedStyle(bell)) : "none"));
+        out.push("sheet=" + !!d.querySelector(".nt-sheet") +
+          " labels=" + Array.prototype.map.call(d.querySelectorAll(".nt-label"), function (l) { return l.textContent; }).join("|"));
+        out.push("acts=" + d.querySelectorAll(".nt-act").length +
+          " sub=" + (d.querySelector(".page-sub") || {}).textContent);
+        out.push("scrollW=" + d.documentElement.scrollWidth + " clientW=" + d.documentElement.clientWidth);
+      } catch (e) { out.push("ERR " + e.message); }
+      document.getElementById("measure-out").textContent = out.join("\n");
+      }, 1500);
+    });
+  } else {
+    location.replace("/#/" + (q.get("v") || "notifications"));
+  }
+})();
+</script>

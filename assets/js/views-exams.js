@@ -64,49 +64,86 @@
   App.exams = { publish };
 
   /* ======================= weekly exams list ======================= */
-  V["weekly-exams"] = function () {
-    const head = '<div class="pl-center-head mc-band">' + App.pageHead(t("s.weekly"), t("xm.sub")) + '</div>';
-    const courses = App.myEnrollments().map(e => e.courseId);
-    const list = DB.exams.filter(e => e.kind === "weekly" && courses.indexOf(e.courseId) > -1);
-    if (!list.length) return '<div class="wk-page">' + head + '<div class="empty">' + ic("calendar") + '<h3>' + t(courses.length ? "xm.noneCourse" : "xm.enrollFirst") + '</h3>' +
-      '<p class="small">' + t(courses.length ? "xm.noneCourseSub" : "xm.enrollFirstSub") + '</p><div class="row wrap mt" style="justify-content:center;gap:10px">' +
-      (courses.length ? '<button class="btn btn-primary" onclick="App.go(\'demo-exams\')">' + t("s.demo") + '</button>'
-        : '<button class="btn btn-primary" onclick="App.go(\'courses\')">' + t("d.browseCourses") + '</button>') + '</div></div></div>';
-    const next = list.filter(e => D(e.windowTo) >= Date.now()).sort((a, b) => D(a.windowFrom) - D(b.windowFrom))[0];
-    const r = run();
-
-    let nextCard = "";
-    if (next) {
-      const w = examWindow(next), res = myResult(next.id, false), days = Math.ceil((w.from - Date.now()) / 864e5);
-      const topics = [...new Set(next.qids.map(q => Q(q).lessonId).filter(Boolean))].map(lessonTitle).join(", ");
-      const badge = w.open ? '<span class="badge red">● ' + t("xm.openNow") + ' · ' + fill(t("xm.closesAt"), { time: fmtTime(next.windowTo) }) + '</span>'
-        : '<span class="badge amber">' + (days <= 0 ? t("xm.today") : days === 1 ? t("xm.tomorrow") : fill(t("xm.inDays"), { n: days })) + '</span>';
-      let main;
-      if (res) main = '<button class="btn btn-primary" onclick="App.go(\'result/' + res.id + '\')">' + t("xm.viewResult") + ' ' + ic("arrowRight") + '</button>';
-      else if (r && r.examId === next.id && !r.practice) main = '<button class="btn btn-primary" onclick="App.go(\'exam/' + next.id + '\')">' + ic("refresh") + t("xm.resume") + '</button>';
-      else if (w.open) main = '<button class="btn btn-primary" onclick="App.go(\'exam/' + next.id + '\')">' + t("ex.start") + ' ' + ic("arrowRight") + '</button>';
-      else main = '<button class="btn btn-soft" aria-disabled="true" onclick="App.ex.locked(\'' + next.id + '\')">' +
-        ic("lock") + fill(t("xm.opensAt"), { day: fmtDay(next.windowFrom), time: fmtTime(next.windowFrom) }) + '</button>';
-      const locked = !res && !w.open && !(r && r.examId === next.id && !r.practice);
-      nextCard = '<div class="card p pad-l exam-overview wk-card"><div class="between"><div class="eyebrow">' + t("xm.next") + '</div>' + badge + '</div>' +
-        '<h2 class="mt-s">' + esc(I18N.field(next)) + '</h2>' +
-        '<p class="wk-next-meta">' + fmtDate(next.windowFrom) + ' · ' + fmtTime(next.windowFrom) + ' · ' +
-          fill(t("xm.qMix"), { n: next.qids.length, m: next.cqId ? 1 : 0 }) + ' · ' +
-          fill(t("xm.timeMix"), { n: next.mcqMins, m: next.cqMins || 0 }) + '</p>' +
-        '<p class="small mt-s">' + fill(t("xm.covers"), { topics }) + '</p>' +
-        '<div class="row wrap mt wk-actions' + (locked ? ' wk-locked' : '') + '">' + main +
-          (res ? '' : '<button class="btn ' + (locked ? 'btn-primary' : 'btn-outline') + '" onclick="App.go(\'exam/' + next.id + '/practice\')">' + t("xm.practiceTry") + '</button>') + '</div>' +
-        (!res && !w.open ? '<p class="tiny muted mt-s">' + t("xm.practiceNote") + '</p>' : '') + '</div>';
-    }
-    const rules = '<details class="card p pad-l wk-card wk-rules">' +
-      '<summary><span class="wk-rules-t" role="heading" aria-level="3">' + t("xm.rules") + '</span>' + ic("chevronRight") + '</summary>' +
-      '<div class="stack mt-s small">' +
-      ["xm.r1", "xm.r2", "xm.r3", "xm.r4", "xm.r5"].map(k => '<div class="row" style="align-items:flex-start"><span style="color:var(--green)">' + ic("check") + '</span><span>' + t(k) + '</span></div>').join("") + '</div></details>';
-
-    return '<div class="wk-page">' + head +
-      '<div class="wk-top">' + (nextCard || '<div class="card p pad-l wk-card">' + App.empty(t("xm.noNext")) + '</div>') + rules + '</div>' +
-      '</div>';
+  const pad2 = v => ("0" + v).slice(-2);
+  const countdown = ms => {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    return [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
   };
+  const TIMER_UNITS = ["uD", "uH", "uM", "uS"];
+
+  function scheduleCard(e) {
+    const w = examWindow(e), res = myResult(e.id, false), active = run(), resume = active?.examId === e.id;
+    const date = D(e.windowFrom), topics = [...new Set((e.qids || []).map(q => Q(q).lessonId).filter(Boolean))].map(lessonTitle);
+    const route = res ? "result/" + res.id : "exam/" + e.id;
+    const open = w.open && !w.after;
+    /* the countdown replaces the status text, so a card only gets the pill when there is no result badge */
+    const state = res ? "" : `<span class="badge ${w.after ? "gray" : open ? "green" : "amber"}">${t(w.after ? "xm.missed" : open ? "xm.openNow" : "st.upcoming")}</span>`;
+    /* a locked exam still shows its clock: the Start exam button stays disabled until the window opens */
+    const cells = countdown((open ? w.to : w.from) - Date.now());
+    const timer = res || w.after || (resume && w.before) ? "" :
+      `<div class="study-timer" id="until-${e.id}" data-until="${open ? w.to : w.from}" role="timer" aria-live="off">
+        <span class="study-timer-l">${t(open ? "study.endsIn" : "study.startsIn")}</span>
+        <span class="study-timer-cells">${TIMER_UNITS.map((k, i) =>
+          `<span class="study-timer-cell"><b>${num(pad2(cells[i]))}</b><small>${t("study." + k)}</small></span>`).join("")}</span>
+      </div>`;
+    const action = res || resume ? `<button class="btn btn-primary" onclick="App.go('${route}')">${t(res ? "xm.viewResult" : "xm.resume")}${ic("arrowRight")}</button>`
+      : w.after ? ""
+      : w.before ? `<button class="btn btn-outline" disabled>${ic("lock")}${t("ex.start")}</button>`
+      : `<button class="btn btn-primary" onclick="App.go('${route}')">${t("ex.start")}${ic("arrowRight")}</button>`;
+    const foot = res ? stateBadge(res) : timer;
+    return `<article class="study-exam">
+      <time class="study-date" datetime="${esc(e.windowFrom)}"><b>${date.toLocaleDateString(loc(), { month: "short" })}</b><strong>${num(date.getDate())}</strong><span>${date.toLocaleDateString(loc(), { weekday: "short" })}</span></time>
+      <div class="study-event"><p class="study-when">${state}<span>${fmtDay(e.windowFrom)} · ${fmtTime(e.windowFrom)} – ${fmtTime(e.windowTo)}</span></p>
+        <h2>${esc(I18N.field(e))}</h2>
+        <p class="study-meta">${ic("clock")}${fill(t("study.minutes"), { n: (e.mcqMins || 0) + (e.cqMins || 0) || e.duration })} ·
+          ${fill(t("xm.qMix"), { n: e.qids?.length || e.mcq || 0, m: e.cqId ? 1 : 0 })}</p></div>
+      ${topics.length ? `<details><summary><span class="study-icon">${ic("layers")}</span><span>${t("study.topics")}</span><small>${fill(t("study.topicN"), { n: topics.length })}</small>${ic("chevronRight")}</summary><p>${esc(topics.join(", "))}</p></details>` : ""}
+      ${foot || action ? `<footer>${foot}${action}</footer>` : ""}
+    </article>`;
+  }
+  V["weekly-exams"] = function (p = []) {
+    const cid = App.study.current(), head = App.study.head("s.weekly");
+    if (!cid) return head + App.study.empty();
+    const past = p[0] === "completed";
+    const tabs = App.study.tabs([["weekly-exams", "st.upcoming"], ["weekly-exams/completed", "study.completed"]],
+      past ? "weekly-exams/completed" : "weekly-exams");
+    const list = DB.exams.filter(e => e.kind === "weekly" && e.courseId === cid && e.status !== "draft")
+      .filter(e => past === (!!myResult(e.id, false) || (examWindow(e).after && run()?.examId !== e.id)))
+      .sort((a, b) => (past ? -1 : 1) * (D(a.windowFrom) - D(b.windowFrom)));
+    /* the rules panel is the same card as an exam: icon tile, title, count, chevron */
+    const ruleKeys = ["xm.r1", "xm.r2", "xm.r3", "xm.r4", "xm.r5"];
+    const rules = '<details class="card wk-rules">' +
+      '<summary><span class="wk-rules-h"><span class="study-icon">' + ic("shield") + '</span>' +
+      '<span class="wk-rules-t" role="heading" aria-level="3">' + t("xm.rules") +
+      ' <small>' + fill(t("xm.ruleN"), { n: ruleKeys.length }) + '</small></span></span>' + ic("chevronRight") + '</summary>' +
+      '<div class="stack">' +
+      ruleKeys.map(k => '<div class="row"><span>' + ic("check") + '</span><span>' + t(k) + '</span></div>').join("") + '</div></details>';
+
+    return `<div class="study-page study-schedule">${head}${tabs}
+      <div class="study-agenda"><div class="stack">${list.map(scheduleCard).join("") || App.empty(t(past ? "xm.noPast" : "xm.noNext"))}</div>${past ? "" : rules}</div></div>`;
+  };
+
+  let scheduleTimer;
+  App.afterRender(() => {
+    clearInterval(scheduleTimer);
+    const timers = document.querySelectorAll(".study-exam [data-until]");
+    if (!timers.length) return;
+    function tick() {
+      for (const el of timers) {
+        const left = Number(el.dataset.until) - Date.now();
+        if (left < 0) return App.render();
+        const cells = countdown(left), nodes = el.querySelectorAll(".study-timer-cell b");
+        cells.forEach((v, i) => {
+          if (!nodes[i]) return;
+          const txt = num(pad2(v));
+          if (nodes[i].textContent !== txt) nodes[i].textContent = txt;
+        });
+        el.classList.toggle("is-soon", left < 15 * 60000);
+      }
+    }
+    scheduleTimer = setInterval(tick, 1000);
+    tick();
+  });
 
   /* ======================= exam: intro, take, part 2 ======================= */
   V.exam = function (p) {

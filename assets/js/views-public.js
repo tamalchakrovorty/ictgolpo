@@ -21,14 +21,25 @@
       '<div><b>' + courseText(c.code) + '</b><small>' + courseText(I18N.field(c, "duration")) + '</small></div></div>';
   }
 
+  App.courseBanner = courseBanner;
   function courseCard(c) {
-    return '<a class="card course-card" href="#/course/' + c.id + '">' +
-      courseBanner(c) + '<div class="catalog-body">' +
+    /* a signed-in student may already own this course: show where they are and send them back in */
+    const enrolled = App.myEnrollments().some(e => e.courseId === c.id);
+    const pct = enrolled && App.cl ? App.cl.stats(c.id).pct : 0;
+    return '<a class="card course-card' + (enrolled ? ' is-enrolled' : '') + '" href="#/course/' + c.id + '">' +
+      courseBanner(c) + (enrolled ? '<span class="crs-mine crs-corner">' + ic("check") + t("cl.enrolledTag") + '</span>' : '') +
+      '<div class="catalog-body">' +
+      '<div class="course-kicker"><span>' + courseText(c.code || "") + '</span><i>·</i><span>' +
+      courseText(I18N.field(c, "duration")) + '</span></div>' +
       '<h2>' + courseText(I18N.field(c)) + '</h2><p>' + courseText(I18N.field(c, "tagline")) + '</p>' +
-      '<div class="catalog-stats"><span>' + ic("star") + num(c.rating) + ' ' + t("home.rating") + '</span>' +
-      '<span>' + ic("graduation") + num(c.students) + '+ ' + t("c.students") + '</span></div>' +
-      '<div class="bc-foot"><b class="bc-price">৳' + num(c.price) + '</b>' +
-      '<span class="bc-view">' + t("pub.viewCourse") + ic("arrowRight") + '</span></div></div></a>';
+      '<div class="catalog-stats">' +
+      (enrolled ? '<span class="crs-mine">' + ic("check") + t("cl.enrolledTag") + '</span>' : '') +
+      '<span>' + ic("star") + num(c.rating) + ' <i>' + t("home.rating") + '</i></span>' +
+      '<span>' + ic("graduation") + num(c.students) + '+ <i>' + t("c.students") + '</i></span></div>' +
+      '<div class="bc-foot">' + (enrolled
+        ? '<b class="bc-price">' + num(pct) + '%</b><span class="bc-view">' + t("d.continue") + ic("arrowRight") + '</span>'
+        : '<b class="bc-price">৳' + num(c.price) + '</b><span class="bc-view">' + t("pub.viewCourse") + ic("arrowRight") + '</span>') +
+      '</div></div></a>';
   }
 
   /* compact card for the home “Featured batches” section */
@@ -214,23 +225,27 @@
     const progress = action.member ? '<div class="course-meter"><span>'+courseCopy("Course progress","কোর্সের অগ্রগতি")+'</span><b>'+courseNumber(action.progress)+'%</b><progress value="'+action.progress+'" max="100"></progress></div>' : "";
     const sample = !action.member && !action.pending && c.id==="c1" ? '<a class="sample-link" href="'+courseHref("preview",c.id)+'">'+ic("book")+
       t("c.preview")+'</a>' : "";
-    const controls = '<div class="course-controls"><div class="course-summary"><small>'+ (action.member?t("cl.upNext"):action.pending?t("s.payments"):courseCopy("Course fee","কোর্স ফি"))+
+    const controls = '<div class="course-controls ' + (action.member ? 'is-member' : action.pending ? 'is-pending' : 'is-offer') + '"><div class="course-summary"><small>'+ (action.member?t("cl.upNext"):action.pending?t("s.payments"):courseCopy("Course fee","কোর্স ফি"))+
       '</small><b>'+courseText(action.title)+'</b>'+(!action.member&&!action.pending?'<small class="seat-count">'+seatLabel+'</small>':'')+'</div>'+
       '<div class="course-actions">'+courseActionButton(c,action)+sample+'</div></div>';
+    /* On phones the enrol/continue block is the footer of the course card itself, so the hero
+       and the action read as one object instead of two cards stacked on top of each other. */
     const cover = '<article class="course-hero card">'+courseBanner(c)+'<div class="course-heading"><h1>'+courseTitle(c)+'</h1>'+
       '<div class="jacket-meta">'+meta("user",c.instructor)+meta("globe",langs)+meta("star",courseNumber(c.rating))+
-      meta("graduation",courseNumber(c.students)+' '+t("c.students"))+'</div>'+progress+'</div></article>';
-    const tabs = [["syllabus",t("c.syllabus"),"courses"],["details",courseCopy("Details","বিস্তারিত"),"notesPractice"],["reviews",t("c.reviews"),"qa"]];
+      meta("graduation",courseNumber(c.students)+' '+t("c.students"))+'</div>'+progress+'</div>'+
+      '<div class="mobile-purchase">'+controls+'</div></article>';
+    const tabs = [["syllabus",t("c.syllabus"),"courses"],["details",courseCopy("Details","বিস্তারিত"),"notesPractice"],["reviews",t("c.reviewsShort"),"qa"]];
     const tabbar = '<div class="course-switch" role="tablist" aria-label="'+courseCopy("Course sections","কোর্সের বিভাগ")+'">'+tabs.map(([id,title,art],i)=>
       '<button type="button" role="tab" id="ct-'+id+'" aria-controls="cp-'+id+'" aria-selected="'+(!i)+'" tabindex="'+(i?-1:0)+'" data-tab="'+id+
       '" onclick="App.courseTab(this.dataset.tab)" onkeydown="App.courseTabKey(event)">'+App.art(art)+title+'</button>').join("")+'</div>';
     const panel = (id,body) => '<section class="course-pane" role="tabpanel" tabindex="0" id="cp-'+id+'" aria-labelledby="ct-'+id+'"'+(id==="syllabus"?"":" hidden")+'>'+body+'</section>';
-    const syllabus = '<details class="card syllabus-card"><summary><h2>'+t("c.syllabus")+' <small>'+courseNumber(chapters.length)+' '+courseCopy("chapters","অধ্যায়")+'</small>'+ic("chevronDown")+'</h2></summary><ol class="chapter-index">'+chapters.map((ch,i)=>{
+    /* The section tab already names the panel, so the syllabus is the chapter list itself. */
+    const syllabus = '<section class="card syllabus-card" aria-label="'+t("c.syllabus")+'"><ol class="chapter-index">'+chapters.map((ch,i)=>{
       const ready = action.member && ch.status==="published" && App.cl.chOpen(ch);
       const contents='<span class="chapter-index-no">'+courseNumber(i+1)+'</span><div><b>'+courseText(I18N.field(ch))+'</b><small>'+courseNumber(ch.lessons)+' '+t("s.lessons")+'</small></div>'+
         (ch.status!=="published"?'<span class="badge gray">'+t("c.comingSoon")+'</span>':ready?ic("chevronRight"):'');
       return '<li>'+(ready?'<a href="'+courseHref("chapter",ch.id)+'">'+contents+'</a>':'<div>'+contents+'</div>')+'</li>';
-    }).join("")+'</ol></details>';
+    }).join("")+'</ol></section>';
     const includes=[["recordedLesson",t("home.w1")],["notesPractice",courseCopy("Topic notes & PDFs","বিষয়ভিত্তিক নোট ও পিডিএফ")],["weeklyExam",t("home.w3")],
       ["exams",courseCopy("CQ evaluation","সৃজনশীল প্রশ্নের মূল্যায়ন")],["liveClass",t("home.w4")],["qa",t("bn.qa")]];
     const batchList = batches.map(b => {
@@ -254,7 +269,7 @@
     const feedback='<h2>'+t("c.reviews")+'</h2>'+reviews.map(r=>'<figure class="course-feedback card"><span aria-label="'+courseNumber(r.rating)+'/5">'+'★'.repeat(Math.min(5,Math.max(0,r.rating)))+'</span><blockquote>'+courseText(I18N.field(r, "text"))+'</blockquote><figcaption>'+courseText(r.student)+'</figcaption></figure>').join("")+
       (!reviews.length?'<p>'+courseCopy("No reviews yet.","এখনও কোনো রিভিউ নেই।")+'</p>':'');
     return '<div class="pub-wrap course-sheet has-cta"><a class="course-back" href="'+(action.member?'#/my-courses':'#/courses')+'">'+ic("arrowLeft")+' '+(action.member?t("s.myCourses"):t("nav.courses"))+
-      '</a><div class="course-columns"><div>'+cover+'<div class="mobile-purchase">'+controls+'</div><div class="course-sections">'+tabbar+panel("syllabus",syllabus)+panel("details",details)+panel("reviews",feedback)+'</div></div>'+
+      '</a><div class="course-columns"><div>'+cover+'<div class="course-sections">'+tabbar+panel("syllabus",syllabus)+panel("details",details)+panel("reviews",feedback)+'</div></div>'+
       '<aside class="course-aside">'+controls+(!action.member?schedule:'')+'</aside></div>'+
       '<div class="course-cta" id="course-cta"><div class="cc-info"><b>'+courseText(action.title)+'</b><span>'+(action.member?t("cl.upNext"):action.pending?t("s.payments"):seatLabel)+'</span></div>'+courseActionButton(c,action)+'</div></div>';
   };

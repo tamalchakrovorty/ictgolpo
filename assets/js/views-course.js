@@ -436,59 +436,49 @@
 
   /* ======================= my courses ======================= */
   V["my-courses"] = function () {
-    const en = App.myEnrollments();
+    const en = App.study.enrollments();
     const rows = en.map(e => {
-      const c = App.course(e.courseId); if (!c) return "";
-      const has = courseLessons(c.id).length;
-      const S = has ? stats(c.id) : null;
-      const pc = S ? S.pct : (e.progress || 0);
-      return '<button type="button" class="mc-row mc-hero" onclick="App.go(\'chapters/' + c.id + '\')">' +
-        '<span class="mc-cover">' + App.art(c.id === "c1" ? "courses" : "lessons") + '</span>' +
-        '<span class="mc-hero-main">' +
-        '<span class="mc-row-top"><b>' + esc(I18N.field(c)) + '</b><span class="mc-tag2">' + t("st.active") + '</span></span>' +
-        '<span class="mc-meta">' + (has ? fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total }) : t("cl.noLessonsYet")) + '</span>' +
-        '<span class="mc-bar-row"><span class="mc-bar"><i style="width:' + pc + '%"></i></span><b class="mc-pct">' + num(pc) + '%</b></span>' +
-        '</span>' +
-        '<span class="mc-chev" aria-hidden="true">' + ic("chevronRight") + '</span>' +
-        '</button>';
+      const c = App.course(e.courseId), S = stats(c.id), lesson = S.cur && App.lesson(S.cur);
+      return `<article class="study-course">${App.courseBanner(c, e.batchId)}
+        <div class="study-course-body"><h2>${esc(I18N.field(c))}</h2>
+          ${S.total ? `<div class="between small"><span>${fill(t("cl.lessonsDone"), { d: S.n.done, n: S.total })}</span><b>${num(S.pct)}%</b></div>
+            <div class="progress"><i style="width:${S.pct}%"></i></div>` : `<p class="muted">${t("cl.noLessonsYet")}</p>`}
+          ${lesson ? `<p class="study-next">${ic("play")}<span>${esc(I18N.field(lesson))}</span></p>` : ""}
+          <div class="study-actions">
+            ${lesson ? `<button class="btn btn-primary" onclick="App.go('lesson/${lesson.id}')">${t("d.continue")}${ic("arrowRight")}</button>` : ""}
+            <button class="btn btn-outline" onclick="App.go('chapters/${c.id}')">${t("c.chapters")}</button>
+          </div>
+        </div></article>`;
     }).join("");
-    return crs('<div class="mc-page">' +
-      '<div class="pl-center-head mc-band"><h1>' + t("s.myCourses") + '</h1><p class="mc-sub">' + t("cl.myCoursesSub") + '</p></div>' +
-      (rows ? '<div class="mc-list">' + rows + '</div>' : App.empty(t("cl.noEnrol"), '<button class="btn btn-primary" onclick="App.go(\'courses\')">' + t("cl.browse") + '</button>')) +
-      '<div class="mc-section"><h2>' + t("cl.explore") + '</h2><button class="mc-link" onclick="App.go(\'courses\')">' + t("a.viewAll") + '</button></div>' +
-      exploreSlider() +
-      '</div>');
+    const other = DB.courses.filter(c => c.status === "published" && !enrolledIn(c.id));
+    return `<div class="study-page study-library"><header class="study-head"><h1>${t("s.myCourses")}</h1></header>
+      ${rows ? `<div class="study-courses">${rows}</div>` : App.study.empty()}
+      ${other.length ? `<section class="study-explore" aria-labelledby="explore-title">
+        <div class="between"><h2 id="explore-title">${t("cl.explore")}</h2><button class="btn btn-ghost" onclick="App.go('courses')">${t("a.viewAll")}${ic("arrowRight")}</button></div>
+        <div class="study-other">${other.map(c => `<button onclick="App.go('course/${c.id}')">
+          ${App.courseBanner(c)}<b>${esc(I18N.field(c))}</b>
+          <span class="study-offer"><strong>৳${num(c.price)}</strong><span>${t("pub.viewCourse")}${ic("arrowRight")}</span></span>
+        </button>`).join("")}</div>
+        ${other.length > 1 ? `<div class="study-dots" aria-hidden="true">${other.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}
+      </section>` : ""}
+    </div>`;
   };
 
-  /* explore suggestions (phones): auto-advancing slider of banner cards; your own course is tagged "Enrolled" */
-  function exploreSlider() {
-    const list = DB.courses.filter(c => c.status === "published");
-    const slide = (c, i) => { const mine = enrolledIn(c.id);
-      return '<div class="card crs-slide clickable" role="group" aria-roledescription="slide" aria-label="' + esc((i + 1) + " / " + list.length + " · " + I18N.field(c)) + '" tabindex="0" ' +
-        'onclick="App.go(\'' + (mine ? 'chapters/' : 'course/') + c.id + '\')" onkeydown="if(event.key===\'Enter\')this.click()">' +
-        '<div class="crs-ban">' + App.art(c.id === "c1" ? "courses" : "lessons") + '' +
-          '<span class="crs-ban-tag">' + esc(c.duration) + '</span></div>' +
-        '<div class="crs-slide-b"><h3>' + esc(I18N.field(c)) + '</h3><p class="small">' + esc(I18N.field(c, "tagline")) + '</p>' +
-          '<div class="crs-slide-f"><span class="crs-rate">' + ic("star") + num(c.rating) + ' · ' + num(c.students) + '+ ' + t("c.students") + '</span>' +
-          (mine ? '<span class="crs-mine">' + ic("check") + t("cl.enrolledTag") + '</span>' : '<b class="crs-price">৳' + num(c.price) + '</b>') + '</div></div></div>'; };
-    return '<div class="crs-slider" aria-roledescription="carousel" aria-label="' + esc(t("cl.explore")) + '">' + list.map(slide).join("") + '</div>' +
-      (list.length > 1 ? '<div class="crs-dots" aria-hidden="true">' + list.map((c, i) => '<i class="' + (i ? '' : 'on') + '"></i>').join("") + '</div>' : '');
-  }
-  /* dots follow the slider; auto-advance reuses the home slider engine */
-  App.afterRender(function () {
-    const el = document.querySelector(".crs-slider"); if (!el) return;
-    const dots = document.querySelectorAll(".crs-dots i");
-    let raf = 0;
-    el.addEventListener("scroll", function () {
-      if (raf) return;
-      raf = requestAnimationFrame(function () { raf = 0;
-        const kids = el.children, base = el.getBoundingClientRect().left; let best = 0, min = Infinity;
-        for (let k = 0; k < kids.length; k++) { const d = Math.abs(kids[k].getBoundingClientRect().left - base - 0); if (d < min) { min = d; best = k; } }
-        if (el.scrollLeft >= el.scrollWidth - el.clientWidth - 1) best = kids.length - 1; /* fully scrolled to the end */
-        dots.forEach((d, i) => d.classList.toggle("on", i === best));
-      });
-    }, { passive: true });
-    App.startSliders();
+  App.afterRender(() => {
+    const track = document.querySelector(".study-other");
+    const dots = document.querySelectorAll(".study-dots i");
+    if (!track || !dots.length) return;
+    const cards = [...track.children];
+    function syncDots() {
+      const max = track.scrollWidth - track.clientWidth;
+      if (max <= 0) return;
+      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+      const distance = card => Math.abs(card.getBoundingClientRect().left + card.offsetWidth / 2 - center);
+      const active = track.scrollLeft <= 1 ? 0 : track.scrollLeft >= max - 1 ? cards.length - 1 :
+        cards.reduce((best, card, i) => distance(card) < distance(cards[best]) ? i : best, 0);
+      dots.forEach((dot, i) => dot.classList.toggle("on", i === active));
+    }
+    track.addEventListener("scroll", syncDots, { passive: true });
   });
 
   /* ======================= lesson page ======================= */
@@ -598,7 +588,7 @@
       '<div class="li">' + App.tile("file", "sm") + '<div class="grow"><div class="li-t">' + fill(t("cl.pdfName"), { n: ch.n }) + '</div><div class="li-s">PDF · ' + fill(t("cl.pdfSub"), { n: lessonsOf(ch.id).length }) + '</div></div>' +
         '<button class="btn btn-outline btn-sm" onclick="App.cl.pdf(\'' + ch.id + '\')">' + ic("download") + t("a.download") + '</button></div>' +
       '<div class="li">' + App.tile("clipboard", "sm") + '<div class="grow"><div class="li-t">' + t("cl.qbank") + '</div><div class="li-s">' + t("cl.qbankSub") + '</div></div>' +
-        '<button class="btn btn-ghost btn-sm" onclick="App.go(\'practice\')">' + t("cl.open") + '</button></div></div>';
+        '<button class="btn btn-ghost btn-sm" onclick="App.study.select(\'' + l.courseId + '\');App.go(\'qbank/chapter/' + ch.id + '\')">' + t("cl.open") + '</button></div></div>';
   }
   function rateHtml(l) {
     const r = DB.lessonRatings.find(x => x.userId === uid() && x.lessonId === l.id) || {};
@@ -636,6 +626,7 @@
     if (isStudent() && !enrolledIn(l.courseId)) return backBtn("my-courses", t("s.myCourses")) +
       App.empty(t("cl.notEnrolled"), '<button class="btn btn-primary" onclick="App.go(\'course/' + l.courseId + '\')">' + t("cl.seeCourse") + '</button>');
     if (!lessonOpen(l)) { VP = null; return lockedLesson(l, ch); }
+    if (isStudent()) App.study.studied(l.courseId);
     const S = stats(l.courseId), order = ordered(l.courseId), ix = order.indexOf(l);
     const prev = order[ix - 1], next = order[ix + 1];
     const st = {}; lessonsOf(ch.id).forEach(x => { st[x.id] = x.status === "published" ? stateOf(x, S.cur, S.all) : "locked"; });

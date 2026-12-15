@@ -133,17 +133,9 @@
   let pq = { i: 0, score: 0, answered: false, set: [], key: "" };
 
   /* ---- course filter (sticky across the practice routes) ---- */
-  let practiceCourse = App.store.get("practiceCourse", null);
-  function pcourse() {
-    if (!practiceCourse || !DB.courses.some(c => c.id === practiceCourse)) {
-      const en = App.myEnrollments();
-      practiceCourse = (en[0] && en[0].courseId) || (DB.courses[0] || {}).id || null;
-    }
-    return practiceCourse;
-  }
+  const pcourse = () => App.study.current();
   function setCourse(id) {
-    practiceCourse = id;
-    try { App.store.set("practiceCourse", id); } catch (e) {}
+    if (!App.study.select(id)) return;
     pq = { i: 0, score: 0, answered: false, set: [], key: "" };
   }
   const chaptersOf = cid => DB.chapters.filter(c => c.courseId === cid);
@@ -186,7 +178,7 @@
     const cur = pcourse(), enrolled = App.myEnrollments().map(e => e.courseId);
     const list = DB.courses.filter(c => c.status === "published");
     const mine = list.filter(c => enrolled.indexOf(c.id) > -1);
-    const rest = list.filter(c => enrolled.indexOf(c.id) < 0);
+    if (mine.length < 2) return "";
     const esc = value => String(value || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     const selected = list.find(c => c.id === cur);
     const group = (courses, label) => courses.length ? '<div class="cf-group"><div class="cf-group-label">' + esc(label) + '</div>' +
@@ -200,7 +192,7 @@
       '<span>' + esc(selected ? I18N.field(selected) : t("p.course")) + '</span>' + ic("chevronDown") + '</button>' +
       '<div class="cf-panel" id="pc-course-panel" hidden>' +
       '<div class="cf-search">' + ic("search") + '<input id="pc-course-search" type="search" autocomplete="off" aria-label="' + esc(t("p.searchCourse")) + '" placeholder="' + esc(t("p.searchCourse")) + '" oninput="App.student.filterCourses(this.value)"></div>' +
-      '<div class="cf-options">' + group(mine, t("p.myCourses")) + group(rest, t(mine.length ? "p.otherCourses" : "p.myCourses")) + '</div>' +
+      '<div class="cf-options">' + group(mine, t("p.myCourses")) + '</div>' +
       '<div class="cf-empty" role="status" hidden>' + t("p.noCoursesFound") + '</div></div></div></div>';
   }
   function closeCourseFilter() {

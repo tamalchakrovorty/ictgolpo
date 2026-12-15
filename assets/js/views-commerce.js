@@ -797,16 +797,23 @@
     const isToday = n => new Date(n.createdAt || 0).toDateString() === new Date().toDateString();
     const unread = list.filter(n => !n.read).length;
     const icon = { lesson: "book", exam: "calendar", forum: "message", live: "video", payment: "card", result: "chart", account: "user" };
-    const row = n => '<div class="li clickable" style="' + (n.read ? "" : "border-color:var(--b2)") + '" role="link" tabindex="0" onclick="App.nt.open(\'' + n.id + '\')" onkeydown="if(event.key===\'Enter\')App.nt.open(\'' + n.id + '\')">' +
-      '<span class="tile ' + (n.read ? "slate" : "") + '">' + ic(icon[n.type] || "bell") + '</span>' +
-      '<div class="grow"><div class="li-t">' + ntText(n, "title") + '</div><div class="li-s">' + ntText(n, "body") + '</div><div class="tiny muted mt-s">' + App.forumAgo(n.createdAt, I18N.field(n, "time")) + '</div></div>' +
-      (!n.read ? '<span class="badge blue">' + t("nt.new") + '</span>' : "") + (n.link ? '<span class="opt-arrow">' + ic("chevronRight") + '</span>' : '') + '</div>';
-    const group = (label, arr) => arr.length ? '<div class="section-head"><h2>' + label + '</h2></div><div class="list">' + arr.map(row).join("") + '</div>' : '';
+    const tone = { forum: "purple", live: "coral", payment: "green", result: "teal" };
+    /* one plain list: native buttons (Enter/Space free), a dot as the only unread signal */
+    const row = n => '<button type="button" class="nt-row' + (n.read ? "" : " unread") + '" onclick="App.nt.open(\'' + n.id + '\')">' +
+      '<span class="tile nt-tile ' + (n.read ? "slate" : (tone[n.type] || "")) + '">' + ic(icon[n.type] || "bell") + '</span>' +
+      '<span class="nt-txt">' +
+      '<span class="nt-t">' + ntText(n, "title") + '</span>' +
+      '<span class="nt-b">' + ntText(n, "body") + '</span>' +
+      '<span class="nt-time">' + App.forumAgo(n.createdAt, I18N.field(n, "time")) + '</span>' +
+      '</span>' +
+      (n.read ? "" : '<span class="nt-udot" aria-hidden="true"></span>') +
+      (n.link ? ic("chevronRight") : "") + '</button>';
+    const group = (label, arr) => arr.length ? '<div class="nt-label">' + label + '</div>' + arr.map(row).join("") : "";
+    const act = (name, label, fn) => '<button type="button" class="nt-act" title="' + esc(label) + '" aria-label="' + esc(label) + '" onclick="' + fn + '">' + ic(name) + '</button>';
     return App.pageHead(t("s.notifications"), unread ? fill(t("nt.unreadN"), { n: unread }) : t("nt.allRead"),
-        (unread ? '<button class="btn btn-outline btn-sm" onclick="App.nt.readAll()">' + ic("check") + t("a.markRead") + '</button>' : '') +
-        '<button class="btn btn-outline btn-sm" onclick="App.go(\'notification-settings\')">' + ic("settings") + t("nt.settings") + '</button>') +
-      (list.length ? group(t("nt.today"), list.filter(isToday)) + group(t("nt.earlier"), list.filter(n => !isToday(n))) : App.empty(t("nt.none"))) +
-      '<p class="small muted mt">' + t("nt.chooseIn") + ' ' + link("notification-settings", t("nt.settings")) + '.</p>';
+        (unread ? act("check", t("a.markRead"), "App.nt.readAll()") : "") +
+        act("settings", t("nt.settings"), "App.go('notification-settings')")) +
+      (list.length ? '<div class="nt-sheet">' + group(t("nt.today"), list.filter(isToday)) + group(t("nt.earlier"), list.filter(n => !isToday(n))) + '</div>' : App.empty(t("nt.none")));
   };
   V["notification-settings"] = function () {
     const pr = App.notifPrefs();

@@ -75,15 +75,108 @@
   /* ======================= learning-state helpers (App.learn) ======================= */
   const Q = id => I18N.question(DB.questions.find(q => q.id === id));
   const lessonOpen = l => !!l && l.status === "published" && !!App.cl && App.cl.chOpen(App.chapter(l.chapterId));
-  const coursesForStudent = () => {
-    const en = App.myEnrollments().map(e => e.courseId);
-    return en.length ? en : DB.courses.filter(c => c.status === "published").map(c => c.id).slice(0, 1);
+  const preference = key => App.store.get(App.personalKey(key), null);
+  const remember = (key, id) => App.store.set(App.personalKey(key), id);
+  App.study = {
+    enrollments() {
+      const last = preference("lastStudied");
+      const unique = new Map(App.myEnrollments().filter(e => App.course(e.courseId)).map(e => [e.courseId, e]));
+      return [...unique.values()].sort((a, b) => Number(b.courseId === last) - Number(a.courseId === last));
+    },
+    studied(id) {
+      if (preference("lastStudied") !== id) remember("lastStudied", id);
+    },
+    current() {
+      if (!uid()) return null;
+      const list = this.enrollments(), saved = preference("studyCourse");
+      return list.some(e => e.courseId === saved) ? saved : list[0]?.courseId;
+    },
+    select(id) {
+      if (!this.enrollments().some(e => e.courseId === id)) return false;
+      remember("studyCourse", id);
+      return true;
+    },
+    choose(id) {
+      if (!this.select(id)) return;
+      App.closeSheet(true);
+      App.render();
+      document.querySelector(".study-picker")?.focus({ preventScroll: true });
+    },
+    picker(button) {
+      if (button.nextElementSibling) return this.dismiss();
+      const list = this.enrollments(), id = this.current(), mobile = matchMedia("(max-width:639px)").matches;
+      const options = list.map(e => {
+        const c = App.course(e.courseId), stats = App.cl.stats(c.id), title = I18N.field(c);
+        const progress = stats.n.done || stats.n.watching || DB.lessonProgress.some(p => p.userId === uid() && p.lessonId === stats.cur && p.pos > 0)
+          ? fill(t("study.progress"), { n: stats.pct }) : t("rs.NOT_STARTED");
+        return `<button type="button" class="course-choice" value="${esc(c.id)}" data-search="${esc([title,c.title,c.code].join(" "))}"
+          aria-pressed="${id === c.id}" onclick="App.study.choose(this.value)">
+          ${App.courseBanner(c, e.batchId)}<span><b>${esc(title)}</b><small>${progress}</small></span>${id === c.id ? ic("check") : ""}</button>`;
+      }).join("");
+      const search = list.length < 5 ? "" : `<label class="study-search">${ic("search")}<input type="search" aria-label="${t("p.searchCourse")}"
+        placeholder="${t("p.searchCourse")}" oninput="App.study.filter(this)"></label>`;
+      const panel = `<div class="course-choices" role="group" aria-label="${t("study.switch")}" onkeydown="App.study.keys(event)">
+        <div class="between"><h2>${t("study.switch")}</h2><button class="btn-icon" aria-label="${t("a.close")}" onclick="App.study.dismiss(true)">${ic("close")}</button></div>
+        ${search}<div class="course-options">${options}<p class="muted" role="status" hidden>${t("p.noCoursesFound")}</p></div></div>`;
+      if (mobile) return App.openSheet(panel, t("study.switch"));
+      button.insertAdjacentHTML("afterend", panel);
+      button.setAttribute("aria-expanded", "true");
+      document.addEventListener("pointerdown", dismissOutside);
+      document.addEventListener("focusin", dismissOutside);
+      const menu = button.nextElementSibling;
+      (menu.querySelector("input") || menu.querySelector('[aria-pressed=true]')).focus();
+    },
+    filter(input) {
+      const menu = input.closest(".course-choices"), term = input.value.trim().toLowerCase();
+      menu.querySelectorAll(".course-choice").forEach(el => el.hidden = !el.dataset.search.toLowerCase().includes(term));
+      menu.querySelector("p").hidden = !!menu.querySelector(".course-choice:not([hidden])");
+    },
+    dismiss(restore = false) {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      const menu = document.querySelector(".study-switch .course-choices");
+      if (!menu) {
+        if (restore) App.closeSheet();
+        return;
+      }
+      const trigger = menu.previousElementSibling;
+      trigger.setAttribute("aria-expanded", "false");
+      menu.remove();
+      if (restore) trigger.focus();
+    },
+    keys(event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        return this.dismiss(true);
+      }
+      if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+      const rows = [...event.currentTarget.querySelectorAll(".course-choice:not([hidden])")];
+      if (!rows.length) return;
+      event.preventDefault();
+      const i = rows.indexOf(event.target);
+      const next = event.key === "ArrowDown" ? i + 1 : i <= 0 ? rows.length - 1 : i - 1;
+      rows[next % rows.length].focus();
+    },
+    head(key) {
+      const list = this.enrollments(), id = this.current();
+      const title = id && esc(I18N.field(App.course(id)));
+      const picker = list.length < 2 ? "" : `<div class="study-switch"><button class="study-picker" aria-label="${t("study.switch")}: ${title}"
+        aria-expanded="false" onclick="App.study.picker(this)"><span aria-hidden="true">${App.art("courses")}</span><b>${title}</b>${ic("chevronDown")}</button></div>`;
+      return `<header class="study-head"><h1>${t(key)}</h1>${picker}</header>`;
+    },
+    empty() {
+      return App.empty(t("cl.noEnrol"), `<button class="btn btn-primary" onclick="App.go('courses')">${t("cl.browse")}</button>`);
+    },
+    tabs(items, active) {
+      return `<div class="study-tabs" role="group">${items.map(([route, key]) =>
+        `<button aria-pressed="${route === active}" onclick="App.go('${route}')">${t(key)}</button>`).join("")}</div>`;
+    }
   };
-  function pcourse() {
-    const saved = App.store.get("practiceCourse", null);
-    if (saved && DB.courses.some(c => c.id === saved)) return saved;
-    return coursesForStudent()[0] || "c1";
+  function dismissOutside(event) {
+    if (!event.target.closest(".study-switch")) App.study.dismiss();
   }
+  App.afterRender(() => App.study.dismiss());
+  const pcourse = () => App.study.current();
   const inCourse = (q, cid) => { const ch = App.chapter(q.chapterId); return !!ch && ch.courseId === cid; };
   const openQs = cid => DB.questions.filter(q => q.type === "MCQ" && inCourse(q, cid) && lessonOpen(App.lesson(q.lessonId)));
   /* every answer the student has given: practice runs + exams, oldest first */
@@ -101,13 +194,12 @@
     }));
     return out.sort((a, b) => new Date(a.at || 0) - new Date(b.at || 0));
   }
-  /* questions whose latest answer was wrong, plus questions the student flagged */
+  /* Bookmarks are independent of the latest answer. */
   function mistakes(u, cid) {
     u = u || uid();
     const last = {};
     answersOf(u).forEach(x => { last[x.qid] = x.ok; });
     const ids = Object.keys(last).filter(k => !last[k]);
-    DB.practiceFlags.filter(f => f.userId === u).forEach(f => { if (ids.indexOf(f.qid) < 0) ids.push(f.qid); });
     return ids.filter(id => { const q = Q(id); return q && (!cid || inCourse(q, cid)); });
   }
   /* accuracy per topic (lesson) */
@@ -123,15 +215,25 @@
   function weakTopics(u, cid, n) {
     return topicStats(u, cid).filter(s => s.n >= 2 && s.pct < 80 && lessonOpen(App.lesson(s.lid))).sort((a, b) => a.pct - b.pct || b.n - a.n).slice(0, n || 3);
   }
-  function overall(u) {
-    const a = answersOf(u), r = a.filter(x => x.ok).length;
+  function overall(u, cid) {
+    const a = answersOf(u).filter(x => !cid || inCourse(Q(x.qid), cid)), r = a.filter(x => x.ok).length;
     return { n: a.length, r, pct: a.length ? Math.round(r / a.length * 100) : null };
   }
   const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
   App.learn = { answersOf, mistakes, topicStats, weakTopics, overall, openQs, lessonOpen, pcourse };
 
   /* ======================= practice runner ======================= */
-  const attempt = App.attempt("practiceRun"), run = attempt.run, setRun = attempt.setRun;
+  const attempt = () => App.attempt("practiceRun:" + pcourse());
+  const setRun = value => attempt().setRun(value);
+  function run() {
+    const current = attempt().run();
+    if (current) return current;
+    const legacy = App.attempt("practiceRun"), old = legacy.run();
+    if (!old || !old.qids.some(id => anyQ(id) && inCourse(anyQ(id), pcourse()))) return null;
+    setRun(old);
+    legacy.setRun(null);
+    return old;
+  }
   /* ============================================================
    * Practice Lab (integrated) — question bank browse → read/practice
    * ============================================================ */
@@ -152,11 +254,10 @@
   const isRead = id => readsArr().some(x => x.userId === uid() && x.id === id);
   function attemptedSet(u) {
     u = u || uid(); const s = {};
+    answersOf(u).forEach(a => s[a.qid] = 1);
     (DB.practiceAttempts || []).filter(a => a.userId === u).forEach(a => {
-      Object.keys(a.answers || {}).forEach(k => s[k] = 1);
       Object.keys(a.scores || {}).forEach(k => s[k] = 1);
     });
-    (DB.inlineAnswers || []).filter(a => a.userId === u).forEach(a => s[a.qid] = 1);
     return s;
   }
   const savedList = (u) => (DB.practiceFlags || []).filter(f => f.userId === (u || uid())).map(f => f.qid);
@@ -168,103 +269,127 @@
   let pl = plDefaults();
   let plMode = "read";     // read | practice
   let plOpen = false;      // filters panel
-  let plSig = "";          // route signature → resets filters on entry
+  let plSig = "";
+  const lists = new Map();
   function ensureList(sig) {
-    if (plSig !== sig) { plSig = sig; pl = plDefaults(); plMode = "read"; plOpen = false; }
+    if (plSig === sig) return;
+    if (plSig) lists.set(plSig, { pl, plMode, plOpen });
+    plSig = sig;
+    ({ pl, plMode, plOpen } = lists.get(sig) || { pl: plDefaults(), plMode: "read", plOpen: false });
   }
 
-  const plRow = (icon, title, sub, action, extra) => '<button type="button" class="pl-row"' + (action ? ' onclick="' + action + '"' : '') + '>' +
-    '<span class="pl-ic">' + App.art(icon) + '</span><span class="pl-row-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' +
-    (extra || '') + '<span class="pl-chev" aria-hidden="true">' + ic("chevronRight") + '</span></button>';
-  const plTile = (icon, title, sub, action, extra, dim) => '<button type="button" class="pl-tile' + (dim ? ' is-dim' : '') + '"' + (action ? ' onclick="' + action + '"' : '') + '>' +
-    '<span class="pl-tile-top"><span class="pl-tile-ic">' + App.art(icon) + '</span>' + (extra || '') + '</span>' +
-    '<span class="pl-tile-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span></button>';
   const plTag = label => '<span class="tag pl-tag">' + esc(label) + '</span>';
 
   /* ======================= practice home ======================= */
-  /* book illustration (from the practice mock) */
-  const PL_BOOK = '<svg class="pl-book" viewBox="0 0 190 145" role="img" aria-label="Open book">' +
-    '<path d="M14 43 60 15q9-5 19-1l34 12q10-4 19-1l43 14-12 91-49-10q-11-2-20 3l-40-9-48-13z" fill="#b9d2ff" opacity=".48"/>' +
-    '<path d="M18 39q31-19 60-10 10 3 14 10v84q-13-13-30-13-23-1-50 10z" fill="#fff" stroke="#174c9e" stroke-width="5" stroke-linejoin="round"/>' +
-    '<path d="M92 39q14-13 34-12 20 0 41 8l-10 85q-23-10-43-7-14 2-22 10z" fill="#fbfcff" stroke="#174c9e" stroke-width="5" stroke-linejoin="round"/>' +
-    '<path d="M92 40v82M35 43q20-8 40-1M31 59q21-8 43-1M29 75q21-7 44 0M28 91q22-6 45 2M110 44q21-8 42-3M109 60q22-8 42-3M107 76q22-7 41-2M105 92q21-6 40-1" fill="none" stroke="#8db4ef" stroke-width="3" stroke-linecap="round"/>' +
-    '<path d="m10 26-10-9m25-4-4-12m19 13 2-13" stroke="#367bd8" stroke-width="6" stroke-linecap="round" fill="none"/></svg>';
-  const studyCard = (tone, icon, title, sub, route) => '<button type="button" class="pl-study ' + tone + '" onclick="App.go(\'' + route + '\')">' +
-    '<span class="pl-study-ic">' + icon + '</span>' +
-    '<span class="pl-study-t"><b>' + title + '</b><span>' + sub + '</span></span>' +
-    '<span class="pl-study-ar" aria-hidden="true">' + ic("chevronRight") + '</span></button>';
-
-  V.practice = function (p) {
-    if ((p || [])[0] === "progress") return progressView();
-    const r = run(), resume = r && !r.done ? '<button type="button" class="pl-resume" onclick="App.go(\'practice-run\')">' + ic("play") +
-      '<span><b>' + t("pl.continueH") + '</b><small>' + fill(t("pl.continueSub"), { i: num(r.i + 1), n: num(r.qids.length) }) + '</small></span>' + ic("arrowRight") + '</button>' : '';
-    return '<div class="pl-page">' +
-      '<section class="pl-hero"><div class="pl-hero-copy"><h1>' + t("pl.title") + '</h1><p>' + t("pl.sub") + '</p></div></section>' +
-      resume +
-      '<h2 class="pl-section-title">' + t("pl.studyH") + '</h2>' +
-      '<div class="pl-study-list">' +
-        studyCard("blue", App.art("questionBank"), t("pl.bankT"), t("pl.bankS"), "qbank") +
-        studyCard("purple", App.art("weeklyExam"), t("pl.boardT"), t("pl.boardS"), "qbank/boards") +
-        studyCard("green", App.art("notesPractice"), t("pl.revisionT"), t("pl.revisionS"), "qbank/revision") +
-      '</div>' +
-      '<aside class="pl-notice"><span><b>' + t("pl.note") + '</b> ' + t("pl.rankNote") + '</span></aside>' +
-      '</div>';
+  function studyRow(icon, label, count, route, sub = "", enabled = true) {
+    return `<button class="study-row" ${enabled ? `onclick="App.go('${esc(route)}')"` : "disabled"}>
+      <span class="study-icon">${icon}</span><span class="grow"><b>${esc(label)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
+      <strong>${num(count)}</strong>${ic(enabled ? "chevronRight" : "lock")}</button>`;
+  }
+  function revision() {
+    const cid = pcourse(), saved = savedSet(), wrong = mistakesSet(uid(), cid), tried = attemptedSet();
+    const rows = [
+      ["mistakes", "alert", "pl.mistakes", id => wrong[id]],
+      ["bookmarked", "bookmark", "pl.bookmarks", id => saved[id]],
+      ["unattempted", "clock", "pl.unattempted", id => !tried[id]]
+    ];
+    const all = poolAll(cid);
+    return `<div class="study-group">${rows.map(([status, icon, key, test]) =>
+      studyRow(ic(icon), t(key), all.filter(q => test(q.id)).length, "qbank/status/" + status)).join("")}</div>`;
+  }
+  V.practice = function (p = []) {
+    const cid = pcourse();
+    if (!cid) return App.study.head("s.practice") + App.study.empty();
+    if (p[0] === "progress") return progressView();
+    const r = run(), resume = r && !r.done, n = Math.min(10, openQs(cid).length);
+    const tile = (route, art, key, sub) => `<button class="study-tile" onclick="App.go('${route}')">
+      <span>${App.art(art)}</span><b>${t(key)}</b><small>${t(sub)}</small>${ic("chevronRight")}</button>`;
+    return `<div class="study-page">${App.study.head("s.practice")}
+      <section class="study-quick"><div><h2>${t(resume ? "pl.continueH" : "pr.quickT")}</h2>
+        <p>${resume ? fill(t("pl.continueSub"), { i: r.i + 1, n: r.qids.length }) : n ? fill(t("study.mixed"), { n }) : t("pr.noQs")}</p></div>
+        ${resume || n ? `<button class="btn" onclick="${resume ? "App.go('practice-run')" : "App.pr.start('quick')"}">${ic("play")}${t(resume ? "pl.resume" : "pl.startSet")}</button>` : ""}
+      </section>
+      <div class="study-practice"><div class="study-tiles">
+        ${tile("qbank", "questionBank", "c.chapters", "pl.bankS")}
+        ${tile("qbank/boards", "weeklyExam", "pl.boardT", "pl.boardS")}
+      </div><section><div class="between"><h2>${t("pl.revisionT")}</h2>
+        <button class="btn btn-ghost" onclick="App.go('practice/progress')">${t("pl.progressT")}${ic("arrowRight")}</button></div>
+        ${revision()}</section></div>
+      <p class="small muted">${t("pl.rankNote")}</p></div>`;
   };
 
-  /* ======================= question bank … browse ======================= */
-  V.qbank = function (p) {
-    p = p || [];
-    if (!p.length) return bankBrowse();
-    if (p[0] === "boards") return boardBrowse();
-    if (p[0] === "revision") return revisionBrowse();
+  /* Question bank: keep the input mounted while typing, including during Bangla IME composition. */
+  const queries = new Map();
+  const queryKey = () => uid() + ":" + pcourse() + ":" + location.hash;
+  App.searchBank = value => {
+    queries.set(queryKey(), value);
+    document.querySelector("#bank-results").innerHTML = bankResults(document.querySelector("#bank-results").dataset.tab, value);
+  };
+  function bankResults(tab, value) {
+    const cid = pcourse(), all = poolAll(cid), term = value.trim().toLowerCase();
+    if (term || tab === "saved") {
+      const saved = savedSet();
+      const matches = all.filter(q => {
+        if (tab === "saved" && !saved[q.id]) return false;
+        if (tab === "boards" && q.src !== "board") return false;
+        const x = I18N.question(q);
+        return [x.text, x.stem, topicNames(q), I18N.field(App.chapter(q.chapterId)), ...(x.parts || []).map(p => p.text)]
+          .join(" ").toLowerCase().includes(term);
+      });
+      return matches.length ? `<div class="stack">${matches.map(questionCard).join("")}</div>` : App.empty(t(term ? "study.none" : "study.empty"));
+    }
+    if (tab === "boards") {
+      const boards = all.filter(q => q.src === "board" && q.boardName);
+      const names = [...new Set(boards.map(q => q.boardName))].sort();
+      return names.length ? `<div class="study-group">${names.map(b => studyRow(ic("book"), t("bd." + b),
+        boards.filter(q => q.boardName === b).length, "qbank/board/" + encodeURIComponent(b))).join("")}</div>` : App.empty(t("pr.noQs"));
+    }
+    const chapters = App.chaptersOf(cid).sort((a, b) => a.n - b.n);
+    if (!all.length && !chapters.length) return App.empty(t("pr.noQs"));
+    return `<div class="study-group study-full">${studyRow(ic("book"), t("pl.fullSyllabus"), all.length, "qbank/syllabus", t("pl.fullSyllabusS"), !!all.length)}</div>
+      <div class="study-group">${chapters.map(ch => {
+        const n = all.filter(q => q.chapterId === ch.id).length;
+        return studyRow(num(ch.n), I18N.field(ch), n, "qbank/chapter/" + ch.id, !n ? t("c.comingSoon") : "", !!n);
+      }).join("")}</div>`;
+  }
+  V.qbank = function (p = []) {
+    if (!pcourse()) return App.study.head("s.qbank") + App.study.empty();
+    if (p[0] === "revision") return `<div class="study-page">${App.study.head("pl.revisionT")}${revision()}</div>`;
     if (p[0] === "syllabus") return questionList(p, { base: {}, back: "qbank", title: t("pl.fullSyllabus"), sub: t("pl.fullSyllabusS") });
     if (p[0] === "chapter") { const ch = App.chapter(p[1]); return questionList(p, { base: { chapter: p[1] }, back: "qbank", title: ch ? I18N.field(ch) : t("pl.bankT"), sub: ch ? fill(t("pl.chapterLabel"), { n: ch.n }) : "" }); }
-    if (p[0] === "board") return questionList(p, { base: { board: p[1] }, back: "qbank/boards", title: (t("bd." + p[1]) || p[1]), sub: t("pl.boardT") });
-    if (p[0] === "status") { const map = { mistakes: "pl.mistakes", bookmarked: "pl.bookmarks", unattempted: "pl.unattempted" }; return questionList(p, { base: { status: p[1] }, back: "qbank/revision", title: t(map[p[1]] || "pl.bankT"), sub: t("pl.revisionS") }); }
-    return bankBrowse();
+    if (p[0] === "board") return questionList(p, { base: { board: p[1] }, back: "qbank/boards", title: t("bd." + p[1]), sub: t("pl.boardT") });
+    if (p[0] === "status") { const map = { mistakes: "pl.mistakes", bookmarked: "pl.bookmarks", unattempted: "pl.unattempted" }; return questionList(p, { base: { status: p[1] }, back: "practice", title: t(map[p[1]] || "pl.bankT"), sub: t("pl.revisionS") }); }
+    const tab = p[0] || "", value = queries.get(queryKey()) || "";
+    ensureList(queryKey());
+    const tabs = App.study.tabs([["qbank", "c.chapters"], ["qbank/boards", "pl.boards"], ["qbank/saved", "pl.saved"]], tab ? "qbank/" + tab : "qbank");
+    return `<div class="study-page study-bank">${App.study.head("s.qbank")}
+      <label class="study-search">${ic("search")}<input type="search" placeholder="${t("study.search")}" aria-label="${t("study.search")}" value="${esc(value)}" oninput="App.searchBank(this.value)"></label>
+      ${tabs}<div id="bank-results" data-tab="${esc(tab)}">${bankResults(tab, value)}</div></div>`;
   };
-  /* legacy #/cq → a CQ-only full-syllabus list */
   V.cq = function () { return questionList(["cq"], { base: {}, back: "practice", title: t("pl.cqBank"), sub: "", type: "cq" }); };
 
-  function bankBrowse() {
-    const cid = pcourse(), all = poolAll(cid);
-    const chs = App.chaptersOf(cid).slice().sort((a, b) => a.n - b.n);
-    const full = plRow("practiceBook", t("pl.fullSyllabus"), fill(t("pl.nQ"), { n: all.length }), "App.go('qbank/syllabus')");
-    const tiles = chs.map(ch => {
-      const n = all.filter(x => x.chapterId === ch.id).length, open = App.cl && App.cl.chOpen(ch);
-      const action = open && n ? "App.go('qbank/chapter/" + ch.id + "')" : "App.toast(window.t('" + (open ? "pr.noQs" : "c.comingSoon") + "'))";
-      return plTile(open ? "practiceChapter" : "lockedContent", esc(I18N.field(ch)),
-        fill(t("pl.chapterLabel"), { n: ch.n }) + " · " + num(ch.lessons) + " " + t("s.lessons"),
-        action, '<span class="badge ' + (open && n ? "blue" : "gray") + '">' + fill(t("pl.nQ"), { n }) + '</span>', !(open && n));
-    }).join("");
-    return '<div class="pl-center-head">' + App.pageHead(t("pl.bankT"), t("pl.bankHeadSub")) + '</div>' +
-      '<div class="stack">' + full + (tiles ? '<div class="pl-grid">' + tiles + '</div>' : '') + '</div>';
-  }
-
-  function boardBrowse() {
-    const cid = pcourse(), bq = poolAll(cid).filter(x => x.src === "board");
-    const boards = [...new Set(bq.map(x => x.boardName).filter(Boolean))].sort();
-    const tiles = boards.map(b => plTile("practiceBoard", t("bd." + b), "",
-      "App.go('qbank/board/" + encodeURIComponent(b) + "')",
-      '<span class="badge blue">' + fill(t("pl.nQ"), { n: bq.filter(x => x.boardName === b).length }) + '</span>')).join("");
-    return '<div class="pl-center-head">' + App.pageHead(t("pl.boardT"), t("pl.boardHeadSub")) + '</div>' +
-      (tiles ? '<div class="pl-grid">' + tiles + '</div>' : App.empty(t("pr.noQs")));
-  }
-
-  function revisionBrowse() {
-    const u = uid(), cid = pcourse(), att = attemptedSet(u), sav = savedList(u), mis = App.learn ? App.learn.mistakes(u, cid) : [];
-    const un = poolAll(cid).filter(x => !att[x.id]).length;
-    return '<div class="pl-center-head">' + App.pageHead(t("pl.revisionT"), t("pl.revisionHeadSub")) + '</div>' +
-      '<div class="pl-grid">' +
-      plTile("notesPractice", t("pl.mistakes"), t("pl.mistakesS"), "App.go('qbank/status/mistakes')", '<span class="badge red">' + num(mis.length) + '</span>') +
-      plTile("practiceArchive", t("pl.bookmarks"), t("pl.bookmarksS"), "App.go('qbank/status/bookmarked')", '<span class="badge amber">' + num(sav.length) + '</span>') +
-      plTile("questionBank", t("pl.unattempted"), t("pl.unattemptedS"), "App.go('qbank/status/unattempted')", '<span class="badge gray">' + num(un) + '</span>') +
-      '</div>';
-  }
+  const bankPositions = new Map();
+  let desktopBank;
+  window.addEventListener("scroll", () => {
+    if (desktopBank) bankPositions.set(desktopBank, window.scrollY);
+  }, { passive: true });
+  App.afterRender(() => {
+    desktopBank = null;
+    const main = document.querySelector('[data-view="qbank"] .content');
+    if (!main || !uid()) return;
+    const key = queryKey();
+    if (matchMedia("(min-width:1025px)").matches) {
+      desktopBank = key;
+      main.dataset.scrollTop = bankPositions.get(key) || 0;
+      return;
+    }
+    main.scrollTop = bankPositions.get(key) || 0;
+    main.addEventListener("scroll", () => bankPositions.set(key, main.scrollTop), { passive: true });
+  });
 
   /* ======================= question list ======================= */
   function questionList(p, ctx) {
-    const sig = (p || []).join("/");
+    const sig = [uid(), pcourse(), ...p].join("/");
     ensureList(sig);
     if (ctx.type) pl.type = ctx.type;
     const cid = pcourse(), u = uid();
@@ -313,9 +438,12 @@
     const answered = list.filter(x => inlineAnswer(x.id)).length;
     const hint = plMode === "practice" && list.length ? '<div class="pl-practice-note"><p class="small muted pl-hint">' + ic("info") + ' ' + t("pl.tapHint") + '</p>' +
       (answered ? '<button class="btn btn-outline btn-sm" onclick="App.pl.reset(\'' + list.map(x => x.id).join(",") + '\')">' + ic("refresh") + t("pl.reset") + '</button>' : '') + '</div>' : '';
-    const cards = list.length ? list.map(questionCard).join("") : App.empty(t("pl.noMatch"), '<button class="btn btn-outline mt" onclick="App.pl.clear()">' + t("pl.clear") + '</button>');
+    const emptyStatus = ctx.base.status && tags.length === 1 && pl.type === "all";
+    const cards = list.length ? list.map(questionCard).join("") : emptyStatus ?
+      App.empty(t(ctx.base.status === "bookmarked" ? "study.empty" : "study.none"), `<button class="btn btn-outline" onclick="App.go('qbank')">${t("s.qbank")}</button>`) :
+      App.empty(t("pl.noMatch"), '<button class="btn btn-outline mt" onclick="App.pl.clear()">' + t("pl.clear") + '</button>');
 
-    return backBtn(ctx.back, t("p.backPractice")) + App.pageHead(esc(ctx.title), ctx.sub) + tools + count + hint +
+    return backBtn(ctx.back, t(ctx.back === "practice" ? "s.practice" : "s.qbank")) + App.pageHead(esc(ctx.title), ctx.sub) + tools + count + hint +
       '<div class="stack">' + cards + '</div>';
   }
 
@@ -340,7 +468,7 @@
   function questionCard(record) {
     const x = I18N.question(record);
     const cq = isCq(x), read = plMode === "read";
-    const saved = savedSet()[x.id], readIt = isRead(x.id), ls = App.lesson(x.lessonId);
+    const saved = !!savedSet()[x.id], readIt = isRead(x.id), ls = App.lesson(x.lessonId);
     return '<article class="card p pl-card">' +
       '<div class="between" style="gap:8px"><span class="badge ' + (cq ? "blue" : "purple") + '">' + t(cq ? "pl.plCq" : "pl.plMcq") + '</span>' +
         '<button class="btn-icon' + (saved ? " on" : "") + '" aria-label="' + t("pl.saveAria") + '" aria-pressed="' + saved + '" onclick="App.pr.flag(\'' + x.id + '\')">' + ic("bookmark") + '</button></div>' +
@@ -388,7 +516,10 @@
     return key ? t(key) : r.title;
   }
   function start(qids, title, kind, key) {
-    qids = qids.filter(anyQ).slice(0, MAX_SET);
+    const pending = run();
+    if (pending && !pending.done) return App.go("practice-run");
+    const available = new Set(poolAll(pcourse()).map(x => x.id));
+    qids = qids.filter(id => available.has(id)).slice(0, MAX_SET);
     if (!qids.length) { App.toast(t("pr.noQs")); return; }
     setRun({ title, kind, key: key || kind, qids, i: 0, ans: {}, notes: {}, scores: {}, reveal: {}, at: nowIso(), done: false });
     App.go("practice-run");
@@ -489,7 +620,6 @@
       const mcqRight = r.qids.filter(id => Q(id) && r.ans[id] === Q(id).correct).length;
       DB.practiceAttempts.unshift({ id: "pa" + Date.now(), userId: uid(), kind: r.kind, key: r.key, title: r.title, qids: r.qids, answers: r.ans, notes: r.notes, scores: r.scores, right: mcqRight, total: r.qids.length, at: nowIso() });
       if (u) u.xp = (u.xp || 0) + mcqRight * ((DB.settings.xp || {}).mcq || 0);
-      DB.practiceFlags = DB.practiceFlags.filter(f => !(f.userId === uid() && r.ans[f.qid] != null && Q(f.qid) && r.ans[f.qid] === Q(f.qid).correct));
       r.done = true; setRun(r); App.dbSave(); App.render();
     },
     flag(qid) {
@@ -507,7 +637,7 @@
   /* ======================= progress ======================= */
   function progressView() {
     const u = uid(), cid = pcourse();
-    const ov = App.learn ? App.learn.overall(u) : { pct: null, n: 0, r: 0 };
+    const ov = overall(u, cid);
     const att = attemptedSet(u);
     const byType = ["mcq", "cq"].map(tp => {
       const set = DB.questions.concat(DB.cqQuestions || []).filter(x => inCourse(x, cid) && typeOf(x) === tp);
@@ -520,13 +650,13 @@
     const cov = chs.map(ch => { const set = poolAll(cid).filter(x => x.chapterId === ch.id); const n = set.filter(x => att[x.id]).length;
       return '<div class="card p"><div class="between"><strong>' + esc(I18N.field(ch)) + '</strong><span class="small muted">' + fill(t("pl.answeredOf"), { a: n, t: set.length }) + '</span></div>' +
         '<div class="progress mt-s"><i style="width:' + (set.length ? Math.round(n / set.length * 100) : 0) + '%"></i></div></div>'; }).join("");
-    const hist = (DB.practiceAttempts || []).filter(a => a.userId === u).slice(0, 8);
+    const hist = (DB.practiceAttempts || []).filter(a => a.userId === u && (a.qids || Object.keys(a.answers || {})).some(id => anyQ(id) && inCourse(anyQ(id), cid))).slice(0, 8);
     const history = hist.length ? '<div class="list">' + hist.map(a =>
       '<div class="li"><span class="tile sm">' + ic("checkCircle") + '</span><div class="grow"><div class="li-t">' + esc(runTitle(a)) + '</div>' +
       '<div class="li-s">' + App.forumAgo(a.at) + ' · ' + fill(t("pl.rightOf"), { r: a.right, n: a.total }) + '</div></div></div>').join("") + '</div>'
       : '<p class="small muted">' + t("pl.noHistory") + '</p>';
     return backBtn("practice", t("p.backPractice")) + App.pageHead(t("pl.progressT"), t("pl.progressSub")) +
-      '<div class="stat-grid">' + App.stat(t("pl.attempted"), num(Object.keys(att).length), t("pl.allTime")) +
+      '<div class="stat-grid">' + App.stat(t("pl.attempted"), num(poolAll(cid).filter(x => att[x.id]).length), t("pl.allTime")) +
         App.stat(t("p.accuracy"), ov.pct == null ? "—" : num(ov.pct) + "%", fill(t("pr.rightOf"), { r: ov.r, n: ov.n }), ov.pct != null && ov.pct >= 70 ? "up" : "") + '</div>' +
       '<div class="section-head"><h2>' + t("pl.byType") + '</h2></div><div class="grid grid-2">' + byType + '</div>' +
       '<div class="section-head"><h2>' + t("pl.chapterCoverage") + '</h2></div><div class="grid grid-2">' + cov + '</div>' +

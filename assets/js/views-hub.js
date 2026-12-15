@@ -337,7 +337,7 @@
   V.dashboard = function () {
     const u = me(), ens = App.myEnrollments();
     if (!u || u.role !== "STUDENT" || !ens.length || !App.cl) return origDash.apply(this, arguments);   /* not enrolled / payment pending states */
-    const en = ens[0], c = App.course(en.courseId) || {}, b = DB.batches.find(x => x.id === en.batchId) || {};
+    const en = App.study.enrollments()[0] || ens[0], c = App.course(en.courseId) || {}, b = DB.batches.find(x => x.id === en.batchId) || {};
     const cids = ens.map(e => e.courseId);
     if (window.matchMedia(DASH_MQ).matches) return dashboardOverview(u, c, b, cids);
     const S = App.cl.stats(c.id);

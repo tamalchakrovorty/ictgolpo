@@ -392,6 +392,8 @@
 
   const PUBLIC = ["home", "courses", "course", "about", "contact", "faq", "terms", "privacy", "refund", "login", "signup", "preview",
     "forgot", "otp", "reset", "done"];
+  /* public pages that borrow the signed-in shell once a user is known: same content, right chrome */
+  const SHARED = ["courses", "course", "preview"];
   /* full-screen card layout: auth steps + the simulated payment gateway */
   const AUTH_ROUTES = ["login", "signup", "forgot", "otp", "reset", "done"];
   function isPublicRoute(r) { return PUBLIC.indexOf(r) !== -1; }
@@ -862,6 +864,7 @@
       { g: "Learn" },
       { k: "dashboard", icon: "home", l: "s.dashboard" },
       { k: "my-courses", icon: "book", l: "s.myCourses" },
+      { k: "courses", icon: "grid", l: "nav.explore" },
       { k: "practice", icon: "checkCircle", l: "s.practice" },
       { k: "qbank", icon: "clipboard", l: "s.qbank" },
       { k: "demo-exams", icon: "file", l: "s.demo" },
@@ -963,6 +966,7 @@
   /* ---------------------- Mobile menu drawer (≤960px, all roles) ---------------------- */
   /* pages that belong to a menu item, so the item stays highlighted on its sub-pages */
   const PARENT = { chapters: "my-courses", chapter: "my-courses", lesson: "my-courses", "practice-run": "practice", "practice-set": "practice", extra: "practice", cq: "practice",
+    course: "courses", preview: "courses",
     exam: "weekly-exams", result: "results", review: "results", "qa-thread": "qa", "notification-settings": "notifications", settings: "profile", help: "support",
     payment: "payments", checkout: "payments", gateway: "payments" };
   App.navKey = function (route) { return PARENT[route] || route; };
@@ -1239,7 +1243,7 @@
     const primary = (NAV[role] || []).filter(i => !i.g).slice(0, 4);
     if (role === "STUDENT") {
       /* Home · Courses · Practice · Exams · Q&A — everything else is in the ☰ menu */
-      const pick = [["dashboard", "home", "bn.home", ["dashboard"]], ["my-courses", "book", "bn.courses", ["my-courses", "course", "chapters", "chapter", "lesson"]],
+      const pick = [["dashboard", "home", "bn.home", ["dashboard"]], ["my-courses", "book", "bn.courses", ["my-courses", "courses", "course", "chapters", "chapter", "lesson"]],
         ["practice", "checkCircle", "bn.practice", ["practice", "practice-run", "practice-set", "qbank", "cq", "extra"]],
         ["weekly-exams", "calendar", "bn.exams", ["weekly-exams", "exam", "demo-exams", "result"]], ["qa", "message", "bn.qa", ["qa", "qa-thread"]]];
       const qaOpen = navCounts(role).qa || 0;
@@ -1461,7 +1465,8 @@
 
     const body = App.Views[route](params) || "";
     if (AUTH_ROUTES.indexOf(route) !== -1 || route === "gateway") { show(authLayout(route, body)); return; }
-    if (isPublicRoute(route)) {
+    /* catalog + course details live in the student shell when signed in */
+    if (isPublicRoute(route) && !(App.state.user && SHARED.indexOf(route) !== -1)) {
       show(publicLayout(route, body));
       if (route === "home") { App.startCountdown(); App.startSliders(); }
       if (route === "course") App.startCourseCta();
@@ -1608,7 +1613,8 @@
     window.addEventListener("hashchange", () => {
       App.closeModal();
       App.render();
-      window.scrollTo({ top: 0, behavior: "instant" });
+      const top = Number(document.querySelector("main[data-scroll-top]")?.dataset.scrollTop || 0);
+      window.scrollTo({ top, behavior: "instant" });
     });
     if (!location.hash) history.replaceState(null, "", "#/" + App.landing());
     App._last = location.hash;
